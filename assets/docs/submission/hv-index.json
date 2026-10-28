@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-28T01:26:01.962459+00:00",
+  "generatedAt": "2026-10-28T01:28:53.899947+00:00",
   "baseCommit": "3273c121de6517aec34503d8c769b0159e9e52df",
   "scope": "Hash index of existing repository hostile-review originals and supporting manifests; includes all rejected/superseded JSONL records without rewriting or copying originals.",
   "indexSemantics": "Hashes bind original bytes at generation time; this is not a final application snapshot, eligibility certification, deployment approval or contest submission. New append-only UI records change that file hash; refresh this index after final review and freeze it with the exact submission snapshot.",
@@ -854,16 +854,16 @@
     },
     {
       "sourcePath": "docs/testing/ui/receipt.json",
-      "sha256": "043431c79e18afcfb707577a5b76e63ecad58225bf9f24305916c21db399a2ea",
-      "bytes": 7245,
+      "sha256": "b5c7ccaa34d49bd562a2cd8ffe4cf89ec6a6a7fa0dee9ebae88bab380a1bbe06",
+      "bytes": 7385,
       "kind": "supporting-manifest-or-reconciliation-receipt",
       "verdict": null,
       "embeddedSnapshot": false
     },
     {
       "sourcePath": "docs/testing/ui/validation.json",
-      "sha256": "368f02dd8c4aaa75d037bbbe2df620da91ef09528fefe68f5c8b481ac1b8ce71",
-      "bytes": 23909,
+      "sha256": "7730c9a4eed2d8c037d282865809dfb7164130c36c4035a1f732182ce19fa184",
+      "bytes": 24000,
       "kind": "supporting-manifest-or-reconciliation-receipt",
       "verdict": null,
       "embeddedSnapshot": false
@@ -878,7 +878,7 @@
     },
     {
       "sourcePath": "docs/requirements/ui_export_receipt.json",
-      "sha256": "a46ed3b2b40f422f9948703dbca893d7e44097ba400a7ed387ba4cf1eee0fb14",
+      "sha256": "7f0c6b8f06f591d1e16a9cede43167705ac0d5a0528baf70428f01f69afcdc06",
       "bytes": 1357,
       "kind": "supporting-manifest-or-reconciliation-receipt",
       "verdict": null,
@@ -1000,7 +1000,7 @@
   "limitations": [
     "Earlier logs may contain summaries instead of complete original transcripts. Indexing cannot reconstruct unavailable history.",
     "Historical approvals apply only to their named source snapshots and scope.",
-    "Live 2–25-player UI completion and hosted/physical-device/provider obligations retain their separate status. SQL service games are not browser capacity evidence.",
+    "Live 2\u201325-player UI completion and hosted/physical-device/provider obligations retain their separate status. SQL service games are not browser capacity evidence.",
     "Current UI implementation approval is scoped to its manifest; later changes require review."
   ],
   "refreshHistory": [

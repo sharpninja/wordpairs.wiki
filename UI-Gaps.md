@@ -419,9 +419,9 @@ All421structured entries come from authoritative QBrain readback. A case referen
 | `TR-UI-RESPONSIVEMATRIX-040#UI-RESP-02` | true | Implemented and executed within implementation-receipt.json scope. TEST-RESPONSIVEMATRIX-145 |
 | `TR-UI-RESPONSIVEMATRIX-040#UI-RESP-03` | true | Implemented and executed within implementation-receipt.json scope. TEST-RESPONSIVEMATRIX-145 |
 | `TR-VERCEL-DEPLOYMENT-020#TR-20-C01` | false | Intended UI verification: separate technical/operational verification. Historical/compound-clause limits remain as stated in cases. |
-| `TR-DOCS-WIKIPUBLISH-042#WIKI-01` | false | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
-| `TR-DOCS-WIKIPUBLISH-042#WIKI-02` | false | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
-| `TR-DOCS-WIKIPUBLISH-042#WIKI-03` | false | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
-| `TEST-WIKIPUBLISH-148#WIKI-01` | false | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
-| `TEST-WIKIPUBLISH-148#WIKI-02` | false | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
-| `TEST-WIKIPUBLISH-148#WIKI-03` | false | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
+| `TR-DOCS-WIKIPUBLISH-042#WIKI-01` | true | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
+| `TR-DOCS-WIKIPUBLISH-042#WIKI-02` | true | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
+| `TR-DOCS-WIKIPUBLISH-042#WIKI-03` | true | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
+| `TEST-WIKIPUBLISH-148#WIKI-01` | true | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
+| `TEST-WIKIPUBLISH-148#WIKI-02` | true | Per-run wiki publication verification; docs/submission/wiki-publication.json. |
+| `TEST-WIKIPUBLISH-148#WIKI-03` | true | Per-run wiki publication verification; docs/submission/wiki-publication.json. |

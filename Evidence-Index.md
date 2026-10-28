@@ -139,6 +139,7 @@ The evidence archive includes rejected/superseded reports. Fixture UI, actual SQ
 - [docs/submission/hv-index.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/submission/hv-index.json)
 - [docs/submission/requirements-receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/submission/requirements-receipt.json)
 - [docs/submission/rules-receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/submission/rules-receipt.json)
+- [docs/submission/wiki-publication-first.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/submission/wiki-publication-first.json)
 - [docs/test_execution_receipt.jsonl](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/test_execution_receipt.jsonl)
 - [docs/testing/ui/archive/design-20261027/receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/archive/design-20261027/receipt.json)
 - [docs/testing/ui/archive/design-20261027/requirements.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/archive/design-20261027/requirements.json)

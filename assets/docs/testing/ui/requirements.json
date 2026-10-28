@@ -2,7 +2,7 @@
   "product": "PROD-WORDPAIRS",
   "workspace": "\u003Crepo\u003E",
   "layer": "layer-1",
-  "readBackAtUtc": "2026-10-28T01:22:54.177333+00:00",
+  "readBackAtUtc": "2026-10-28T01:28:18.632921+00:00",
   "authority": "QBrain.AI",
   "records": {
     "currentLayer": {
@@ -1565,23 +1565,26 @@
         "body": "Each repository refresh-docs run publishes the validated authoritative GitHub wiki export with preserved review evidence and verified remote identity.",
         "workspaceId": "\u003Crepo\u003E",
         "priority": "high",
-        "status": "in_progress",
-        "notes": "Operator instruction27October2026: When using refresh-docs, publish exported wiki to https://github.com/sharpninja/wordpairs.wiki.git. Repository contract: AGENTS.md Documentation publication. Source/evidence: docs/submission/wiki-publication.json, docs/submission/hv-index.json, docs/testing/ui/persistence.md. This authorizes wiki commits/pushes, not application-repository commits or automated contest entry. Acceptance references TR-DOCS-WIKIPUBLISH-042#WIKI-01..03.",
+        "status": "completed",
+        "notes": "Operator instruction27October2026: When using refresh-docs, publish exported wiki to https://github.com/sharpninja/wordpairs.wiki.git. Repository contract: AGENTS.md Documentation publication. Source/evidence: docs/submission/wiki-publication.json, docs/submission/hv-index.json, docs/testing/ui/persistence.md. This authorizes wiki commits/pushes, not application-repository commits or automated contest entry. Acceptance references TR-DOCS-WIKIPUBLISH-042#WIKI-01..03.\nVerified first publication at wiki commit 62c60250feb869762eeffad0b689eac1be2a1579 with all270remote files byte-matched. Subsequent export includes this completion evidence; application repository untouched. Each future refresh must perform new readback/export/push verification and refresh evidence rather than inheriting this result.",
         "acceptanceCriteria": [
           {
             "id": "WIKI-01",
             "text": "Each refresh-docs reconciles authoritative QBrain records and mappings, verifies readback, exports the supported wiki and validates every configured page and scoped requirement ID before publication.",
-            "isSatisfied": false
+            "isSatisfied": true,
+            "evidence": "Verified wiki commit 62c60250feb869762eeffad0b689eac1be2a1579; complete remote Git tree readback 270files. Canonical export b6a44c6cc43dddcb473af18d504c64026ef75599f78c04863e4913afe1d0505c; docs/submission/wiki-publication.json; hostile publication approval99/99 and all retained prior rounds in docs/evidence/ui-gaps/hostile-validation.jsonl."
           },
           {
             "id": "WIKI-02",
             "text": "Publish the GitHub export to https://github.com/sharpninja/wordpairs.wiki.git, preserve unrelated pages, disclose publication-only link/asset transforms, and verify pushed commit and file hashes by remote Git readback.",
-            "isSatisfied": false
+            "isSatisfied": true,
+            "evidence": "Verified wiki commit 62c60250feb869762eeffad0b689eac1be2a1579; complete remote Git tree readback 270files. Canonical export b6a44c6cc43dddcb473af18d504c64026ef75599f78c04863e4913afe1d0505c; docs/submission/wiki-publication.json; hostile publication approval99/99 and all retained prior rounds in docs/evidence/ui-gaps/hostile-validation.jsonl."
           },
           {
             "id": "WIKI-03",
             "text": "Preserve all available hostile-validation receipts including rejected/superseded rounds and labeled reconstructions, bind approvals to source/evidence inventories, and exclude private runtime credentials/session files from the published evidence.",
-            "isSatisfied": false
+            "isSatisfied": true,
+            "evidence": "Verified wiki commit 62c60250feb869762eeffad0b689eac1be2a1579; complete remote Git tree readback 270files. Canonical export b6a44c6cc43dddcb473af18d504c64026ef75599f78c04863e4913afe1d0505c; docs/submission/wiki-publication.json; hostile publication approval99/99 and all retained prior rounds in docs/evidence/ui-gaps/hostile-validation.jsonl."
           }
         ],
         "scopeStartLayerKey": "layer-1"
@@ -4529,23 +4532,26 @@
         "title": "Verify requirements wiki publication",
         "workspaceId": "\u003Crepo\u003E",
         "priority": "high",
-        "status": "in_progress",
-        "notes": "Operator instruction27October2026: When using refresh-docs, publish exported wiki to https://github.com/sharpninja/wordpairs.wiki.git. Repository contract: AGENTS.md Documentation publication. Source/evidence: docs/submission/wiki-publication.json, docs/submission/hv-index.json, docs/testing/ui/persistence.md. This authorizes wiki commits/pushes, not application-repository commits or automated contest entry. Acceptance references TR-DOCS-WIKIPUBLISH-042#WIKI-01..03.",
+        "status": "completed",
+        "notes": "Operator instruction27October2026: When using refresh-docs, publish exported wiki to https://github.com/sharpninja/wordpairs.wiki.git. Repository contract: AGENTS.md Documentation publication. Source/evidence: docs/submission/wiki-publication.json, docs/submission/hv-index.json, docs/testing/ui/persistence.md. This authorizes wiki commits/pushes, not application-repository commits or automated contest entry. Acceptance references TR-DOCS-WIKIPUBLISH-042#WIKI-01..03.\nVerified first publication at wiki commit 62c60250feb869762eeffad0b689eac1be2a1579 with all270remote files byte-matched. Subsequent export includes this completion evidence; application repository untouched. Each future refresh must perform new readback/export/push verification and refresh evidence rather than inheriting this result.",
         "acceptanceCriteria": [
           {
             "id": "WIKI-01",
             "text": "Each refresh-docs reconciles authoritative QBrain records and mappings, verifies readback, exports the supported wiki and validates every configured page and scoped requirement ID before publication.",
-            "isSatisfied": false
+            "isSatisfied": true,
+            "evidence": "Verified wiki commit 62c60250feb869762eeffad0b689eac1be2a1579; complete remote Git tree readback 270files. Canonical export b6a44c6cc43dddcb473af18d504c64026ef75599f78c04863e4913afe1d0505c; docs/submission/wiki-publication.json; hostile publication approval99/99 and all retained prior rounds in docs/evidence/ui-gaps/hostile-validation.jsonl."
           },
           {
             "id": "WIKI-02",
             "text": "Publish the GitHub export to https://github.com/sharpninja/wordpairs.wiki.git, preserve unrelated pages, disclose publication-only link/asset transforms, and verify pushed commit and file hashes by remote Git readback.",
-            "isSatisfied": false
+            "isSatisfied": true,
+            "evidence": "Verified wiki commit 62c60250feb869762eeffad0b689eac1be2a1579; complete remote Git tree readback 270files. Canonical export b6a44c6cc43dddcb473af18d504c64026ef75599f78c04863e4913afe1d0505c; docs/submission/wiki-publication.json; hostile publication approval99/99 and all retained prior rounds in docs/evidence/ui-gaps/hostile-validation.jsonl."
           },
           {
             "id": "WIKI-03",
             "text": "Preserve all available hostile-validation receipts including rejected/superseded rounds and labeled reconstructions, bind approvals to source/evidence inventories, and exclude private runtime credentials/session files from the published evidence.",
-            "isSatisfied": false
+            "isSatisfied": true,
+            "evidence": "Verified wiki commit 62c60250feb869762eeffad0b689eac1be2a1579; complete remote Git tree readback 270files. Canonical export b6a44c6cc43dddcb473af18d504c64026ef75599f78c04863e4913afe1d0505c; docs/submission/wiki-publication.json; hostile publication approval99/99 and all retained prior rounds in docs/evidence/ui-gaps/hostile-validation.jsonl."
           }
         ],
         "scopeStartLayerKey": "layer-1"

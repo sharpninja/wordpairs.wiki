@@ -1,5 +1,5 @@
 {
-  "verifiedAtUtc": "2026-10-28T01:22:54.177333+00:00",
+  "verifiedAtUtc": "2026-10-28T01:28:18.632921+00:00",
   "status": "verified_readback",
   "product": "PROD-WORDPAIRS",
   "productName": "Word Pairs",
@@ -93,5 +93,8 @@
   },
   "execution": "implementation-receipt.json",
   "evidenceBoundary": "Final542unit,61isolated browserUI,68realSQL; prior5focusedseat repeated in final61. No real live2..25UI, physicalphone, OIDC or hosted contest proof.",
-  "wikiPublicationCriterionEntries": 6
+  "wikiPublicationCriterionEntries": 6,
+  "wikiPublicationCriteriaSatisfied": true,
+  "verifiedWikiCommit": "62c60250feb869762eeffad0b689eac1be2a1579",
+  "verifiedWikiFiles": 270
 }
