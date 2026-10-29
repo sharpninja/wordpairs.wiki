@@ -17,7 +17,7 @@ from browser fixtures.
 
 Current execution evidence is in [`phase6_execution.md`](phase6_execution.md), with subsequent administration behavior and validation in [`admin_acl_design.md`](admin_acl_design.md) and [`admin_acl_review_receipt.json`](admin_acl_review_receipt.json). The ordered gates below describe the completed coding sequence and the remaining deployment contract. They do not reopen completed phase approvals or impose a personal human sign-off gate.
 
-The subsequent [phone PWA extension](pwa_design.md) adds home-screen installation, standalone launch and a private-data-safe offline reconnect screen. It is tracked separately from historical coding-phase approvals and does not claim a hosted release or physical-phone installation from browser emulation.
+The earlier [phone PWA extension](pwa_design.md) documented public installation. It is historical for this release; the current [admin-only PWA](admin_pwa_release.md) retains separate hosted and physical-device verification.
 
 ## 1. Purpose and governing documents
 

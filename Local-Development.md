@@ -22,27 +22,21 @@ For a local production build, stop the development server, run `npm run build`, 
 | `WORDPAIRS_DATABASE_URL` | Private PostgreSQL application connection. The runtime always verifies TLS certificates and rejects URL options that override its TLS configuration. |
 | `WORDPAIRS_DATABASE_CA` | Optional PEM CA contents for a database with a private/local certificate authority. Supply the CA rather than disabling certificate verification. |
 | `WORDPAIRS_INVITE_SECRET` | Server invitation-signing secret of at least 32 characters. Generate it from cryptographic random bytes and retain it across restarts. |
-| `WORDPAIRS_ADMIN_PROFILE_IDS` | Optional comma-separated existing profile IDs that receive administrator authority. See bootstrap below. |
+| `WORDPAIRS_GITHUB_CLIENT_ID`, `WORDPAIRS_GITHUB_CLIENT_SECRET` | Server-only GitHub App credentials for the fixed-owner administrator sign-in. |
 | `WORDPAIRS_SUPABASE_URL`, `WORDPAIRS_SUPABASE_ANON_KEY`, `WORDPAIRS_SUPABASE_SERVICE_KEY`, `WORDPAIRS_SUPABASE_JWT_SECRET` | Realtime connection, private-channel authorization and outbox delivery configuration. All four are required to construct the Realtime adapter. |
-| `WORDPAIRS_OIDC_ISSUER`, `WORDPAIRS_OIDC_CLIENT_ID`, `WORDPAIRS_OIDC_CLIENT_SECRET` | Optional approved OIDC provider settings. Issuer, client ID and canonical origin enable the provider; a client secret is used when configured. The callback is `/api/auth/callback` on the canonical origin. Guest play does not require OIDC. |
 | `WORDPAIRS_SCHEDULER_SECRET` | Authorizes `/api/internal/deadlines` for scheduler delivery. Hosted scheduler configuration remains Phase 7 work. |
 
-Keep these settings on the server. The database URL, service key, JWT secret, signing secret and administrator allowlist must never become public build variables or Git content. `.env*`, `.vercel/`, `.mcpServer/` and the generated credential-bearing MCP trust marker are ignored by Git.
+Keep these settings on the server. The database URL, service key, JWT secret, signing secret and GitHub client secret must never become public build variables or Git content. `.env*`, `.vercel/`, `.mcpServer/` and the generated credential-bearing MCP trust marker are ignored by Git.
 
 ## First administrator
 
-Administration links are hidden until a verified session has the matching
-permission. Moderators see moderation/content links; administrators additionally
-see user-access management. Configuring an allowlist or an audited role grant is
-required; the application never chooses an administrator automatically.
-
-Continue as a guest or sign in, open **Profile details** and copy the displayed profile ID. Set `WORDPAIRS_ADMIN_PROFILE_IDS` to that ID in the server environment and restart the server. The allowlist uses profile IDs, not displayed aliases. Empty configuration grants no bootstrap authority. Prefer a durable signed-in profile for ongoing operations.
-
-Open `/admin` for moderation, `/admin/words` for word pairs and three ordered hints, and `/admin/users` to grant or revoke moderator, senior-moderator and administrator roles with reasons. Configured administrator authority is managed through the server allowlist. See the [permission matrix and transaction design](admin_acl_design.md).
+Open `/admin` and sign in with the configured GitHub App. The current release authorizes the fixed owner `sharpninja`; guest identities and the former profile-ID bootstrap do not grant administrator access. Open `/admin/words` to manage word pairs and three ordered hints. Role delegation and `/admin/users` are inactive. See the [current release configuration](admin_pwa_release.md).
 
 ## Guest-entry troubleshooting
 
-### OpenAI account registration
+### Historical OpenAI account registration
+
+The following registration attempt predates the guest-only release and is retained as history. OpenAI sign-in and these callbacks are inactive; they are not setup instructions for the current release.
 
 Website sign-in requires an issued OpenAI OIDC client registration. The current
 [official registration instructions](https://developers.openai.com/siwc/request-client-id)
@@ -56,12 +50,10 @@ Register these exact callbacks for the separately configured environments:
 - Staging: `https://wordpairs.vercel.app/api/auth/callback`
 - Production: `https://wordpairs-j9jf.vercel.app/api/auth/callback`
 
-After OpenAI issues the registration, set `WORDPAIRS_OIDC_ISSUER` and
+The former proposal was to set `WORDPAIRS_OIDC_ISSUER` and
 `WORDPAIRS_OIDC_CLIENT_ID` on the matching server target, plus
 `WORDPAIRS_OIDC_CLIENT_SECRET` only when issued for that client's authentication
-method, and redeploy. Verify a real sign-in on staging before claiming provider
-readiness. Unconfigured deployments show a disabled **Continue with ChatGPT**
-button and an explicit unavailable message; guest play remains available.
+method, then redeploy and verify a real sign-in. That proposal is superseded; the current game offers guest play only.
 
 On28October2026 the operator authorized an identity-only registration request
 for the OpenAI-sponsored Handshake competition, including the
@@ -76,11 +68,11 @@ If guest entry fails, verify the browser address exactly matches `WORDPAIRS_ORIG
 
 ## Phone installation
 
-Use an HTTPS origin for a phone installation. On Android, use the page's **Install Wordpairs** button when available, or the browser's **Install app / Add to Home screen** menu. On iPhone, use Safari → **Share → Add to Home Screen**; keep **Open as Web App** enabled if offered. Installed launches use `/play`; installation on a different origin can have separate cookies/profile state. Use a durable sign-in for cross-device identity.
+The administrator app alone is installable: open `/admin` on an HTTPS origin and use its install guidance. The public game has no PWA install prompt or manifest. Installation on a different origin can have separate cookies and session state. Physical-device installation remains to be verified.
 
 `http://localhost` and loopback are development exceptions, but a phone opening `http://<LAN-IP>:3000` is not a secure origin. HTTPS hosting or a deliberately configured trusted development HTTPS origin is needed; this feature does not create a public tunnel or deployment. The existing `WORDPAIRS_ORIGIN` exact-origin rule still applies.
 
-The worker registers at `/sw.js` and stores only `/offline.html` plus public icons. It never stores game/session/admin responses or replays actions offline. Close all existing app windows to allow a waiting update to activate. Bump the worker cache version when offline assets change. Do not simply delete the worker URL to roll back an installed worker; see [PWA lifecycle and rollback](pwa_design.md).
+The current admin worker is scoped to `/admin` and must not cache private pages or API responses. The former root worker is retained to retire previous public installations. See the [admin PWA release record](admin_pwa_release.md) for its current behavior.
 
 ## Source layout
 
@@ -124,7 +116,7 @@ Replace the example expiry and spell PowerShell parameters with a space before t
 
 The lease watcher captures its generation, exact container IDs/labels and Linux process start tokens. An obsolete watcher leaves a replacement lease alone. Restart the watcher after deliberately replacing its app/worker so it captures the new processes, preserving the same authorized expiry. It deletes only the matching endpoint and its captured resources. Cleanup failures remain explicit. The original runtime and game data survive. A stopped live runtime configuration must not be reused until its services are started again; rollback uses the original private runtime and a compatible build. To stop owned Realtime manually use `start-local-realtime.ps1` with the same runtime/origin and `-Stop`.
 
-Verify `/play`, `/manifest.webmanifest`, `/sw.js`, private `/api/realtime`, actual channel subscription, the worker result and durable pending count. A successful HTTP shell alone cannot verify game delivery. See [live game design and evidence](room_sync_fix.md).
+Verify `/play`, private `/api/realtime`, actual channel subscription, the worker result and durable pending count. Verify the admin manifest separately at `/admin/manifest.webmanifest`. A successful HTTP shell alone cannot verify game delivery. See [live game design and evidence](room_sync_fix.md).
 
 For repeatable real UI testing without ngrok, use `scripts/run-local-ui-integration.ps1` after building. It creates owned disposable TLS PostgreSQL containers on bounded volatile test storage, applies migrations, verifies the exact application URL over TLS, and serves private loopback HTTPS. Never pair separate brokers with the same game database: competing publishers share its global outbox and can acknowledge notifications delivered to the wrong broker. The runner owns and removes its generated database and services; the original game database survives. See [testing](testing.md#disposable-loopback-https-ui-harness) for prerequisites, bounds and evidence qualifications.
 
