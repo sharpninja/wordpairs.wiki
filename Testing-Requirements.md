@@ -894,6 +894,7 @@ Given a player is in a room, when they share its room code or deep link, then an
 - [x] Given a player is in a room, when they share its room code or deep link, then another player can use either invitation to reach the intended room, subject to an open slot. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
 - [ ] Given a player in an active room, when they choose Copy Invitation Link and link creation and clipboard access succeed, the generated inviter-bound link is copied and displayed, with an accessible confirmation.
 - [ ] Given a generated invitation link, when clipboard access is unavailable or denied, the link remains visible for manual copying and an accessible message explains that automatic copying failed.
+- [ ] Given a player requests an invitation, if creation fails or returns no link, no new link is shown or copied, no copy-success confirmation is announced, and an accessible error is shown.
 
 
 ## TEST-ROOMJOINING
@@ -942,6 +943,7 @@ Verify fresh/versioned migrations and repeatable credential-redacted provisionin
 - [ ] Verify fresh/versioned migrations and repeatable credential-redacted provisioning with separated Preview/Production settings; actual provisioning entry point and hosted checks remain Phase7. (evidence: Verification contract recorded; local partial evidence retained, Phase7 completion not claimed.)
 - [ ] Provide a manually invoked, repeatable provisioning script using the Supabase and Vercel CLIs. It must create or link the projects, apply version-controlled database migrations, and set required Vercel environment variables for Preview and Production. The script must accept authenticated credentials from the operator’s environment, never commit or print secret values, and avoid configuring paid resources. (evidence: Local implementation/fixtures may cover part of this obligation; Phase7 operational completion is not claimed.)
 - [ ] Deadline scheduler: Store versioned deadline jobs in Postgres and process due jobs using Supabase Cron/`pg_cron` at one-second cadence; each job calls a transactional database function, with stale-version and duplicate delivery as no-ops. This is a TR technical choice; verify current Free-plan capability at Phase 7 deployment entry after coding. (evidence: Requirement imported; operational portions remain unverified until the documented Phase7 check.)
+- [ ] Given the planner is supplied recorded hosted history of core 001 through 011 followed by the hosted scheduler and private realtime migrations, it proposes later core extensions in order; changed, out-of-order, or unknown longer history is rejected before applying any migration.
 
 
 ## TEST-STATEAUTHORITY
