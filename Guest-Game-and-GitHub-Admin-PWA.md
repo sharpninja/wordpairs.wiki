@@ -238,17 +238,28 @@ Claude Opus round2 rejected the corrective candidate at95%accuracy and
 planner edit, continued extension of a Node script tool, an incomplete candidate
 source hash manifest, and missing pre-run analyzer receipts for the JUnit/TRX
 adapter scripts. The full verdict and request/response receipts remain under
-`docs/receipts/hv/`. None of the four findings is represented as resolved by a
-reviewer yet.
+`docs/receipts/hv/`. Later reviews and dispositions are recorded below.
 
 For the next review, a PowerShell schema planner and CLI replace the Node planner.
-The planner's six contract cases were written and run against correct and
-intentionally wrong mocks before the PowerShell implementation. Their original
-JUnit, mock-gate summary, real-run JUnit and adapted TRX receipts are in
+An initial planner module and five-case mock gate preceded the sixth test case;
+the six-case gate preceded the final module edit, not the initial module. A later
+catch-up gate added a rejecting negative control for every case. These receipts do
+not change the original chronology. The mock-gate summary, real-run JUnit and adapted TRX receipts are in
 `docs/evidence/hosting/guest-admin-recovery/planner-*`. The tracked source-manifest
 generator enumerates literal Git paths, including bracketed routes, public assets
-and root test/build configuration; its current path-set check covers276 files.
+and root test/build configuration; the frozen review manifest records its path count.
 The adapter analyzer receipt records parser and ScriptAnalyzer results for both
 scripts before the fresh three-fixture run. These are local process receipts, not
 approval to deploy. The final source manifest and all execution reports must be
 regenerated against the frozen source revision that the next hostile review sees.
+
+Round3 first ended incomplete during the MCP outage. Its later Claude Opus retry
+returned DISAGREE at95% accuracy and93% completeness: 31 PASS, four FAIL and three
+UNKNOWN. Round4 returned DISAGREE at96% accuracy and94% completeness: 35 PASS,
+five FAIL and three UNKNOWN. The full request, response, findings and protected
+originals are retained under `docs/receipts/hv/` and its privacy-export records.
+The round4 findings prompted a deterministic reaction-clock test, complete
+PowerShell analyzer coverage, corrected current-scope documentation and per-run
+test metadata. Those changes require fresh tests and independent review; the
+earlier chronology and unresolved reviewer-effort and prior-triage uncertainties
+remain historical facts.

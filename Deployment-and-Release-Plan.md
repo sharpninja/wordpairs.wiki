@@ -23,7 +23,7 @@ domain and matching isolated Supabase project. This supersedes the single-projec
 Staging Preview proposal below. The [execution record](hosting_execution.md)
 documents the current server-only configuration, scheduler, migrations and evidence.
 
-Phone home-screen installation is implemented in the [PWA extension](pwa_design.md). Production must serve the application, `/manifest.webmanifest`, `/sw.js`, `/offline.html` and `/icons/*` from the same HTTPS origin. Preserve the worker's no-cache/no-store JavaScript headers and root scope. Operational checks must install and relaunch on actual Android/iPhone devices, verify standalone `/play`, offline reconnect guidance and recovery online. Local Chromium diagnostics and iPhone user-agent tests do not establish a physical-device installation or a hosted release. No deployment was performed as part of adding PWA support.
+The current installation contract is the admin-only PWA in [guest game and GitHub admin PWA](admin_pwa_release.md). The public game has no installation prompt or manifest; `/sw.js` retires the former public worker. Operational checks for the admin app must separately verify hosted GitHub sign-in, installation and relaunch on physical devices. Local Chromium diagnostics do not establish those observations.
 
 This document defines how Wordpairs will be provisioned, built, deployed, operated, rolled back, and released under the project's current constraints. Deployment, provisioning, build/SWBOM, and environment-isolation checks are bound to technical requirements TR-20–TR-29, not to ACs. Any live deployment/account/database checks are TR-only integration or operational evidence and cannot satisfy the AC mock-coverage gate. The public landing behavior remains covered by active AC-43 and AC-50 tests against local components and mocked projections; deployed smoke checks are operational diagnostics only.
 
@@ -75,7 +75,7 @@ Supabase Free currently permits two free projects across an owner's/admin's orga
 
 ### Administration configuration
 
-Apply migration `010_access_control.sql` before using the [administration/ACL extension](admin_acl_design.md). Set `WORDPAIRS_ADMIN_PROFILE_IDS` only in the server environment to a comma-separated list of existing profile IDs. The authenticated profile panel shows the current ID. Never use a `NEXT_PUBLIC_` variable for this setting and never set it from browser input. Restart/redeploy when changing the allowlist. An empty value grants no bootstrap authority; there is no default administrator account or password. Persisted grants can then be managed at `/admin/users` by an effective administrator. Use durable signed-in profiles for operational administrators; losing guest browser data loses access to that guest identity. Separate Preview and Production administrator lists and databases.
+The earlier profile-ID bootstrap and role-delegation workflow in the [administration/ACL extension](admin_acl_design.md) is historical for this release. The current server-only GitHub App configuration and fixed-owner authorization are specified in [guest game and GitHub admin PWA](admin_pwa_release.md); `/admin/users` does not manage grants in the current release. Staging and production retain separate configuration and databases.
 
 ### 4.1 Preconditions
 
