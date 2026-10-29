@@ -1,6 +1,9 @@
 # Testing and evidence
 
-The [UI test case index](https://github.com/sharpninja/wordpairs/wiki/UI-Index) links 58 design-derived specifications, source/state/transition coverage, resolved design gaps and the verified QBrain synchronization receipt. Product Word Pairs (`PROD-WORDPAIRS`) owns this workspace's requirements. New UI decisions are pending implementation and testing; documentation does not establish execution results, and historical evidence remains unchanged. Update requirements, case notes and these linked exports together under the [synchronization contract](https://github.com/sharpninja/wordpairs/wiki/UI-Persistence).
+Current release scope: [guest-only game and owner-only GitHub admin PWA](admin_pwa_release.md). Configure server-only WORDPAIRS_GITHUB_CLIENT_ID/WORDPAIRS_GITHUB_CLIENT_SECRET and the exact canonical origin for administration. Public OpenAI/member sign-in, user delegation, nominations and community-submission UI are inactive. Public pages have no install metadata/controls; admin manifest/worker launch at /admin. Earlier feature counts and provider/delegation instructions below describe their historical snapshots. Current active browser tests use playwright.pwa.config.ts; superseded community cases are retained under docs/testing/historical/.
+
+
+The [UI test case index](testing/ui/index.md) links 58 design-derived specifications, source/state/transition coverage, resolved design gaps and the verified QBrain synchronization receipt. Product Word Pairs (`PROD-WORDPAIRS`) owns this workspace's requirements. New UI decisions are pending implementation and testing; documentation does not establish execution results, and historical evidence remains unchanged. Update requirements, case notes and these linked exports together under the [synchronization contract](testing/ui/persistence.md).
 
 Run commands from the repository root after `npm ci`. The default unit suite uses injected ports and local fixtures. Database and browser suites are separate commands, with their boundaries disclosed below.
 
@@ -37,7 +40,7 @@ try {
 exit $testExit
 ```
 
-This is a host-specific workaround; choose an adequately provisioned short writable scratch path on another machine. The underlying diagnosis and prior failed runs remain in [Phase 6 evidence](https://github.com/sharpninja/wordpairs/wiki/Phase-6-Execution).
+This is a host-specific workaround; choose an adequately provisioned short writable scratch path on another machine. The underlying diagnosis and prior failed runs remain in [Phase 6 evidence](phase6_execution.md).
 
 ## Verified administration candidate, 27 October 2026
 
@@ -53,7 +56,7 @@ This is a host-specific workaround; choose an adequately provisioned short writa
 
 The multiplayer suite contributes 24 database games, 324 player participations and 2,592 accepted round solves. It checks complete eight-round play, all hint/scoring stages, concurrent conflicts/retries, final standings and exactly-once profile awards. The first combined PostgreSQL run passed 65/66 but hit a 60-second fixture timeout at 25 players while the host was busy. Increasing that fixture's wall-clock budget to 120 seconds retained its assertions; the clean complete rerun passed 66/66. The failure and rerun completion records are retained.
 
-The [hostile review receipt](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/admin_acl_review_receipt.json) identifies the exact [189-file snapshot](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/admin_acl_review_manifest.json), independently checked source hashes, resolved findings and evidence qualifications. Approval was 99/100 in accuracy and completeness with no unresolved material finding. [Completion logs](https://github.com/sharpninja/wordpairs/wiki/Evidence-Index) preserve the unit/build results, the first database failure, the passing database rerun and the production browser result. Later documentation maintenance does not alter that historical snapshot or claim review of subsequently edited documentation.
+The [hostile review receipt](admin_acl_review_receipt.json) identifies the exact [189-file snapshot](admin_acl_review_manifest.json), independently checked source hashes, resolved findings and evidence qualifications. Approval was 99/100 in accuracy and completeness with no unresolved material finding. [Completion logs](evidence/admin/) preserve the unit/build results, the first database failure, the passing database rerun and the production browser result. Later documentation maintenance does not alter that historical snapshot or claim review of subsequently edited documentation.
 
 ## Phone PWA verification
 
@@ -71,7 +74,7 @@ Browser prompt events are synthetic lifecycle checks, iPhone user-agent screensh
 
 Administration browser journeys use HTTP fixtures. The catalog journey invokes the real content application/domain code with an in-memory transaction port; it does not prove PostgreSQL authorization. Separate real PostgreSQL tests cover trusted environment bootstrap, actual route handlers, role authorization, revocation races, final-administrator protection, canonical retries, audit rollback, immutable catalog versions and the 4096-version ceiling. Those route tests substitute only the test database TLS connection factory for disposable plaintext PostgreSQL; production TLS verification remains enabled.
 
-Phone captures received independent agent visual inspection, alongside automated interaction/layout checks. Human feedback is optional and no personal human sign-off is claimed. Historical Phase 6 source-bound AC mapping remains in [the acceptance inventory](https://github.com/sharpninja/wordpairs/wiki/Acceptance-Criteria-Test-Inventory), [gap analysis](https://github.com/sharpninja/wordpairs/wiki/Acceptance-Criteria-Gap-Analysis) and [execution record](https://github.com/sharpninja/wordpairs/wiki/Phase-6-Execution). Its four actual Realtime tests describe that historical run; the administration extension did not claim a new Realtime run. Database and transport evidence supplements the AC contract evidence. Hosted deployment and live provider/account validation remain Phase 7 work.
+Phone captures received independent agent visual inspection, alongside automated interaction/layout checks. Human feedback is optional and no personal human sign-off is claimed. Historical Phase 6 source-bound AC mapping remains in [the acceptance inventory](ac_test_inventory.md), [gap analysis](ac_gap_analysis.md) and [execution record](phase6_execution.md). Its four actual Realtime tests describe that historical run; the administration extension did not claim a new Realtime run. Database and transport evidence supplements the AC contract evidence. Hosted deployment and live provider/account validation remain Phase 7 work.
 
 ## Real UI multiplayer integration
 
@@ -127,4 +130,4 @@ The real heartbeat response-body regression runs with `pwsh -NoProfile -File scr
 
 ## UI gap implementation regression
 
-The [UI implementation record](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Implementation) links TEST-REVIEWCHANGES-140 through TEST-NOSOLVERFALLBACK-146 plus admission/code variants to repeatable UI tests, focused domain/lifecycle tests and disposable SQL checks. The execution receipt records final counts and source hashes. The responsive matrix includes320x568,390x844,844x390,320CSS-pixel/4x-scale zoom equivalence and200%text enlargement; captures are bounded viewport images. Native profile dialog Cancel/Escape, unchanged mutation counts, private drafts, same-profile replacement sessions, late denial races, acknowledged room destinations and DOM announcements/focus are exercised. This is distinct from real private-push delivery and physical-phone installation.
+The [UI implementation record](testing/ui/implementation.md) links TEST-REVIEWCHANGES-140 through TEST-NOSOLVERFALLBACK-146 plus admission/code variants to repeatable UI tests, focused domain/lifecycle tests and disposable SQL checks. The execution receipt records final counts and source hashes. The responsive matrix includes320x568,390x844,844x390,320CSS-pixel/4x-scale zoom equivalence and200%text enlargement; captures are bounded viewport images. Native profile dialog Cancel/Escape, unchanged mutation counts, private drafts, same-profile replacement sessions, late denial races, acknowledged room destinations and DOM announcements/focus are exercised. This is distinct from real private-push delivery and physical-phone installation.

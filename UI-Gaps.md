@@ -1,6 +1,6 @@
 # Criterion-level documentation and execution audit
 
-All421structured entries come from authoritative QBrain readback. A case reference alone does not prove a compound criterion. [Implementation evidence](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/implementation-receipt.json) identifies executed UI-DEC cases and distinct test tiers; [contest obligations](https://github.com/sharpninja/wordpairs/wiki/Contest-Readiness) remain unsatisfied. Historical evidence is preserved.
+All421structured entries come from authoritative QBrain readback. A case reference alone does not prove a compound criterion. [Implementation evidence](implementation-receipt.json) identifies executed UI-DEC cases and distinct test tiers; [contest obligations](../../submission/README.md) remain unsatisfied. Historical evidence is preserved.
 
 | Parent criterion | Current QBrain satisfied | UI case / remaining verification boundary |
 | --- | --- | --- |

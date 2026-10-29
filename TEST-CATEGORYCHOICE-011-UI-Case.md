@@ -1,14 +1,14 @@
 # TEST-CATEGORYCHOICE-011 - AC-11: Category choice
 
-Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
+Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](../receipt.json); this documentation run executed no application tests.
 
 | Field | Specification |
 | --- | --- |
 | Objective | Verify AC-11: Category choice. |
 | QBrain reference/scope | `TEST-CATEGORYCHOICE-011`; Word Pairs / `PROD-WORDPAIRS`; workspace `<home>/github/WordGame/.mcpServer/wordpairs`; layer `layer-1` |
-| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
-| Source links | [word_association_round_flow.svg](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_round_flow.svg) |
-| Frame/element identifiers | ROUND-FLOW, ROUND-NODE-L, ROUND-TRANS-K-L, ROUND-TRANS-L-D, MSG-M36, MSG-M37, MSG-M38, MSG-M39, MSG-FLOW, SCREEN-CHOOSER, STATE-CHOOSER-01, STATE-CHOOSER-02, STATE-CHOOSER-03, SCREEN-SUMMARY, STATE-SUMMARY-01, STATE-SUMMARY-02, STATE-SUMMARY-03; exact SVG anchors are listed in [coverage.md](https://github.com/sharpninja/wordpairs/wiki/UI-Coverage) |
+| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](../sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
+| Source links | [word_association_round_flow.svg](../../../word_association_round_flow.svg) |
+| Frame/element identifiers | ROUND-FLOW, ROUND-NODE-L, ROUND-TRANS-K-L, ROUND-TRANS-L-D, MSG-M36, MSG-M37, MSG-M38, MSG-M39, MSG-FLOW, SCREEN-CHOOSER, STATE-CHOOSER-01, STATE-CHOOSER-02, STATE-CHOOSER-03, SCREEN-SUMMARY, STATE-SUMMARY-01, STATE-SUMMARY-02, STATE-SUMMARY-03; exact SVG anchors are listed in [coverage.md](../coverage.md) |
 | FR/TR → specific AC references | `FR-ANCHORSELECTION-007#AC-11` |
 | Priority | high |
 | Platform/viewport | Phone Chromium/Android and Safari/iPhone where applicable; project matrix320x568,390x844,844x390;1280px at400%zoom and200%text enlargement. OS-native installation is a separate physical-device dependency. |

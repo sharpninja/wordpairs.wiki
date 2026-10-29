@@ -1,15 +1,18 @@
 # Wordpairs Architecture Design
 
+Current release scope: [guest-only game and owner-only GitHub admin PWA](admin_pwa_release.md). Configure server-only WORDPAIRS_GITHUB_CLIENT_ID/WORDPAIRS_GITHUB_CLIENT_SECRET and the exact canonical origin for administration. Public OpenAI/member sign-in, user delegation, nominations and community-submission UI are inactive. Public pages have no install metadata/controls; admin manifest/worker launch at /admin. Earlier feature counts and provider/delegation instructions below describe their historical snapshots. Current active browser tests use playwright.pwa.config.ts; superseded community cases are retained under docs/testing/historical/.
+
+
 **Requirements traceability, DDD component split, and design-pattern class views**  
 Version 1.1 · 27 October 2026 · Derived from Requirements v2.6 and the administration/ACL extension
 
-This document maps every baseline functional requirement (FR-01–FR-22) and technical requirement (TR-01–TR-31) to bounded contexts, application components and logical classes. Names below describe responsibilities, not mandatory programming-language syntax. Coding Phases 1–6 are complete; the administration extension is documented separately below. Vercel and Supabase/Postgres remain the selected deployment and persistence target (TR-20–TR-24), with hosted deployment work in Phase 7. The implementation is a Next.js/TypeScript modular monolith with the Phase 0-approved interfaces. The diagrams are SVG assets embedded here; the current source layout is documented in [local development](https://github.com/sharpninja/wordpairs/wiki/Local-Development).
+This document maps every baseline functional requirement (FR-01–FR-22) and technical requirement (TR-01–TR-31) to bounded contexts, application components and logical classes. Names below describe responsibilities, not mandatory programming-language syntax. Coding Phases 1–6 are complete; the administration extension is documented separately below. Vercel and Supabase/Postgres remain the selected deployment and persistence target (TR-20–TR-24), with hosted deployment work in Phase 7. The implementation is a Next.js/TypeScript modular monolith with the Phase 0-approved interfaces. The diagrams are SVG assets embedded here; the current source layout is documented in [local development](local_development.md).
 
 ## Architecture rules
 
-The [phone PWA extension](https://github.com/sharpninja/wordpairs/wiki/Phone-Installation-and-PWA) adds a native Next manifest, original install icons, secure root worker registration and browser-controlled installation guidance. Its worker caches only a self-contained offline document and an explicit public icon allowlist. API/authentication/realtime traffic, mutations and private server-rendered/RSC data stay on the network; navigation failures display reconnect guidance. Updates wait for existing app windows to close. No domain, persistence or authorization rules move into the worker.
+The [phone PWA extension](pwa_design.md) adds a native Next manifest, original install icons, secure root worker registration and browser-controlled installation guidance. Its worker caches only a self-contained offline document and an explicit public icon allowlist. API/authentication/realtime traffic, mutations and private server-rendered/RSC data stay on the network; navigation failures display reconnect guidance. Updates wait for existing app windows to close. No domain, persistence or authorization rules move into the worker.
 
-The [administration and ACL extension](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control), requested 27 October 2026, adds `/admin`, `/admin/words`, and `/admin/users`, an explicit permission matrix, server-configured bootstrap administrators, serialized role assignment and immutable pair revisions. It extends the implemented baseline without changing historical phase approval receipts. Identity roles are reloaded server-side; UI visibility is never the permission boundary.
+The [administration and ACL extension](admin_acl_design.md), requested 27 October 2026, adds `/admin`, `/admin/words`, and `/admin/users`, an explicit permission matrix, server-configured bootstrap administrators, serialized role assignment and immutable pair revisions. It extends the implemented baseline without changing historical phase approval receipts. Identity roles are reloaded server-side; UI visibility is never the permission boundary.
 
 - Domain policies contain each business rule once and import no Next.js, React, Supabase, or transport code.
 - Application use cases orchestrate domain decisions and ports; route handlers validate/translate transport input and call use cases.
@@ -21,7 +24,7 @@ The [administration and ACL extension](https://github.com/sharpninja/wordpairs/w
 
 ## DDD component diagram
 
-![Wordpairs DDD bounded contexts and adapter boundary](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/architecture_ddd_components.svg)
+![Wordpairs DDD bounded contexts and adapter boundary](architecture_ddd_components.svg)
 
 The component view places identity, room/lobby, gameplay, content/moderation, and public read models behind the application boundary. The domain class map shows representative core classes and their relationships in each context, including identity, catalog/moderation, reactions, and public/player projections. The traceability tables below are the complete requirement-to-class index; the class diagrams show the design-pattern structures and principal relationships rather than repeating every class name from every row. The room and game contexts are separate domain modules with their own aggregates and repositories. Shared identity is referenced by stable `PlayerId` values. Content review produces approved catalog records consumed by gameplay through a read-only catalog port. The public landing context reads curated projections and cannot query private room or answer state.
 
@@ -29,13 +32,13 @@ The component view places identity, room/lobby, gameplay, content/moderation, an
 
 ### Cross-context domain class map and policy strategies
 
-![Domain aggregates, entities, value objects, and policies](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/architecture_domain_classes.svg)
+![Domain aggregates, entities, value objects, and policies](architecture_domain_classes.svg)
 
 The diagram includes central classes from Identity & Profile, Room & Lobby, Gameplay, Content & Moderation, and Read Models/Room Events, along with named policies and infrastructure ports. Policies encode the resolved v2.6 product rules for answer matching, match length, tiebreak treatment, and public leaderboard contract. Domain rules do not depend on persistence.
 
 ### Transactional command, idempotency, and outbox patterns
 
-![Command and concurrency pattern classes](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/architecture_command_classes.svg)
+![Command and concurrency pattern classes](architecture_command_classes.svg)
 
 The command path validates the command key, locks/reloads the aggregate in one transaction, applies one domain decision, saves the new version and idempotency result, and writes an outbox event before commit. A versioned deadline command makes stale timer callbacks harmless. Outbox delivery retries by event ID and cannot reapply a command.
 
@@ -131,10 +134,10 @@ This matrix intentionally covers FR-01 through FR-22 and TR-01 through TR-31, in
 
 ## Local live multiplayer extension
 
-The temporary local runtime uses the existing game database and an isolated Realtime internal database. A loopback gateway exposes app and approved Realtime paths through one HTTPS origin. A serialized authenticated worker advances durable deadlines and publishes bounded outbox batches independently of browser reads. Notifications remain per-profile invalidation metadata; all state reads still enforce actor authorization. See [live runtime and UI verification](https://github.com/sharpninja/wordpairs/wiki/Live-Multiplayer-and-UI-Integration). Hosted Phase7 provisioning remains separate.
+The temporary local runtime uses the existing game database and an isolated Realtime internal database. A loopback gateway exposes app and approved Realtime paths through one HTTPS origin. A serialized authenticated worker advances durable deadlines and publishes bounded outbox batches independently of browser reads. Notifications remain per-profile invalidation metadata; all state reads still enforce actor authorization. See [live runtime and UI verification](room_sync_fix.md). Hosted Phase7 provisioning remains separate.
 
 The repeatable loopback HTTPS UI harness gives its separate Realtime broker a separate migrated game database and outbox. Sharing the public runtime's game database across two brokers would let one publisher acknowledge events delivered to the other broker, losing notifications. Strict-TLS application-URL identity verification precedes publisher startup; cleanup failures preserve owned recovery receipts. The original public game database remains intact.
 
 ## UI decision implementation extension
 
-[UI-DEC-01..08 implementation](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Implementation) documents the additional moderation states, identity/session-bound memory state, acknowledged result consumption and discovery recovery. Content commands still commit under fresh server roles, expected versions, idempotency and the existing audit/outbox transaction. No-solver summary jobs now use the existing stage dispatcher for a3-second automatic-advance delay; late workers start a full initial answer interval, and catalog revision races preserve retryability rather than losing the job. See the linked execution receipt for the reviewed source snapshot and fixture/SQL boundaries.
+[UI-DEC-01..08 implementation](testing/ui/implementation.md) documents the additional moderation states, identity/session-bound memory state, acknowledged result consumption and discovery recovery. Content commands still commit under fresh server roles, expected versions, idempotency and the existing audit/outbox transaction. No-solver summary jobs now use the existing stage dispatcher for a3-second automatic-advance delay; late workers start a full initial answer interval, and catalog revision races preserve retryability rather than losing the job. See the linked execution receipt for the reviewed source snapshot and fixture/SQL boundaries.

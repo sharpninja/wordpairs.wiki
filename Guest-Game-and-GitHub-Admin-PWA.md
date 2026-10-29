@@ -1,0 +1,234 @@
+# Guest game and GitHub admin PWA release
+
+Current operator scope, 28 October 2026. This document supersedes the public
+OpenAI sign-in, public PWA installation and browser role-delegation portions of
+the earlier designs. QBrain is authoritative; this is its linked implementation
+and verification projection. Implementation and hosted rollout are in progress.
+
+## Behavior and boundaries
+
+The public game accepts guests only. Generated aliases, icons, browser-persistent
+guest credentials, rooms, private live updates and reactions remain available.
+Public OpenAI login/callback routes return404. Public session responses expose no
+administration permissions, stored/bootstrap grants do not elevate guests, and
+member-shaped public sessions are rejected. Community suggestion/nomination UI
+and the former `/content` entry are inactive in this release.
+
+Administration uses the registered [Word Pairs Admin GitHub App](https://github.com/settings/apps/word-pairs-admin-sharpninja).
+Only verified GitHub numeric account16146732 and login `sharpninja` can complete
+sign-in. The private App requests no repository, organization or email permissions
+and has no webhook. User-access delegation is disabled: `/admin/users` redirects
+to `/admin` and its API returns404 without touching access storage. Existing ACL
+and community policy/domain/history remain preserved for future scope.
+
+Server configuration uses `WORDPAIRS_GITHUB_CLIENT_ID` and
+`WORDPAIRS_GITHUB_CLIENT_SECRET`, never public-prefixed variables. Both callback
+URLs are registered exactly:
+
+- `https://wordpairs.vercel.app/api/auth/github/callback` (staging).
+- `https://wordpairs-j9jf.vercel.app/api/auth/github/callback` (production).
+
+The provider uses Authorization Code with S256PKCE and state. Existing persisted
+challenges are browser-bound, expire after10minutes and are consumed before
+callback validation. The server exchanges the code and verifies `/user`; it
+retains neither GitHub access/refresh tokens nor provider email. Admin cookies
+`wp_admin`/`wp_admin_login` and stored hashes have a separate `github-admin` purpose
+namespace from `wp_session`. Copying a guest token into an admin cookie or the
+reverse cannot authenticate. Admin login/logout leaves the guest session intact.
+Admin responses are private/no-store; logout requires the canonical same origin.
+
+## Installation and offline behavior
+
+Only the admin layout links `/admin/manifest.webmanifest`. Its stable identity,
+start URL and scope are `/admin`; display is standalone and its name is Wordpairs
+Admin. Existing opaque192/512 PNGs, maskable icon and Apple touch icon are reused.
+The manifest is an explicit route because nested `admin/manifest.ts` is not a
+recognized metadata convention in the installed Next.js version.
+
+Authenticated admin UI offers installation and phone instructions. It registers
+`/admin-sw.js` with scope `/admin`, `updateViaCache: none`, no-store script headers
+and `Service-Worker-Allowed: /admin`. The worker handles only same-origin GET
+admin document navigation. HTTP errors pass through; a network failure receives
+the generic `/admin-offline.html` reconnect/sign-in screen. API/auth/RSC requests,
+mutations and public game navigation receive no offline fallback. No operation
+is queued for later execution.
+
+Only the offline document and four public icons are cached under
+`wordpairs-admin-pwa-v1`. Sessions, profiles, admin HTML, answers, room projections,
+credentials and mutation responses are never put in CacheStorage. Normal admin
+updates wait for active clients and delete only older admin cache versions.
+
+Public pages have no manifest or install controls. The former `/sw.js` remains
+as a retirement worker with no fetch handler; it deletes only `wordpairs-pwa-*`
+caches and unregisters itself. Root cleanup recognizes only that exact former
+root registration and cache prefix, preserving admin and unrelated apps. Website
+code cannot remove an existing OS home-screen icon or prevent browser bookmarks.
+
+## Traceability and repeatable cases
+
+QBrain records: `FR-GUESTADMIN-031`, `TR-GITHUB-ADMIN-043`,
+`TEST-GITHUBADMIN-149`; updated existing `FR-IDENTITY-018`,
+`FR-PLAYERPROFILE-002`, `FR-ADMINPAGES-023`, `FR-PHONEINSTALL-026`,
+`TR-IDENTITY-AUTHENTICATION-016`, `TR-PWA-INSTALLATION-036`,
+`TR-PWA-CACHEPRIVACY-037`, `TEST-ADMINUI-136`, `TEST-PWAINSTALL-137`,
+`TEST-PWAPRIVACY-138` and `TEST-IDENTITYAUTHENTICATION-116`. Native mappings
+preserve prior edges. Changed criteria remain unsatisfied until their new evidence
+and independent review justify a separate status update.
+
+- `FR-GUESTADMIN-031#GA-01/02` maps public guest-only behavior and disabled secured
+  entry to identity/content/admin HTTP tests and the rendered navigation/content
+  browser journeys. Original multi-account community UI cases are retained in
+  `docs/testing/historical/*.spec.ts.txt`; inactive features are not silently
+  represented as current successful UI coverage. Domain/transaction tests remain.
+- `FR-GUESTADMIN-031#GA-03/04/08` and `TR-GITHUB-ADMIN-043#GA-03/04/08` map to
+  `TEST-GITHUBADMIN-149` and `TEST-ADMINUI-136`. Provider fakes cover wrong numeric
+  ID, wrong login, malformed state/PKCE, denied/token/network failures and claim
+  minimization. Actual runtime/repository composition tests cover token namespace
+  isolation, stripped guest grants and separate logout. HTTP tests cover cookies,
+  malformed callback parameters, CSRF and private responses. Rendered pages test
+  direct guest denial, safe callback feedback, logout, stale responses and retries.
+- `FR-PHONEINSTALL-026#PWA-01..05` and `TR-PWA-INSTALLATION-036` map to
+  `TEST-PWAINSTALL-137`: inspect actual production HTML/manifest/icons; await real
+  worker activation; inspect unfiltered Chromium installability diagnostics using
+  a disposable regular profile; exercise click-only prompts and standalone hiding.
+- `FR-PHONEINSTALL-026#PWA-06..09`, `TR-PWA-CACHEPRIVACY-037` and
+  `FR-GUESTADMIN-031#GA-05..07` map to `TEST-PWAPRIVACY-138`: inspect the actual
+  static cache allowlist, abort the real worker's outgoing network request, require
+  a fresh admin URL response from that worker, assert generic offline content and failed private/API/public
+  requests, reconnect and require authentication again. Deterministic worker and
+  client tests preserve unrelated registrations/caches during legacy retirement.
+- `FR-GUESTADMIN-031#GA-09` maps welcome/profile card whitespace to actual
+ 390px/1440px browser geometry and screenshots. Responsive padding is20px minimum
+  on phones and32px on desktop, with no horizontal overflow.
+
+`TEST-GITHUBADMIN-149` objective is to prove that guest gameplay cannot grant
+administration and that only the verified owner flow creates a usable admin
+session. Priority is critical. Preconditions are an isolated database/network
+adapter or declared HTTP fixture and independent guest/admin browser contexts.
+Data includes owner numeric ID16146732, wrong ID16146733, wrong login, unique
+opaque browser tokens, duplicate callback parameters and synthetic catalog cases.
+Use phone390x844 and desktop1440x900, plus the existing enlargement/orientation
+matrix. Never use live users or actual provider tokens as fixture data.
+
+Ordered actions and expected observations:
+
+1. Open public play, continue as guest, and attempt admin entry with only the
+   guest credential. Guest play works; no public provider/install/delegation links
+   appear; private APIs deny before reading records.
+2. Complete a fixed-owner provider fixture, then try wrong ID/login, bad state,
+   missing/expired/consumed challenge and malformed callbacks. Only the verified
+   owner path may issue `wp_admin`; failures show safe feedback and no private UI.
+3. Copy each issued opaque token into the other realm's cookie. Both copies fail.
+   Sign out of admin with a same-origin request; only its stored session/cookie
+   is revoked. A cross-origin request changes nothing.
+4. Open admin word/hint forms, save/retry an uncertain write, and deny a mutation
+   while an old read is pending. Existing versions/audit remain immutable, the
+   command is reused without duplicates, and old responses cannot restore data.
+5. Inspect installation metadata and activate the real admin worker; abort
+   its outgoing network request and navigate to a fresh admin URL. Only a static reconnect screen appears.
+   Reconnect and verify current authentication, never cached private content.
+
+Synchronization is condition-based: await responses, visible states, cache
+contents and worker activation, without fixed sleeps. Cleanup closes owned
+contexts/profiles and resets only disposable fixture resources. Automation is
+ready through the named Vitest and Playwright suites; HTTP fixture evidence does
+not establish live GitHub consent or phone OS installation.
+
+The offline browser case routes and aborts only service-worker-owned outgoing
+network requests before enabling browser offline mode for subsequent API/public
+checks. Chromium offline emulation alone intermittently left worker fetches online.
+The case requires an actual worker response and records the intercepted request;
+it never supplies mocked fallback HTML. This uses Playwright's documented
+[service worker network routing](https://playwright.dev/docs/service-workers).
+
+```gherkin
+Scenario: TEST-GITHUBADMIN-149 owner administration is isolated from guest play
+  Given a browser has a valid guest session with stored administrator role data
+  When it requests the administration session using only that guest token
+  Then no administrator profile is returned
+  And no private catalog records are read
+  When GitHub identifies numeric account 16146733 with login sharpninja
+  Then the callback creates no administrator session
+  When GitHub identifies numeric account 16146732 with login sharpninja
+  And its browser-bound challenge is current and unused
+  Then only the administrator session cookie is issued
+  And the existing guest session cookie is unchanged
+  When the administrator signs out
+  Then its stored administrator session is revoked
+  And the guest session remains usable
+```
+
+## Verification, operations and open dependencies
+
+Use `npm test`, `npm run lint`, `npm run build`, then production-browser
+`npx playwright test --config=playwright.pwa.config.ts`. The full active browser
+suite includes all currently enabled guest/game/admin flows. Source-level provider
+and namespace tests are `tests/integration/github-admin.test.ts` and
+`tests/integration/admin-session-isolation.test.ts`; HTTP checks include
+`tests/web/github-admin-api.test.ts`. The hostile-review correction adds forward
+migration `012_guest_public_profiles.sql`; no package is added. Existing schema
+and private Realtime/scheduler remain separate deployment prerequisites.
+
+Real PostgreSQL coverage in `tests/integration/admin.integration.ts` exercises the
+actual login/callback/session/content routes and runtime composition, with only
+the external GitHub transport faked. It verifies stored one-time challenges,
+cross-realm denial, catalog writes, callback replay and durable logout. Run the
+full database suite with `tests/integration/run-phase1.ps1 -ReportDirectory <path>`;
+`-VolatileStorage` uses an owned temporary PostgreSQL container and does not prove
+disk durability or crash recovery. `scripts/Convert-JUnitToTrx.ps1` adapts each
+native JUnit case into the review's TRX format, preserving original JUnit receipts.
+TRX conversion timestamps are explicitly distinguished from execution times.
+
+The wider browser run also exposed a presence-timer regression:15-second profile
+refreshes changed the profile object and restarted the20-second heartbeat effect.
+Room refresh now depends on stable profile ID; the existing uncertain-readiness
+browser case verifies repeated presence during a pending request. Artwork tests
+now require absence of the removed public install panel and explicitly set their
+desktop viewport instead of inheriting a phone viewport.
+
+Keep every failed test/build run and hostile-review round. Original admin ACL,
+OpenAI and public-PWA receipts remain historical, not approval of these bytes.
+The first architecture review rejected a nested manifest and missing callback
+feedback; both findings require fresh final evidence. Final source review is
+Claude Opus, explicitly selected by the operator. Real hosted GitHub consent,
+standalone phone OAuth cookie continuity and physical OS installation remain
+distinct from fixture/browser installability evidence. Deployment claims must
+name the actual reviewed source commit and verified public endpoint.
+
+## Hostile-review recovery slice
+
+Claude Opus round1 rejected candidate437c501 at92%accuracy/88%completeness.
+Its full findings and persistence proof are retained under `docs/receipts/hv/`.
+The owner was created with the former member public-default, without a public
+preferences route. The earlier PostgreSQL public-read failure exposed the extra
+row; fixture cleanup made the suite independent but did not repair that product
+privacy problem. That distinction was missing from the original failure analysis.
+
+The operator confirmed: "Hide all old member profiles". GA-10 therefore requires
+new members to default private and all member identities, including retired
+OpenAI records, to be excluded by the server's public query even if their stored
+flag remains true. Preserve historical records, guest opt-in, ranking, paging and
+revision conflicts. Add a forward SQL migration after the existing hosted history;
+apply it to staging first, verify, then production. No data deletion or provider
+token import is needed. Existing cached public pages may expire over their normal
+five-minute read lifetime; restart/deployment creates fresh application caches.
+
+Before this correction, the independent GA-10 oracle accepted a private member
+and guest-only rows, and rejected a public member and both owner/legacy leaks.
+The mock gate passed3/3 at20:22:38 on28October2026. The same oracle is bound to
+the real identity service and PostgreSQL query. This is evidence for the recovery
+slice, not a reconstruction of the missing original pre-implementation gate.
+The original slice's chronological process receipt remains missing and is not
+claimed satisfied. On28October2026 the operator explicitly answered "Record the
+one-time exception" to question `call_30e2a1f3011842979ab422d87f21432e`. This is a
+one-time exception for that historical missing receipt only. It does not waive
+fresh hostile validation, current tests, security checks, migration verification
+or hosted observations. No original chronology is reconstructed. The decision
+and QBrain readback are retained in `docs/evidence/hosting/guest-admin-recovery/process-exception.json`.
+All current status/criteria remain in progress/unsatisfied.
+
+Recovery work also supplies explicit GA-05/06/07 cross-references to canonical
+PWA criteria and their TEST/TR records, GA-09 on the responsive TR/admin TEST,
+reproducible adapter fixtures and full post-edit PWA browser execution. No prior
+failed review or test receipt is removed. Fresh review follows the full applicable
+unit, PostgreSQL, browser, lint and production-build checks.

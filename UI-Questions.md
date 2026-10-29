@@ -1,6 +1,6 @@
 # Design questions and dependencies
 
-The operator instructed "Fill gaps" and "The documentation should be kept in sync with reqs." [UI-DEC-01..08](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Decisions) resolve the design gaps without claiming the original diagrams already specified them.
+The operator instructed "Fill gaps" and "The documentation should be kept in sync with reqs." [UI-DEC-01..08](decisions.md) resolve the design gaps without claiming the original diagrams already specified them.
 
 | Prior ID | Resolution / exact remaining dependency | Canonical record/case |
 | --- | --- | --- |
@@ -17,4 +17,4 @@ The operator instructed "Fill gaps" and "The documentation should be kept in syn
 
 The13UI gap records and49criterion entries now have scoped implementation evidence; their historical pending state is archived. Contest readiness adds10unsatisfied entries. The live2..25 matrix remains an existing uncompleted execution obligation; no result was inferred from this documentation run. Non-UI database, release, legal, deployment and statistical obligations retain separate verification coverage.
 
-Contest release dependencies and operator eligibility attestation are tracked in [the submission checklist](https://github.com/sharpninja/wordpairs/wiki/Contest-Readiness); unavailable conduct text is not invented or treated as reviewed.
+Contest release dependencies and operator eligibility attestation are tracked in [the submission checklist](../../submission/README.md); unavailable conduct text is not invented or treated as reviewed.

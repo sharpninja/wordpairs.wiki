@@ -1,14 +1,14 @@
 # TEST-FIRSTCATEGORY-004 - AC-04: First category
 
-Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
+Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](../receipt.json); this documentation run executed no application tests.
 
 | Field | Specification |
 | --- | --- |
 | Objective | Verify AC-04: First category. |
 | QBrain reference/scope | `TEST-FIRSTCATEGORY-004`; Word Pairs / `PROD-WORDPAIRS`; workspace `<home>/github/WordGame/.mcpServer/wordpairs`; layer `layer-1` |
-| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
-| Source links | [word_association_round_flow.svg](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_round_flow.svg); [word_association_client_message_flow.svg](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_client_message_flow.svg) |
-| Frame/element identifiers | ROUND-FLOW, ROUND-NODE-B, ROUND-NODE-C, ROUND-TRANS-A-B, ROUND-TRANS-B-C, ROUND-TRANS-C-D, MSG-M07, MSG-M08, MSG-M09, MSG-M10, MSG-M11, MSG-M12, MSG-M13, MSG-FLOW, SCREEN-CHOOSER, STATE-CHOOSER-01, STATE-CHOOSER-02, STATE-CHOOSER-03; exact SVG anchors are listed in [coverage.md](https://github.com/sharpninja/wordpairs/wiki/UI-Coverage) |
+| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](../sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
+| Source links | [word_association_round_flow.svg](../../../word_association_round_flow.svg); [word_association_client_message_flow.svg](../../../word_association_client_message_flow.svg) |
+| Frame/element identifiers | ROUND-FLOW, ROUND-NODE-B, ROUND-NODE-C, ROUND-TRANS-A-B, ROUND-TRANS-B-C, ROUND-TRANS-C-D, MSG-M07, MSG-M08, MSG-M09, MSG-M10, MSG-M11, MSG-M12, MSG-M13, MSG-FLOW, SCREEN-CHOOSER, STATE-CHOOSER-01, STATE-CHOOSER-02, STATE-CHOOSER-03; exact SVG anchors are listed in [coverage.md](../coverage.md) |
 | FR/TR → specific AC references | `FR-ANCHORSELECTION-007#AC-04`; `FR-CATEGORIES-005#AC-04`; `TR-ANCHOR-RANDOMNESS-013#TR-13-C01` |
 | Priority | high |
 | Platform/viewport | Phone Chromium/Android and Safari/iPhone where applicable; project matrix320x568,390x844,844x390;1280px at400%zoom and200%text enlargement. OS-native installation is a separate physical-device dependency. |

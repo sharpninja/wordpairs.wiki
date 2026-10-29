@@ -6,10 +6,10 @@ The earlier interpretation requiring personal sign-off was an agent-added blocke
 
 ## Prepared views
 
-- [390×844 portrait game and result](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/evidence/phase6/historical-captures/accessibility.phase6-AC-15-e640d--390x844-keyboard-and-touch-solved.png)
-- [844×390 landscape game and result](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/evidence/phase6/historical-captures/accessibility.phase6-AC-15-7c513--844x390-keyboard-and-touch-solved.png)
-- [320×568 narrow portrait](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/evidence/phase6/historical-captures/accessibility.phase6-AC-15-9fa30--320x568-keyboard-and-touch-solved.png)
-- [568×320 short landscape](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/evidence/phase6/historical-captures/accessibility.phase6-AC-15-34804--568x320-keyboard-and-touch-solved.png)
+- [390×844 portrait game and result](/tmp/wordpairs-phase6-screenshots/accessibility.phase6-AC-15-e640d--390x844-keyboard-and-touch-solved.png)
+- [844×390 landscape game and result](/tmp/wordpairs-phase6-screenshots/accessibility.phase6-AC-15-7c513--844x390-keyboard-and-touch-solved.png)
+- [320×568 narrow portrait](/tmp/wordpairs-phase6-screenshots/accessibility.phase6-AC-15-9fa30--320x568-keyboard-and-touch-solved.png)
+- [568×320 short landscape](/tmp/wordpairs-phase6-screenshots/accessibility.phase6-AC-15-34804--568x320-keyboard-and-touch-solved.png)
 
 These are complete page captures; a phone reaches lower content by normal vertical scrolling. Automated Chromium journeys separately operate the actual controls with keyboard and touch, check focus/contrast, exercise admission/readiness, all eight rounds, moderation/appeal, retry and reconnect behavior. Their source, exact assertions and raw execution/metric records are in `evidence/phase6/`.
 

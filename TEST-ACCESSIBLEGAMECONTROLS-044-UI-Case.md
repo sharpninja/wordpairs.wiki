@@ -1,14 +1,14 @@
 # TEST-ACCESSIBLEGAMECONTROLS-044 - AC-44: Accessible game controls
 
-Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
+Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](../receipt.json); this documentation run executed no application tests.
 
 | Field | Specification |
 | --- | --- |
 | Objective | Verify AC-44: Accessible game controls. |
 | QBrain reference/scope | `TEST-ACCESSIBLEGAMECONTROLS-044`; Word Pairs / `PROD-WORDPAIRS`; workspace `<home>/github/WordGame/.mcpServer/wordpairs`; layer `layer-1` |
-| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
-| Source links | [word_association_round_flow.svg](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_round_flow.svg); [word_association_game_requirements.md](https://github.com/sharpninja/wordpairs/wiki/Requirements-Baseline) |
-| Frame/element identifiers | ; exact SVG anchors are listed in [coverage.md](https://github.com/sharpninja/wordpairs/wiki/UI-Coverage) |
+| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](../sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
+| Source links | [word_association_round_flow.svg](../../../word_association_round_flow.svg); [word_association_game_requirements.md](../../../word_association_game_requirements.md) |
+| Frame/element identifiers | ; exact SVG anchors are listed in [coverage.md](../coverage.md) |
 | FR/TR → specific AC references | `FR-CATEGORYART-006#AC-44`; `FR-RESPONSIVEUI-015#AC-44`; `TR-UI-ACCESSIBILITY-012#TR-12-C01` |
 | Priority | high |
 | Platform/viewport | Phone Chromium/Android and Safari/iPhone where applicable; project matrix320x568,390x844,844x390;1280px at400%zoom and200%text enlargement. OS-native installation is a separate physical-device dependency. |

@@ -1,6 +1,15 @@
 # Wordpairs Deployment and Release Plan
 
-**Status:** Proposed operational plan; deployment implementation has not started  
+Current release override, 28 October 2026: [guest game and GitHub admin PWA](admin_pwa_release.md)
+is the current identity and installation contract. Public play has no manifest or
+installation controls; `/admin/manifest.webmanifest` and `/admin-sw.js` serve the
+admin PWA. Only verified GitHub owner sharpninja may administer it; profile-ID
+bootstrap and user delegation are inactive. Both existing Vercel projects use
+their production target, with explicit reviewed-commit staging deployment before
+production. Earlier Preview/public-PWA/OpenAI/bootstrap proposals below are
+historical where they conflict with this override. No GitHub Actions are added.
+
+**Status:** Hosted setup in progress; see [execution and current blockers](hosting_execution.md)
 **Requirements baseline:** `word_association_game_requirements.md` v2.6  
 **Implementation sequence:** `implementation_plan.md`  
 **Hosting constraint:** Vercel Hobby and Supabase Free; no paid add-ons or fallback  
@@ -8,13 +17,19 @@
 
 ## 1. Purpose and scope
 
-Phone home-screen installation is implemented in the [PWA extension](https://github.com/sharpninja/wordpairs/wiki/Phone-Installation-and-PWA). Production must serve the application, `/manifest.webmanifest`, `/sw.js`, `/offline.html` and `/icons/*` from the same HTTPS origin. Preserve the worker's no-cache/no-store JavaScript headers and root scope. Operational checks must install and relaunch on actual Android/iPhone devices, verify standalone `/play`, offline reconnect guidance and recovery online. Local Chromium diagnostics and iPhone user-agent tests do not establish a physical-device installation or a hosted release. No deployment was performed as part of adding PWA support.
+The operator selected two existing projects: `wordpairs` for logical Staging and
+`wordpairs-j9jf` for Production. Each uses its own stable Vercel production-target
+domain and matching isolated Supabase project. This supersedes the single-project
+Staging Preview proposal below. The [execution record](hosting_execution.md)
+documents the current server-only configuration, scheduler, migrations and evidence.
+
+Phone home-screen installation is implemented in the [PWA extension](pwa_design.md). Production must serve the application, `/manifest.webmanifest`, `/sw.js`, `/offline.html` and `/icons/*` from the same HTTPS origin. Preserve the worker's no-cache/no-store JavaScript headers and root scope. Operational checks must install and relaunch on actual Android/iPhone devices, verify standalone `/play`, offline reconnect guidance and recovery online. Local Chromium diagnostics and iPhone user-agent tests do not establish a physical-device installation or a hosted release. No deployment was performed as part of adding PWA support.
 
 This document defines how Wordpairs will be provisioned, built, deployed, operated, rolled back, and released under the project's current constraints. Deployment, provisioning, build/SWBOM, and environment-isolation checks are bound to technical requirements TR-20–TR-29, not to ACs. Any live deployment/account/database checks are TR-only integration or operational evidence and cannot satisfy the AC mock-coverage gate. The public landing behavior remains covered by active AC-43 and AC-50 tests against local components and mocked projections; deployed smoke checks are operational diagnostics only.
 
 The system uses Vercel Git integration for deployment from `sharpninja/wordpairs` and Supabase Postgres/Realtime for durable and live room data. Next.js/TypeScript is the selected application stack recorded in the approved Phase 0 technical ADR. GitHub Actions is not used. Provisioning and release archive creation are manually invoked from an authenticated workstation. The build and release gates are implemented only after the project's planning and mock-first TDD gates pass.
 
-![Vercel deployment workflow](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_vercel_deployment.svg)
+![Vercel deployment workflow](word_association_vercel_deployment.svg)
 
 ## 2.1 TR-only verification, separate from AC coverage
 
@@ -60,7 +75,7 @@ Supabase Free currently permits two free projects across an owner's/admin's orga
 
 ### Administration configuration
 
-Apply migration `010_access_control.sql` before using the [administration/ACL extension](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control). Set `WORDPAIRS_ADMIN_PROFILE_IDS` only in the server environment to a comma-separated list of existing profile IDs. The authenticated profile panel shows the current ID. Never use a `NEXT_PUBLIC_` variable for this setting and never set it from browser input. Restart/redeploy when changing the allowlist. An empty value grants no bootstrap authority; there is no default administrator account or password. Persisted grants can then be managed at `/admin/users` by an effective administrator. Use durable signed-in profiles for operational administrators; losing guest browser data loses access to that guest identity. Separate Preview and Production administrator lists and databases.
+Apply migration `010_access_control.sql` before using the [administration/ACL extension](admin_acl_design.md). Set `WORDPAIRS_ADMIN_PROFILE_IDS` only in the server environment to a comma-separated list of existing profile IDs. The authenticated profile panel shows the current ID. Never use a `NEXT_PUBLIC_` variable for this setting and never set it from browser input. Restart/redeploy when changing the allowlist. An empty value grants no bootstrap authority; there is no default administrator account or password. Persisted grants can then be managed at `/admin/users` by an effective administrator. Use durable signed-in profiles for operational administrators; losing guest browser data loses access to that guest identity. Separate Preview and Production administrator lists and databases.
 
 ### 4.1 Preconditions
 
@@ -218,8 +233,8 @@ Checked 26 October 2026; re-check at provisioning and release because plan rules
 - [Supabase pricing](https://supabase.com/pricing) — Free project limits, included quotas, and backup availability.
 - [Supabase Free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing) — low activity pause behavior and recovery.
 - [Supabase local development](https://supabase.com/docs/guides/local-development) and [database migrations](https://supabase.com/docs/guides/local-development/database-migrations) — local stack and versioned schema changes.
-- [`SWBOM.md`](https://github.com/sharpninja/wordpairs/wiki/SWBOM) and [`ATTRIBUTIONS.md`](https://github.com/sharpninja/wordpairs/wiki/Attributions) — project artifact and license-inventory contracts.
+- [`SWBOM.md`](SWBOM.md) and [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md) — project artifact and license-inventory contracts.
 
 ## Temporary local validation
 
-The local Realtime gateway, independent scheduler and real browser integration are documented in [the live multiplayer extension](https://github.com/sharpninja/wordpairs/wiki/Live-Multiplayer-and-UI-Integration). This temporary leased runtime preserves the game database and is not a Vercel/Supabase cloud deployment. A cloud deployment must provide an independent deadline/outbox trigger and verify actual private delivery before release; browser polling does not establish scheduler health.
+The local Realtime gateway, independent scheduler and real browser integration are documented in [the live multiplayer extension](room_sync_fix.md). This temporary leased runtime preserves the game database and is not a Vercel/Supabase cloud deployment. A cloud deployment must provide an independent deadline/outbox trigger and verify actual private delivery before release; browser polling does not establish scheduler health.

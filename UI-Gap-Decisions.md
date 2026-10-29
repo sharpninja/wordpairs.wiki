@@ -1,6 +1,6 @@
 # UI gap decisions and requirement synchronization
 
-27 October 2026. Source authority: operator instructions **"Fill gaps"** and **"The documentation should be kept in sync with reqs."** These decisions refine the prior inspected designs; they are new specified requirements, not claims that the original SVGs already contained them. They were initially documented without execution; the subsequent [implementation and verification](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Implementation) realizes these decisions within [the execution receipt](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/implementation-receipt.json) boundaries. Historical documentation receipts remain archived.
+27 October 2026. Source authority: operator instructions **"Fill gaps"** and **"The documentation should be kept in sync with reqs."** These decisions refine the prior inspected designs; they are new specified requirements, not claims that the original SVGs already contained them. They were initially documented without execution; the subsequent [implementation and verification](implementation.md) realizes these decisions within [the execution receipt](implementation-receipt.json) boundaries. Historical documentation receipts remain archived.
 
 | Decision | Specified behavior | Canonical records |
 | --- | --- | --- |

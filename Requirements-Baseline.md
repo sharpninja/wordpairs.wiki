@@ -3,7 +3,7 @@
 **Functional behavior, technical requirements, and acceptance criteria**  
 Version 2.6 · 26 October 2026 · Approved baseline
 
-The baseline below is retained historically. Current QBrain requirements for product **Word Pairs** (`PROD-WORDPAIRS`) also include the [operator-directed UI gap decisions](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Decisions), [documented UI cases](https://github.com/sharpninja/wordpairs/wiki/UI-Index), and their [verified requirement export](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/requirements.json). New change-request, candidate-hold, navigation/draft, request-feedback, accessibility-detail and responsive-matrix requirements remain pending implementation and verification; they do not retroactively change historical acceptance evidence.
+The baseline below is retained historically. Current QBrain requirements for product **Word Pairs** (`PROD-WORDPAIRS`) also include the [operator-directed UI gap decisions](testing/ui/decisions.md), [documented UI cases](testing/ui/index.md), and their [verified requirement export](testing/ui/requirements.json). New change-request, candidate-hold, navigation/draft, request-feedback, accessibility-detail and responsive-matrix requirements remain pending implementation and verification; they do not retroactively change historical acceptance evidence.
 
 ## Purpose and scope
 
@@ -68,25 +68,25 @@ A player who solves a round during the no-hint stage may nominate a word as a ca
 
 ## Room creation and join flow
 
-![Room creation and join flow](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_room_creation.svg)
+![Room creation and join flow](word_association_room_creation.svg)
 
 Any player already in a room can invite others by sharing the room code or its deep link. A deep link opens the room directly and bypasses lobby browsing. Every player join checks the configured capacity. If the room is full, an invited player can choose read-only observer mode and follow the inviter’s player-specific view in real time; observing does not consume a player slot. A room accepts up to 25 observers. A signed deep link binds the inviter; if the invitee uses a manually shared room code, they select the inviting player from the current roster. Before the start countdown begins, if a player leaves a full room, the oldest observer is promoted into the final player position and remaining players move up to close the vacancy. A 30-second period without membership or readiness changes prompts all players once for that room version to mark ready; any such change resets the interval. When all but one player are ready, the holdout receives a five-second warning. If the warning expires in a room with more than two players and the holdout is still unready, remove them and begin the 10-second countdown with the remaining roster locked. In a two-player lobby, retain the holdout and wait until both players are ready. When all active players are ready, begin the 10-second countdown and lock the roster. A departure after countdown begins never promotes or substitutes another player. If fewer than two original roster members remain at countdown expiry, abort the game and close the room.
 
 ## Lobby discovery flow
 
-![Lobby discovery flow](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_lobby_discovery.svg)
+![Lobby discovery flow](word_association_lobby_discovery.svg)
 
 Rooms are private by default. A creator may opt in to discovery. Quick match selects the oldest discoverable waiting room with an open player seat, using stable room ID to break equal creation-time ties. If no room is available, the player can browse or create one.
 
 ## Identity and profile entry flow
 
-![Identity and profile entry flow](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_identity_profile.svg)
+![Identity and profile entry flow](word_association_identity_profile.svg)
 
 Both entry modes provide a player identity and selectable icon for the current game. A guest profile persists in the same browser on the same device until the player clears site data; it does not sync across devices or link to an OIDC profile. Guest wins and aliases use that local guest identity.
 
 ## Round flow
 
-![Round flow](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_round_flow.svg)
+![Round flow](word_association_round_flow.svg)
 
 The live scorecard may show solved status as soon as a correct answer is accepted. Submitted guess text remains private during the round. At each stage close, all players can see who solved before the next hint appears for the remaining unsolved players.
 
@@ -94,23 +94,23 @@ The live scorecard may show solved status as soon as a correct answer is accepte
 
 The game service owns the room state and validates answers. It sends prompt and category background to every player, sends later hints only to unsolved players, and broadcasts scorecard and standings updates without exposing submitted guess text. During a round, players can send a menu-selected emoji reaction that the service broadcasts in real time to players and observers in the room.
 
-![Client and game-service message flow](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_client_message_flow.svg)
+![Client and game-service message flow](word_association_client_message_flow.svg)
 
 ## Category and pair suggestion flow
 
-![Category and pair suggestion flow](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_category_suggestion.svg)
+![Category and pair suggestion flow](word_association_category_suggestion.svg)
 
 The three submitted pairs are suggestions and do not become playable automatically. Each pair must meet the existing content requirements, including prompt, target answer, hints, accepted answers, and category background.
 
 ## Nomination flow
 
-![Nomination flow](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_nomination_flow.svg)
+![Nomination flow](word_association_nomination_flow.svg)
 
 The nomination and moderation path is separate from live round progression. A candidate must satisfy both the nomination threshold and moderation approval; neither condition alone is sufficient.
 
 ## Deployment workflow
 
-![Vercel deployment and provisioning workflow](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_vercel_deployment.svg)
+![Vercel deployment and provisioning workflow](word_association_vercel_deployment.svg)
 
 Deployment and provisioning begin only after coding Phases 1–6 are complete. Provisioning is run manually from a developer workstation with authenticated Supabase and Vercel CLIs. The script creates or links the Supabase and Vercel projects, applies versioned database migrations, and configures environment variables without committing credentials. A one-time Git integration connects `sharpninja/wordpairs` to Vercel. Subsequent branch pushes create preview deployments; merges to `main` create production deployments. GitHub Actions is not used or required.
 
@@ -130,7 +130,7 @@ Deployment and provisioning begin only after coding Phases 1–6 are complete. P
 
 **FR-05 Relationship categories — Confirmed.** The initial category set supports Heroes and Villains, Colors, Year and Event, Director and Movie, Singer and Song, and Opposites. Each pair belongs to one category.
 
-**FR-06 Category backgrounds — Confirmed.** Each category maps to one predefined background asset. All word pairs in the same category use that background. The background must remain legible behind the prompt, hints, answer field, and scorecard.
+**FR-06 Category backgrounds — Confirmed.** Each category maps to one predefined background asset. All word pairs in the same category use that background. The background must remain legible behind the prompt, hints, answer field, and scorecard. The operator's 27 October 2026 refinement requires distinct cel-shaded comic illustrations for all six initial categories and a frosted translucent content panel that reveals the artwork without distracting from the game. Artwork fills the page background, not a separate image panel. Every category provides both 9:16 portrait and 16:9 landscape compositions selected by viewport orientation. The authoritative refinement is `FR-CATEGORYART-006#ART-COMIC-01`, `#ART-PANEL-01` and `#ART-ASPECT-01`; see [artwork design and evidence](category_artwork.md).
 
 ### Round play and scoring
 
@@ -170,13 +170,13 @@ Deployment and provisioning begin only after coding Phases 1–6 are complete. P
 
 ## Direct dependency set
 
-The following paragraphs preserve the original v2.6 dependency plan. The completed implementation uses six runtime packages, explicit transport parsers and application-owned opaque sessions. Zod and `@supabase/ssr` are reviewed options, not installed dependencies. The exact current set and package purposes are in [`package.json`](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/package.json) and [attributions](https://github.com/sharpninja/wordpairs/wiki/Attributions); the implementation disposition is recorded in the [architecture decision](https://github.com/sharpninja/wordpairs/wiki/Architecture-Decision-Record). Deployment-specific generator installation remains Phase 7 work. This status note does not change the functional requirements or acceptance criteria below.
+The following paragraphs preserve the original v2.6 dependency plan. The completed implementation uses six runtime packages, explicit transport parsers and application-owned opaque sessions. Zod and `@supabase/ssr` are reviewed options, not installed dependencies. The exact current set and package purposes are in [`package.json`](../package.json) and [attributions](ATTRIBUTIONS.md); the implementation disposition is recorded in the [architecture decision](architecture_decision_record.md). Deployment-specific generator installation remains Phase 7 work. This status note does not change the functional requirements or acceptance criteria below.
 
 The game is licensed under GNU GPL version 2 only (`GPL-2.0-only`), with the complete license text in the repository root `LICENSE` file. The planned runtime dependencies are Next.js, React, React DOM, `@supabase/supabase-js`, `@supabase/ssr`, `openid-client`, and Zod. Next.js provides the Vercel application framework; Supabase packages provide database and Realtime access plus server-rendered session handling; `openid-client` implements the OpenID Connect flow; Zod validates untrusted input at application boundaries.
 
 The planned development and test dependencies are TypeScript and its Node/React type packages, Vitest, React Testing Library, `@testing-library/user-event`, `@testing-library/jest-dom`, jsdom, Mock Service Worker (MSW), Playwright, and `@cyclonedx/cyclonedx-npm` for build-specific software bills of materials. Vitest, Testing Library, and MSW support the required mock-first unit and component tests; Playwright covers browser-level acceptance flows with network calls intercepted or mocked where applicable. Every active acceptance criterion must have a named test and pass mock validation before any project implementation code is written. The global active-AC mock gate must pass before any application implementation. Post-coding deployment/build commands also fail closed on test and SWBOM failures; that deployment behavior is TR-only.
 
-Exact compatible versions are selected and locked after Phase 0 approval and before project setup. Maintain package purposes, license identifiers, and upstream links in [`ATTRIBUTIONS.md`](https://github.com/sharpninja/wordpairs/wiki/Attributions); refresh it whenever a direct dependency or external asset changes. Before distributing code or assets as part of the game, verify their licenses are compatible with `GPL-2.0-only` and preserve their notices. Build and test tools are not bundled into the game. Follow the per-deployment artifact contract in [`SWBOM.md`](https://github.com/sharpninja/wordpairs/wiki/SWBOM).
+Exact compatible versions are selected and locked after Phase 0 approval and before project setup. Maintain package purposes, license identifiers, and upstream links in [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md); refresh it whenever a direct dependency or external asset changes. Before distributing code or assets as part of the game, verify their licenses are compatible with `GPL-2.0-only` and preserve their notices. Build and test tools are not bundled into the game. Follow the per-deployment artifact contract in [`SWBOM.md`](SWBOM.md).
 
 ## Technical requirements
 

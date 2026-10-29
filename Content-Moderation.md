@@ -1,5 +1,11 @@
 # Wordpairs Content Moderation Plan
 
+Current release override, 28 October 2026: [guest game and GitHub admin PWA](admin_pwa_release.md)
+disables public nominations, category submissions and role delegation. Existing
+case/history and catalog moderation remain available only to the verified GitHub
+owner sharpninja. The earlier multi-role community workflow below is retained as
+historical design, not an active public entry point in this release.
+
 **Status:** Implemented in Phase 5 and extended by the reviewed administration/ACL pages on 27 October 2026
 **Requirements baseline:** `word_association_game_requirements.md` v2.6  
 **Implementation sequence:** `implementation_plan.md`  
@@ -52,7 +58,7 @@ Candidate matching uses the requirements' Unicode NFKC, trim, internal-whitespac
 
 ## 4. Roles and permissions
 
-The 27 October 2026 [admin/ACL extension](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control) makes the roles operational. Its permission matrix supersedes the earlier proposed separation between moderator and content-editor accounts below: moderators and senior moderators can curate approved cases and author/edit catalog pairs; administrators additionally manage role grants and revocations. Direct editorial saves require a reason and create immutable versions. Community case review and independent appeals remain mandatory for the community workflow. The admin role does not waive proposer/original-reviewer independence.
+The 27 October 2026 [admin/ACL extension](admin_acl_design.md) makes the roles operational. Its permission matrix supersedes the earlier proposed separation between moderator and content-editor accounts below: moderators and senior moderators can curate approved cases and author/edit catalog pairs; administrators additionally manage role grants and revocations. Direct editorial saves require a reason and create immutable versions. Community case review and independent appeals remain mandatory for the community workflow. The admin role does not waive proposer/original-reviewer independence.
 
 Bootstrap administrators are defined by the server-only `WORDPAIRS_ADMIN_PROFILE_IDS` allowlist. Other privileges are persisted in PostgreSQL, audited and checked on the server. Configured administrator authority cannot be removed through the UI, and concurrent changes cannot remove every effective administrator. There is no public privilege-escalation or role-bootstrap endpoint.
 
@@ -219,4 +225,4 @@ Moderation is complete for a release only when every approved moderation criteri
 
 ## 13. Resolved policy and remaining technical review
 
-The product policy checklist is resolved by requirements v2.6; there are no open product decisions for nomination count, nomination eligibility, moderation roles, appeal count, lifetime-win scope, public aliases, or retention. Phase 0 approved the technical role assignment, authorization/RLS, state transitions, concurrent threshold enforcement, audit transaction boundaries, and test interfaces. Phase 5 implemented the community workflow; the [administration/ACL extension](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control) supplies the dedicated pages and audited role management. Real database guarantees remain separate TR integration evidence.
+The product policy checklist is resolved by requirements v2.6; there are no open product decisions for nomination count, nomination eligibility, moderation roles, appeal count, lifetime-win scope, public aliases, or retention. Phase 0 approved the technical role assignment, authorization/RLS, state transitions, concurrent threshold enforcement, audit transaction boundaries, and test interfaces. Phase 5 implemented the community workflow; the [administration/ACL extension](admin_acl_design.md) supplies the dedicated pages and audited role management. Real database guarantees remain separate TR integration evidence.

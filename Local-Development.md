@@ -1,6 +1,9 @@
 # Local development
 
-The repository root contains the runnable Next.js application. Its pinned framework requires Node.js 20.9.0 or later. Use npm with the committed lockfile, PowerShell 7 for the integration runner, and Docker for disposable database/Realtime verification. Exact installed package versions are in `package.json`; reviewed package purposes are in [attributions](https://github.com/sharpninja/wordpairs/wiki/Attributions).
+Current release scope: [guest-only game and owner-only GitHub admin PWA](admin_pwa_release.md). Configure server-only WORDPAIRS_GITHUB_CLIENT_ID/WORDPAIRS_GITHUB_CLIENT_SECRET and the exact canonical origin for administration. Public OpenAI/member sign-in, user delegation, nominations and community-submission UI are inactive. Public pages have no install metadata/controls; admin manifest/worker launch at /admin. Earlier feature counts and provider/delegation instructions below describe their historical snapshots. Current active browser tests use playwright.pwa.config.ts; superseded community cases are retained under docs/testing/historical/.
+
+
+The repository root contains the runnable Next.js application. Its pinned framework requires Node.js 20.9.0 or later. Use npm with the committed lockfile, PowerShell 7 for the integration runner, and Docker for disposable database/Realtime verification. Exact installed package versions are in `package.json`; reviewed package purposes are in [attributions](ATTRIBUTIONS.md).
 
 ## Install and start
 
@@ -9,7 +12,7 @@ The repository root contains the runnable Next.js application. Its pinned framew
 3. Supply the server variables below through the process environment or an ignored `.env.local` file.
 4. Run `npm run dev -- --hostname 127.0.0.1 --port 3000` and open the exact origin in `WORDPAIRS_ORIGIN`.
 
-For a local production build, stop the development server, run `npm run build`, then `npm run start -- --hostname 127.0.0.1 --port 3000`. `WORDPAIRS_ORIGIN` is required for production mutation requests, including a local production server. A successful build does not provision a database or hosted environment. Deployment operations remain in the [Phase 7 plan](https://github.com/sharpninja/wordpairs/wiki/Deployment-and-Release-Plan).
+For a local production build, stop the development server, run `npm run build`, then `npm run start -- --hostname 127.0.0.1 --port 3000`. `WORDPAIRS_ORIGIN` is required for production mutation requests, including a local production server. A successful build does not provision a database or hosted environment. Deployment operations remain in the [Phase 7 plan](deployment_plan.md).
 
 ## Server environment
 
@@ -28,11 +31,46 @@ Keep these settings on the server. The database URL, service key, JWT secret, si
 
 ## First administrator
 
+Administration links are hidden until a verified session has the matching
+permission. Moderators see moderation/content links; administrators additionally
+see user-access management. Configuring an allowlist or an audited role grant is
+required; the application never chooses an administrator automatically.
+
 Continue as a guest or sign in, open **Profile details** and copy the displayed profile ID. Set `WORDPAIRS_ADMIN_PROFILE_IDS` to that ID in the server environment and restart the server. The allowlist uses profile IDs, not displayed aliases. Empty configuration grants no bootstrap authority. Prefer a durable signed-in profile for ongoing operations.
 
-Open `/admin` for moderation, `/admin/words` for word pairs and three ordered hints, and `/admin/users` to grant or revoke moderator, senior-moderator and administrator roles with reasons. Configured administrator authority is managed through the server allowlist. See the [permission matrix and transaction design](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control).
+Open `/admin` for moderation, `/admin/words` for word pairs and three ordered hints, and `/admin/users` to grant or revoke moderator, senior-moderator and administrator roles with reasons. Configured administrator authority is managed through the server allowlist. See the [permission matrix and transaction design](admin_acl_design.md).
 
 ## Guest-entry troubleshooting
+
+### OpenAI account registration
+
+Website sign-in requires an issued OpenAI OIDC client registration. The current
+[official registration instructions](https://developers.openai.com/siwc/request-client-id)
+direct applicants to an interest form; preparing that form does not issue a client
+ID. The [website integration guide](https://developers.openai.com/siwc/website)
+specifies Authorization Code with PKCE and verified ID tokens. An OpenAI API key
+or this coding agent's credentials cannot substitute for the application's client.
+
+Register these exact callbacks for the separately configured environments:
+
+- Staging: `https://wordpairs.vercel.app/api/auth/callback`
+- Production: `https://wordpairs-j9jf.vercel.app/api/auth/callback`
+
+After OpenAI issues the registration, set `WORDPAIRS_OIDC_ISSUER` and
+`WORDPAIRS_OIDC_CLIENT_ID` on the matching server target, plus
+`WORDPAIRS_OIDC_CLIENT_SECRET` only when issued for that client's authentication
+method, and redeploy. Verify a real sign-in on staging before claiming provider
+readiness. Unconfigured deployments show a disabled **Continue with ChatGPT**
+button and an explicit unavailable message; guest play remains available.
+
+On28October2026 the operator authorized an identity-only registration request
+for the OpenAI-sponsored Handshake competition, including the
+[mission URL](https://app.joinhandshake.com/learn/create-a-multiplayer-game-8d7d59b5/mission_step_cmssgy0di000y1ztkbjrpbt5r)
+and both callbacks. The filled official form reported a loading failure and its
+Submit button remained disabled after reload. Submission and client issuance
+remain unconfirmed. Contact details and the filled browser capture stay outside
+the repository; no registration secret is committed.
+
 
 If guest entry fails, verify the browser address exactly matches `WORDPAIRS_ORIGIN`, including `localhost` versus `127.0.0.1`. These hosts also have separate cookies. Check database availability, all applied migrations and certificate trust. A page shell can render while its database-backed session request fails. An HTTPS origin produces Secure cookies; an HTTP origin produces local HTTP cookies. Refresh after a server configuration change and restart so cached server services use the new settings.
 
@@ -42,7 +80,7 @@ Use an HTTPS origin for a phone installation. On Android, use the page's **Insta
 
 `http://localhost` and loopback are development exceptions, but a phone opening `http://<LAN-IP>:3000` is not a secure origin. HTTPS hosting or a deliberately configured trusted development HTTPS origin is needed; this feature does not create a public tunnel or deployment. The existing `WORDPAIRS_ORIGIN` exact-origin rule still applies.
 
-The worker registers at `/sw.js` and stores only `/offline.html` plus public icons. It never stores game/session/admin responses or replays actions offline. Close all existing app windows to allow a waiting update to activate. Bump the worker cache version when offline assets change. Do not simply delete the worker URL to roll back an installed worker; see [PWA lifecycle and rollback](https://github.com/sharpninja/wordpairs/wiki/Phone-Installation-and-PWA).
+The worker registers at `/sw.js` and stores only `/offline.html` plus public icons. It never stores game/session/admin responses or replays actions offline. Close all existing app windows to allow a waiting update to activate. Bump the worker cache version when offline assets change. Do not simply delete the worker URL to roll back an installed worker; see [PWA lifecycle and rollback](pwa_design.md).
 
 ## Source layout
 
@@ -57,7 +95,7 @@ The worker registers at `/sw.js` and stores only `/offline.html` plus public ico
 | `tests` | Contract, application, architecture, database and browser verification |
 | `public`, `third_party` | Category assets and preserved upstream notices |
 
-See [testing](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence) for validation commands and [the wiki manifest](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/wiki.yaml) for the documentation index.
+See [testing](testing.md) for validation commands and [the wiki manifest](wiki.yaml) for the documentation index.
 
 ## Local private Realtime and independent progression
 
@@ -86,7 +124,7 @@ Replace the example expiry and spell PowerShell parameters with a space before t
 
 The lease watcher captures its generation, exact container IDs/labels and Linux process start tokens. An obsolete watcher leaves a replacement lease alone. Restart the watcher after deliberately replacing its app/worker so it captures the new processes, preserving the same authorized expiry. It deletes only the matching endpoint and its captured resources. Cleanup failures remain explicit. The original runtime and game data survive. A stopped live runtime configuration must not be reused until its services are started again; rollback uses the original private runtime and a compatible build. To stop owned Realtime manually use `start-local-realtime.ps1` with the same runtime/origin and `-Stop`.
 
-Verify `/play`, `/manifest.webmanifest`, `/sw.js`, private `/api/realtime`, actual channel subscription, the worker result and durable pending count. A successful HTTP shell alone cannot verify game delivery. See [live game design and evidence](https://github.com/sharpninja/wordpairs/wiki/Live-Multiplayer-and-UI-Integration).
+Verify `/play`, `/manifest.webmanifest`, `/sw.js`, private `/api/realtime`, actual channel subscription, the worker result and durable pending count. A successful HTTP shell alone cannot verify game delivery. See [live game design and evidence](room_sync_fix.md).
 
-For repeatable real UI testing without ngrok, use `scripts/run-local-ui-integration.ps1` after building. It creates owned disposable TLS PostgreSQL containers on bounded volatile test storage, applies migrations, verifies the exact application URL over TLS, and serves private loopback HTTPS. Never pair separate brokers with the same game database: competing publishers share its global outbox and can acknowledge notifications delivered to the wrong broker. The runner owns and removes its generated database and services; the original game database survives. See [testing](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence#disposable-loopback-https-ui-harness) for prerequisites, bounds and evidence qualifications.
+For repeatable real UI testing without ngrok, use `scripts/run-local-ui-integration.ps1` after building. It creates owned disposable TLS PostgreSQL containers on bounded volatile test storage, applies migrations, verifies the exact application URL over TLS, and serves private loopback HTTPS. Never pair separate brokers with the same game database: competing publishers share its global outbox and can acknowledge notifications delivered to the wrong broker. The runner owns and removes its generated database and services; the original game database survives. See [testing](testing.md#disposable-loopback-https-ui-harness) for prerequisites, bounds and evidence qualifications.
 

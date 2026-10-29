@@ -1,14 +1,14 @@
 # TEST-PWAPRIVACY-138 - Real worker offline, private traffic and update safety
 
-Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
+Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](../receipt.json); this documentation run executed no application tests.
 
 | Field | Specification |
 | --- | --- |
 | Objective | Verify Real worker offline, private traffic and update safety. |
 | QBrain reference/scope | `TEST-PWAPRIVACY-138`; Word Pairs / `PROD-WORDPAIRS`; workspace `<home>/github/WordGame/.mcpServer/wordpairs`; layer `layer-1` |
-| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
-| Source links | [pwa_design.md](https://github.com/sharpninja/wordpairs/wiki/Phone-Installation-and-PWA) |
-| Frame/element identifiers | SCREEN-OFFLINE, STATE-OFFLINE-01, STATE-OFFLINE-02, STATE-OFFLINE-03; exact SVG anchors are listed in [coverage.md](https://github.com/sharpninja/wordpairs/wiki/UI-Coverage) |
+| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](../sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
+| Source links | [pwa_design.md](../../../pwa_design.md) |
+| Frame/element identifiers | SCREEN-OFFLINE, STATE-OFFLINE-01, STATE-OFFLINE-02, STATE-OFFLINE-03; exact SVG anchors are listed in [coverage.md](../coverage.md) |
 | FR/TR → specific AC references | `FR-PHONEINSTALL-026#PWA-06`; `FR-PHONEINSTALL-026#PWA-07`; `FR-PHONEINSTALL-026#PWA-08`; `TR-PWA-CACHEPRIVACY-037#PWA-06`; `TR-PWA-CACHEPRIVACY-037#PWA-07`; `TR-PWA-CACHEPRIVACY-037#PWA-08` |
 | Priority | high |
 | Platform/viewport | Phone Chromium/Android and Safari/iPhone where applicable; project matrix320x568,390x844,844x390;1280px at400%zoom and200%text enlargement. OS-native installation is a separate physical-device dependency. |

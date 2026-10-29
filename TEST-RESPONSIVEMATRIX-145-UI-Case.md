@@ -1,14 +1,14 @@
 # TEST-RESPONSIVEMATRIX-145 - Minimum width, orientation and zoom preservation
 
-Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json). Current implementation evidence is in [implementation-receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/implementation-receipt.json); the original documentation-only snapshot is retained under archive/design-20261027/.
+Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](../receipt.json). Current implementation evidence is in [implementation-receipt.json](../implementation-receipt.json); the original documentation-only snapshot is retained under archive/design-20261027/.
 
 | Field | Specification |
 | --- | --- |
 | Objective | Verify Minimum width, orientation and zoom preservation. |
 | QBrain reference/scope | `TEST-RESPONSIVEMATRIX-145`; Word Pairs / `PROD-WORDPAIRS`; workspace `<home>/github/WordGame/.mcpServer/wordpairs`; layer `layer-1` |
-| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
-| Source links | [decisions.md](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Decisions) |
-| Frame/element identifiers | GAP-FLOW-RESPONSIVEMATRIX, GAP-TRANS-RESPONSIVEMATRIX-01, GAP-TRANS-RESPONSIVEMATRIX-02; exact SVG anchors are listed in [coverage.md](https://github.com/sharpninja/wordpairs/wiki/UI-Coverage) |
+| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](../sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
+| Source links | [decisions.md](../decisions.md) |
+| Frame/element identifiers | GAP-FLOW-RESPONSIVEMATRIX, GAP-TRANS-RESPONSIVEMATRIX-01, GAP-TRANS-RESPONSIVEMATRIX-02; exact SVG anchors are listed in [coverage.md](../coverage.md) |
 | FR/TR → specific AC references | `TR-UI-RESPONSIVEMATRIX-040#UI-RESP-01`; `TR-UI-RESPONSIVEMATRIX-040#UI-RESP-02`; `TR-UI-RESPONSIVEMATRIX-040#UI-RESP-03` |
 | Priority | high |
 | Platform/viewport | Phone Chromium/Android and Safari/iPhone where applicable; project matrix320x568,390x844,844x390;1280px at400%zoom and200%text enlargement. OS-native installation is a separate physical-device dependency. |
@@ -18,7 +18,7 @@ Linked specification for the matching authoritative QBrain TEST record. Persiste
 | Cleanup | Close case-owned contexts and reset only isolated fixture accounts, rooms or content, including after failure. Preserve shared catalog and real profile data. |
 | Automation readiness | Automated isolated browser integration and supporting application/SQL checks executed; operational boundaries remain separate. |
 | Basis | Specified by cited designs/QBrain; new gap behavior is specified by UI-DEC-01..08. Synthetic fixture identities/data are test configurations. |
-| Execution | Executed applicable UI-DEC variants in Chromium with real React and isolated HTTP/application/domain fixtures; real disposable PostgreSQL covers persistence/audit. See [execution receipt](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/implementation-receipt.json). |
+| Execution | Executed applicable UI-DEC variants in Chromium with real React and isolated HTTP/application/domain fixtures; real disposable PostgreSQL covers persistence/audit. See [execution receipt](../implementation-receipt.json). |
 
 ## Ordered actions and observable results
 
@@ -48,4 +48,4 @@ Criterion references identify intended verification. Non-UI transaction, distrib
 
 ## Implementation evidence
 
-[Implementation snapshot and tiered results](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Implementation), [hashed source inventory](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/implementation-manifest.json), and [raw execution logs](https://github.com/sharpninja/wordpairs/wiki/Evidence-Index) bind this case to the current tested implementation. Browser journeys use actual pages and real application/domain services behind isolated HTTP/persistence/time ports. They do not establish physical screen-reader behavior, native phone install, real OIDC, deployed availability or real private-push2..25UI delivery. Reflow at400% is the documented320CSS-pixel equivalent, not a physical browser-zoom certification.
+[Implementation snapshot and tiered results](../implementation.md), [hashed source inventory](../implementation-manifest.json), and [raw execution logs](../../../evidence/ui-gaps/) bind this case to the current tested implementation. Browser journeys use actual pages and real application/domain services behind isolated HTTP/persistence/time ports. They do not establish physical screen-reader behavior, native phone install, real OIDC, deployed availability or real private-push2..25UI delivery. Reflow at400% is the documented320CSS-pixel equivalent, not a physical browser-zoom certification.

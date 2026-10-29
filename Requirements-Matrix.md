@@ -15,6 +15,7 @@ Traceability policy: see `Requirements-Traceability-Policy.md`.
 | FR-CATEGORYSUGGESTIONS-017 | Tracked | Functional-Requirements.md |
 | FR-CURATEDPAIRS-004 | Tracked | Functional-Requirements.md |
 | FR-FINALSTANDINGS-014 | Tracked | Functional-Requirements.md |
+| FR-GUESTADMIN-031 | Tracked | Functional-Requirements.md |
 | FR-IDENTITY-018 | Tracked | Functional-Requirements.md |
 | FR-LIVESCORECARD-011 | Tracked | Functional-Requirements.md |
 | FR-LOBBYDISCOVERY-019 | Tracked | Functional-Requirements.md |
@@ -52,6 +53,7 @@ Traceability policy: see `Requirements-Traceability-Policy.md`.
 | TR-DESIGN-HOSTILEREVIEW-035 | Tracked | Technical-Requirements.md |
 | TR-DOCS-WIKIPUBLISH-042 | Tracked | Technical-Requirements.md |
 | TR-FREETIER-OPERATION-021 | Tracked | Technical-Requirements.md |
+| TR-GITHUB-ADMIN-043 | Tracked | Technical-Requirements.md |
 | TR-IDENTITY-AUTHENTICATION-016 | Tracked | Technical-Requirements.md |
 | TR-LANDING-PRIVACY-030 | Tracked | Technical-Requirements.md |
 | TR-LICENSE-GPL-029 | Tracked | Technical-Requirements.md |
@@ -110,6 +112,7 @@ Traceability policy: see `Requirements-Traceability-Policy.md`.
 | TEST-FREETIEROPERATION-121 | Tracked | Testing-Requirements.md |
 | TEST-FREETIERQUOTAHANDLING-037 | Tracked | Testing-Requirements.md |
 | TEST-FULLROOMOBSERVER-027 | Tracked | Testing-Requirements.md |
+| TEST-GITHUBADMIN-149 | Tracked | Testing-Requirements.md |
 | TEST-GPL20ONLYRELEASE-042 | Tracked | Testing-Requirements.md |
 | TEST-GUESTPLAY-021 | Tracked | Testing-Requirements.md |
 | TEST-HINTPROGRESSION-009 | Tracked | Testing-Requirements.md |

@@ -1,4 +1,5 @@
 - [Home](Home)
+- [Guest Game and GitHub Admin PWA](Guest-Game-and-GitHub-Admin-PWA)
 - [Functional Requirements](Functional-Requirements)
 - [Technical Requirements](Technical-Requirements)
 - [Testing Requirements](Testing-Requirements)
@@ -101,3 +102,4 @@
 - [UI Gap Implementation and Evidence](UI-Gap-Implementation)
 - [Contest Readiness](Contest-Readiness)
 - [Hostile Validation Evidence](Hostile-Validation-Evidence)
+- [Category Artwork](Category-Artwork)

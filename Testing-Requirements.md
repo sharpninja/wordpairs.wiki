@@ -43,13 +43,18 @@ Enforce permissions in authenticated HTTP/application code and privileged SQL fu
 
 ### TEST-ADMINUI-136
 
-Provide dedicated pages for moderation, word-pair/hint management and user-role administration.
+Verify fixed-owner administration, guest denial, disabled delegation, phone word/hint editing, canonical retries, permission-aware navigation and late-response invalidation through real rendered pages with disclosed HTTP fixtures.
 
 **Acceptance Criteria:**
-- [x] Authorized staff can search/filter the moderation queue at /admin, approve/reject with reasons, review history and independently resolve permitted appeals. (evidence: tests/browser/admin.phase6.spec.ts; tests/browser/content.phase5.spec.ts; docs/admin_acl_review_receipt.json)
-- [x] /admin/words exposes search/category filters, authoring and immutable revision editing; /admin/users exposes bounded profile search, reasoned grants/revocations and role audit history. (evidence: tests/browser/admin.phase6.spec.ts; tests/browser/content.phase5.spec.ts; docs/admin_acl_review_receipt.json)
-- [x] Ordinary players cannot fetch privileged records or perform administrative writes; stale authorized GET responses cannot restore private data after an authorization denial. (evidence: tests/browser/admin.phase6.spec.ts; tests/browser/content.phase5.spec.ts; docs/admin_acl_review_receipt.json)
-- [x] Phone-sized forms and controls remain readable and operable; uncertain-write retries preserve command identity and clear successful drafts without duplicates. (evidence: tests/browser/admin.phase6.spec.ts; tests/browser/content.phase5.spec.ts; docs/admin_acl_review_receipt.json)
+- [x] Authorized staff can search/filter the moderation queue at /admin, approve/reject with reasons, review history and independently resolve permitted appeals. (evidence: docs/admin_acl_design.md; docs/admin_acl_review_receipt.json; tests/browser/admin.phase6.spec.ts; tests/integration/admin.integration.ts)
+- [ ] /admin/words supports audited immutable word/hint editing. User delegation is disabled: /admin/users redirects to /admin and its API returns404 without reading/writing access storage. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [x] Ordinary players cannot fetch privileged records or perform administrative writes; stale authorized GET responses cannot restore private data after an authorization denial. (evidence: docs/admin_acl_design.md; docs/admin_acl_review_receipt.json; tests/browser/admin.phase6.spec.ts; tests/integration/admin.integration.ts)
+- [x] Phone-sized forms and controls remain readable and operable; uncertain-write retries preserve command identity and clear successful drafts without duplicates. (evidence: docs/admin_acl_design.md; docs/admin_acl_review_receipt.json; tests/browser/admin.phase6.spec.ts; tests/integration/admin.integration.ts)
+- [ ] Only the verified GitHub owner admin session sees moderation and word/hint navigation. Public guest sessions see no admin links; no session sees user-delegation links. Refresh failure and logout remove privileged links. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Only GitHub numeric account16146732 with login sharpninja can establish an admin identity. Authorization Code uses exact registered callbacks, S256PKCE, cryptographic state and a one-time expiring browser-bound challenge; wrong users, duplicate parameters, replay and provider failures issue no admin session. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Guest/admin cookies and stored challenge/session digests use separate namespaces. Copying a token into the other cookie cannot authenticate. GitHub login/logout preserves the guest session. Admin API responses are private/no-store and logout requires same origin and revokes the stored admin session. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Navigation/private content require the verified admin session; ordinary guest grants cannot authorize admin pages. Callback failure gives safe visible feedback; logout/failure removes links, stale requests cannot restore private state, and active content edits retain audit/version/retry rules. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] The welcome/profile card has responsive internal whitespace of at least20CSSpixels on phone and32CSSpixels on desktop, with readable controls and no horizontal overflow. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
 
 
 ## TEST-ANCHORRANDOMNESS
@@ -189,6 +194,9 @@ Given two word pairs in the same category, when each is played, then both rounds
 
 **Acceptance Criteria:**
 - [x] Given two word pairs in the same category, when each is played, then both rounds use that category’s predefined background. A pair in another category uses that category’s background. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
+- [x] Verify FR-CATEGORYART-006#ART-COMIC-01 by visually inspecting all six generated category scenes and loading and decoding their real assets through the game UI at phone and desktop sizes. (evidence: docs/evidence/category-artwork/receipt.json; tests/browser/accessibility.phase6.spec.ts. 22/22 production browser checks; exact864x1536/1536x864 dimensions, orientation, opacity/blur, contrast, fallback and controls verified.)
+- [x] Verify FR-CATEGORYART-006#ART-PANEL-01 through the game UI: translucent blurred content surface, prompt contrast over light/dark artwork, width/overflow, usable answer controls, and missing-image retry behavior. (evidence: docs/evidence/category-artwork/receipt.json; tests/browser/accessibility.phase6.spec.ts. 22/22 production browser checks; exact864x1536/1536x864 dimensions, orientation, opacity/blur, contrast, fallback and controls verified.)
+- [x] Verify FR-CATEGORYART-006#ART-ASPECT-01: all twelve category files have exact 864x1536 or1536x864 dimensions, both versions decode in the UI, and rotating a viewport switches backgrounds without an artwork panel. (evidence: docs/evidence/category-artwork/receipt.json; tests/browser/accessibility.phase6.spec.ts. 22/22 production browser checks; exact864x1536/1536x864 dimensions, orientation, opacity/blur, contrast, fallback and controls verified.)
 
 
 ## TEST-CATEGORYCHOICE
@@ -384,6 +392,21 @@ Given an invited player follows an invitation to a full room, when they choose t
 - [x] Given an invited player follows an invitation to a full room, when they choose to observe, then they enter without consuming a player slot and are bound to the player who invited them. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
 
 
+## TEST-GITHUBADMIN
+
+### TEST-GITHUBADMIN-149
+
+Verify GA-01/02/03/04/08 with provider network fakes, actual runtime/hash/repository composition, HTTP cookies/origin checks and rendered browser journeys. Native mappings link FR-GUESTADMIN-031 and existing identity/admin requirements to TR-GITHUB-ADMIN-043 and this TEST.
+
+**Acceptance Criteria:**
+- [ ] Public gameplay offers guest entry only. Public OpenAI routes return404, member-shaped public sessions fail closed, and public session permissions are empty regardless of stored grants or bootstrap configuration. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Public community submissions, nominations, secured content links and user-delegation controls are disabled; reactions and guest multiplayer remain available. /content redirects to /play and /api/admin/users returns404 without storage. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Only GitHub numeric account16146732 with login sharpninja can establish an admin identity. Authorization Code uses exact registered callbacks, S256PKCE, cryptographic state and a one-time expiring browser-bound challenge; wrong users, duplicate parameters, replay and provider failures issue no admin session. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Guest/admin cookies and stored challenge/session digests use separate namespaces. Copying a token into the other cookie cannot authenticate. GitHub login/logout preserves the guest session. Admin API responses are private/no-store and logout requires same origin and revokes the stored admin session. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Navigation/private content require the verified admin session; ordinary guest grants cannot authorize admin pages. Callback failure gives safe visible feedback; logout/failure removes links, stale requests cannot restore private state, and active content edits retain audit/version/retry rules. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] All account/member profiles, including the GitHub administrator and retired OpenAI profiles, are excluded server-side from public leaderboard/landing projections even when their saved public flag is true. New member profiles default private. Guest opt-in, ordering, bounded paging and revision conflict behavior remain unchanged. (evidence: User confirmed 28 October 2026: Hide all old member profiles. Recovery slice tests and migration pending; no completion claimed.)
+
+
 ## TEST-GPL20ONLYRELEASE
 
 ### TEST-GPL20ONLYRELEASE-042
@@ -438,13 +461,12 @@ Given all but one player have marked ready, when the room enters the holdout sta
 
 ### TEST-IDENTITYAUTHENTICATION-116
 
-Exercise PKCE/code flow, state/nonce/signature/issuer/audience/expiry rejection and stable verified profile association; retain provider entitlement as an external prerequisite.
+Verify public guest mode and separate fixed-owner GitHub authentication with wrong-account, token-copy, CSRF, expiry/replay and logout controls.
 
 **Acceptance Criteria:**
-- [ ] Exercise PKCE/code flow, state/nonce/signature/issuer/audience/expiry rejection and stable verified profile association; retain provider entitlement as an external prerequisite. (evidence: Verification contract recorded; local partial evidence retained, Phase7 completion not claimed.)
-- [x] The service supports OpenAI OIDC for account-backed profiles and guest identities without OIDC. It validates OIDC tokens before associating a profile with the subject and never trusts client-supplied identity claims. Guest identity persists in the same browser/device until site data is cleared; it does not sync or link to OIDC. Store generated public aliases and leaderboard opt-out separately from real identity claims. Guest identity persists only in the same browser/device until site data is cleared; guest profiles do not sync or link to OIDC accounts. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
-- [ ] OIDC provider: Keep OpenAI OIDC as specified in FR-02/FR-18/AC-20/46, using Authorization Code with PKCE and verified OIDC claims. Provider registration/entitlement is an external integration prerequisite, not an AC test oracle or deployed-artifact AC. (evidence: Requirement imported; operational portions remain unverified until the documented Phase7 check.)
-- [x] Guest profile and labels: A guest profile persists in the same browser/device until site data is cleared; it does not sync or link to an OIDC profile. Every profile gets a generated public alias; users can change it or opt out of leaderboard display. Real identity claims are never public. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
+- [ ] Public gameplay offers guest entry only. Public OpenAI routes return404, member-shaped public sessions fail closed, and public session permissions are empty regardless of stored grants or bootstrap configuration. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Only GitHub numeric account16146732 with login sharpninja can establish an admin identity. Authorization Code uses exact registered callbacks, S256PKCE, cryptographic state and a one-time expiring browser-bound challenge; wrong users, duplicate parameters, replay and provider failures issue no admin session. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Guest/admin cookies and stored challenge/session digests use separate namespaces. Copying a token into the other cookie cannot authenticate. GitHub login/logout preserves the guest session. Admin API responses are private/no-store and logout requires same origin and revokes the stored admin session. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
 
 
 ## TEST-IDLELOBBYREADINESSPROMPT
@@ -742,26 +764,30 @@ Given an unauthenticated visitor opens the game landing page, when the page load
 
 ### TEST-PWAINSTALL-137
 
-Verify actual manifest/icon bytes and Apple/viewport metadata; test secure registration, failures, accepted/dismissed/rejected one-shot install prompts, standalone/appinstalled state and listener cleanup. Production Chromium diagnostics and phone/iPhone-UA layouts verify web install prerequisites; physical OS installation remains an unverified operational check.
+Verify actual admin manifest, icons, secure registration, install prompt lifecycle, production Chromium installability and absence of public-game install UI. Concrete assertions: tests/web/pwa-manifest.test.ts; tests/web/pwa-support.test.ts; tests/browser/pwa.spec.ts.
 
 **Acceptance Criteria:**
-- [x] Manifest has stable identity, standalone launch at /play, root scope, names, colors, same-origin192/512 icons and a separate maskable icon. (evidence: docs/pwa_review_receipt.json; docs/evidence/pwa/; tests/web/pwa-support.test.ts; tests/web/pwa-worker.test.ts; tests/browser/pwa.spec.ts; tests/web/pwa-manifest.test.ts)
-- [x] Referenced PNGs have declared dimensions, opaque brand background and safe-zone maskable artwork; Apple metadata and touch icon exist. (evidence: docs/pwa_review_receipt.json; docs/evidence/pwa/; tests/web/pwa-support.test.ts; tests/web/pwa-worker.test.ts; tests/browser/pwa.spec.ts; tests/web/pwa-manifest.test.ts)
-- [x] Secure-context registration succeeds at root scope, handles failure gracefully and uses fresh worker script headers. (evidence: docs/pwa_review_receipt.json; docs/evidence/pwa/; tests/web/pwa-support.test.ts; tests/web/pwa-worker.test.ts; tests/browser/pwa.spec.ts; tests/web/pwa-manifest.test.ts)
-- [x] A captured install event prompts once after a click; dismissal/rejection preserves guidance; installed/standalone state hides install UI and listeners clean up. (evidence: docs/pwa_review_receipt.json; docs/evidence/pwa/; tests/web/pwa-support.test.ts; tests/web/pwa-worker.test.ts; tests/browser/pwa.spec.ts; tests/web/pwa-manifest.test.ts)
-- [x] Phone install guidance covers iPhone Share and Android menus, explains HTTPS on insecure origins, and fits narrow screens accessibly; physical home-screen installation is not claimed by emulation. (evidence: docs/pwa_review_receipt.json; docs/evidence/pwa/; tests/web/pwa-support.test.ts; tests/web/pwa-worker.test.ts; tests/browser/pwa.spec.ts; tests/web/pwa-manifest.test.ts)
+- [ ] Only admin HTML links a manifest with stable id /admin, start_url /admin, scope /admin, Wordpairs Admin names, standalone display, same-origin192/512 PNGs and separate maskable icon. Public HTML has no manifest. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Referenced PNGs have declared dimensions, opaque brand background and safe-zone maskable artwork; Apple metadata and touch icon exist. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Authenticated admin UI registers /admin-sw.js with scope /admin and updateViaCache none in secure contexts, handles failures and uses fresh worker script headers. Public game has no installation UI or active worker registration. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] A captured install event prompts once after a click; dismissal/rejection preserves guidance; installed/standalone state hides install UI and listeners clean up. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Admin-only phone guidance covers iPhone Share/Android menus and HTTPS, with accessible narrow-screen layout. No physical installation or standalone GitHub cookie-context continuity is claimed by emulation. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Only admin pages link the admin manifest with identity/start/scope /admin and standalone presentation. Only authenticated admin UI offers installation. Public / and /play expose no manifest or install controls. No GitHub secret or provider token is returned to a browser response or client bundle. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
 
 
 ## TEST-PWAPRIVACY
 
 ### TEST-PWAPRIVACY-138
 
-Run worker lifecycle negative controls and a production real-service-worker browser journey through online/offline/reconnect. Inspect CacheStorage after API/auth/private navigation, ensure offline GET/POSTAPI fails without HTML fallback, unrelated caches survive activation and no forced update reload is used.
+Verify real production admin worker offline navigation/private cache exclusion, API/auth/public fallback exclusion, selective legacy retirement and updates. Concrete assertions: tests/web/pwa-worker.test.ts; tests/web/pwa-support.test.ts; tests/browser/pwa.spec.ts.
 
 **Acceptance Criteria:**
-- [x] Offline controlled navigation returns a static reconnect screen; returning online restores the live website. (evidence: docs/pwa_review_receipt.json; docs/evidence/pwa/; tests/web/pwa-support.test.ts; tests/web/pwa-worker.test.ts; tests/browser/pwa.spec.ts; tests/web/pwa-manifest.test.ts)
-- [x] API/auth/realtime/private navigation and mutations are never stored in worker caches; offline API/mutation requests fail without receiving offline HTML. (evidence: docs/pwa_review_receipt.json; docs/evidence/pwa/; tests/web/pwa-support.test.ts; tests/web/pwa-worker.test.ts; tests/browser/pwa.spec.ts; tests/web/pwa-manifest.test.ts)
-- [x] Only old versioned Wordpairs static caches are cleaned up; service-worker updates do not force activation or reload during a match. (evidence: docs/pwa_review_receipt.json; docs/evidence/pwa/; tests/web/pwa-support.test.ts; tests/web/pwa-worker.test.ts; tests/browser/pwa.spec.ts; tests/web/pwa-manifest.test.ts)
+- [ ] Network-failed admin document navigation returns a generic static reconnect/sign-in screen without private content; online recovery requires a current admin session. Public/API/auth navigations receive no admin offline fallback. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] API/auth/realtime/private navigation and mutations are never stored in worker caches; offline API/mutation requests fail without receiving offline HTML. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Admin updates remove only older wordpairs-admin-pwa-* caches and wait for active clients. Legacy public retirement removes only wordpairs-pwa-* and root /sw.js registration, preserving admin and other apps. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] The former root worker retires itself and only wordpairs-pwa-* caches. Admin/unrelated registrations and caches survive. Existing OS-installed icons cannot be removed by website code and are not claimed removed. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] The former root worker retires itself and only wordpairs-pwa-* caches. Admin/unrelated registrations and caches survive. Existing OS-installed icons cannot be removed by website code and are not claimed removed. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
+- [ ] Admin worker handles only same-origin GET admin document navigations, preserves HTTP errors and provides a generic offline screen only for network failure. It caches only public offline HTML/icons; no private HTML, sessions, APIs, credentials, RSC, mutations or background actions. (evidence: Unverified changed-release obligation; prior evidence retained in notes. Specification: docs/admin_pwa_release.md.)
 
 
 ## TEST-QUICKMATCH

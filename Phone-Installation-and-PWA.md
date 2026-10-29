@@ -1,5 +1,8 @@
 # Phone installation and PWA design
 
+> Current release policy (28 October 2026): [Guest game and GitHub admin PWA](admin_pwa_release.md) supersedes the public-install/OpenAI/multi-account delegation scope below. Public play is guest-only; only verified sharpninja administers through GitHub, and only admin remains installable. The following original design and approval evidence is historical and does not approve the changed release.
+
+
 Status: implemented and independently approved 99/99. Requested 27 October 2026.
 
 ## Goal and scope
@@ -61,7 +64,7 @@ Tests were authored before implementation: 13/13 failed for missing PWA support.
 
 Final hostile review found and prompted correction of an initial safe-area/CSS cascade issue: the body now protects all four insets even when standalone hides installation UI; the installation panel's explicit selector retains its 24px padding after shell rules. The offline document also protects all four insets. The added regression evaluates the complete actual stylesheet with nonzero inset values, checks hidden-panel installed mode and verifies panel padding. Both full suites above were rerun after the repair.
 
-Final independent review: GPT-6 Astra/high APPROVE, 99 accuracy / 99 completeness, no unresolved material findings; [review receipt](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/pwa_review_receipt.json). The reviewer independently ran all 14 focused tests and inspected source, actual icons, phone captures and final full-suite evidence. The local application was restarted using its existing intended launcher/configuration; `/manifest.webmanifest` and `/sw.js` respond successfully at `http://localhost:3000`. This local address is a development check, not a hosted HTTPS phone-installation claim.
+Final independent review: GPT-6 Astra/high APPROVE, 99 accuracy / 99 completeness, no unresolved material findings; [review receipt](pwa_review_receipt.json). The reviewer independently ran all 14 focused tests and inspected source, actual icons, phone captures and final full-suite evidence. The local application was restarted using its existing intended launcher/configuration; `/manifest.webmanifest` and `/sw.js` respond successfully at `http://localhost:3000`. This local address is a development check, not a hosted HTTPS phone-installation claim.
 
 Two retained initial browser failures improved the verification setup: Next16 emits `mobile-web-app-capable` from its Apple capability metadata, so the test checks that actual tag, Apple title/touch icon and manifest; Chromium rejects installability in Playwright's default incognito contexts, so that check now uses a temporary persistent regular profile rather than filtering the error. The final diagnostics are unfiltered.
 
