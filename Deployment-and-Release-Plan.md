@@ -88,7 +88,7 @@ Apply migration `010_access_control.sql` before using the [administration/ACL ex
 
 ### 4.2 Repeatable provisioning command
 
-Implement one manually invoked provisioning entry point, backed by pinned Supabase CLI and Vercel CLI versions. Select a shell or Node-based wrapper during Phase 7 post-coding deployment design, before provisioning scripts are implemented; declare the tools as direct development/build dependencies or provide a pinned documented installation mechanism, and add their purpose, license, and upstream source to `ATTRIBUTIONS.md`. Final branch/project topology and account-capacity confirmation are Phase 7 deployment-entry decisions after coding, not Phase 0 exit gates.
+Implement one manually invoked PowerShell provisioning entry point, backed by pinned Supabase CLI and Vercel CLI versions. The current schema planner is `scripts/hosting-schema.ps1`; the earlier Node fallback is retired. Declare tools as direct development/build dependencies or provide a pinned documented installation mechanism, and add their purpose, license, and upstream source to `ATTRIBUTIONS.md`. Final branch/project topology and account-capacity confirmation are Phase 7 deployment-entry decisions after coding, not Phase 0 exit gates.
 
 The command has explicit subcommands, a safe default dry-run/plan mode, and confirmation for destructive changes:
 

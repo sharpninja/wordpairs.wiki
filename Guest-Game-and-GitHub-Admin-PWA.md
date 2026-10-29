@@ -232,3 +232,23 @@ PWA criteria and their TEST/TR records, GA-09 on the responsive TR/admin TEST,
 reproducible adapter fixtures and full post-edit PWA browser execution. No prior
 failed review or test receipt is removed. Fresh review follows the full applicable
 unit, PostgreSQL, browser, lint and production-build checks.
+
+Claude Opus round2 rejected the corrective candidate at95%accuracy and
+94%completeness. Its four FAILs were a missing mock-first gate for the deployment
+planner edit, continued extension of a Node script tool, an incomplete candidate
+source hash manifest, and missing pre-run analyzer receipts for the JUnit/TRX
+adapter scripts. The full verdict and request/response receipts remain under
+`docs/receipts/hv/`. None of the four findings is represented as resolved by a
+reviewer yet.
+
+For the next review, a PowerShell schema planner and CLI replace the Node planner.
+The planner's six contract cases were written and run against correct and
+intentionally wrong mocks before the PowerShell implementation. Their original
+JUnit, mock-gate summary, real-run JUnit and adapted TRX receipts are in
+`docs/evidence/hosting/guest-admin-recovery/planner-*`. The tracked source-manifest
+generator enumerates literal Git paths, including bracketed routes, public assets
+and root test/build configuration; its current path-set check covers276 files.
+The adapter analyzer receipt records parser and ScriptAnalyzer results for both
+scripts before the fresh three-fixture run. These are local process receipts, not
+approval to deploy. The final source manifest and all execution reports must be
+regenerated against the frozen source revision that the next hostile review sees.

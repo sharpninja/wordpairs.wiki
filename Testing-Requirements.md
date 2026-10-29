@@ -892,6 +892,8 @@ Given a player is in a room, when they share its room code or deep link, then an
 
 **Acceptance Criteria:**
 - [x] Given a player is in a room, when they share its room code or deep link, then another player can use either invitation to reach the intended room, subject to an open slot. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
+- [ ] Given a player in an active room, when they choose Copy Invitation Link and link creation and clipboard access succeed, the generated inviter-bound link is copied and displayed, with an accessible confirmation.
+- [ ] Given a generated invitation link, when clipboard access is unavailable or denied, the link remains visible for manual copying and an accessible message explains that automatic copying failed.
 
 
 ## TEST-ROOMJOINING
