@@ -1,5 +1,7 @@
 # TEST-FREETIERQUOTAHANDLING-037 - AC-37: Free-tier quota handling
 
+Current release target under rules v2.7 (30 October 2026): one new room with 15 players and up to 25 observers, an audience of 40. [The completion plan](../../../release15-completion-plan.md) and `TR-FREETIER-OPERATION-021#DEC-20` amend the old 25-player target. A fixture quota response does not establish actual provider capacity or billing behavior.
+
 Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](../receipt.json); this documentation run executed no application tests.
 
 | Field | Specification |

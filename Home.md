@@ -11,7 +11,7 @@
 - [Local Development](Local-Development)
 - [Testing and Evidence](Testing-and-Evidence)
 - [Administration and Access Control](Administration-and-Access-Control)
-- [Requirements Baseline v2.6](Requirements-Baseline)
+- [Requirements Baseline v2.7](Requirements-Baseline)
 - [Architecture Decision Record](Architecture-Decision-Record)
 - [Architecture Design](Architecture-Design)
 - [Architecture Patterns](Architecture-Patterns)
@@ -105,3 +105,4 @@
 - [Contest Readiness](Contest-Readiness)
 - [Hostile Validation Evidence](Hostile-Validation-Evidence)
 - [Category Artwork](Category-Artwork)
+- [15-Player Release Completion Plan](Release15-Completion-Plan)

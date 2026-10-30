@@ -5,6 +5,8 @@ OpenAI sign-in, public PWA installation and browser role-delegation portions of
 the earlier designs. QBrain is authoritative; this is its linked implementation
 and verification projection. Implementation and hosted rollout are in progress.
 
+The operator's 30 October capacity amendment is [the 15-player completion plan](release15-completion-plan.md): new rooms and matches support 2 through 15 players, with the separate 25-observer limit unchanged and a maximum audience of 40. The full service and UI matrix is 14 eight-round games, 119 player participations and 952 accepted round solves. Existing larger running matches remain readable and finishable; a legacy waiting/countdown room above 15 must show a compatibility notice, preserve Leave and wait for voluntary departures before starting. It must not remove players merely to meet the new limit. QBrain `FR-ROOMACCESS-001#CAP15-LEGACY` records that compatibility obligation. This is the target contract, not a claim that the changed source is deployed or approved.
+
 ## Behavior and boundaries
 
 The public game accepts guests only. Generated aliases, icons, browser-persistent
@@ -263,3 +265,106 @@ PowerShell analyzer coverage, corrected current-scope documentation and per-run
 test metadata. Those changes require fresh tests and independent review; the
 earlier chronology and unresolved reviewer-effort and prior-triage uncertainties
 remain historical facts.
+
+Round5 returned DISAGREE at 97% accuracy and 95% completeness, with 37 PASS,
+three FAIL and four UNKNOWN. Round6 returned DISAGREE at 97% accuracy and 95%
+completeness, with 39 PASS, two FAIL and three UNKNOWN. Round6 identified missing
+links between aggregated run IDs and producer receipts, and a documentation
+drift check that missed reworded instructions and omitted two documents. Its
+unknowns were reviewer effort attestation, the outcome of an earlier failsafe,
+and the original documentation check's mock-first order. See the complete
+`docs/receipts/hv/20261029T102510-admin-pwa-source-round6.verdict.json` and the
+preserved original and public response receipts. Later local changes require a
+fresh review; these historical results do not establish staging readiness.
+
+Documentation phrase checks are targeted regression aids. They cannot establish
+the meaning or correctness of arbitrary prose; contextual review of current
+requirements, instructions and deployment state remains necessary. Retained
+browser scale receipts show completed eight-round games for 2 through 14
+players and a 25-player run that stopped in round one. These original receipts
+are historical under the former 25-player scope and remain distinct from
+service-level tests. A later isolated 15-player run completed eight rounds and
+120 UI solves, with seven recorded request failures, no uncertain retries and
+no cleanup failures; its dirty-build evidence is retained in
+`docs/evidence/hosting/guest-admin-recovery/round7-scale-15/`. The isolated
+20-player readiness failure remains in `round7-scale-20-readiness-failure/`.
+Neither run establishes the changed committed release or hosted capacity.
+
+The following 25-player investigations retain their original scope and outcomes
+as historical evidence. They are not the current LIVE-07 acceptance range,
+which is now 2 through 15, and they must not be rewritten as passing results.
+
+An additional isolated 25-player diagnostic failed during readiness before its
+simultaneous-answer experiment. The captured screens show the game playing with
+24 players while the last participant could no longer access the room. The
+specified five-second holdout removal is consistent with that outcome, but no
+retained deadline event proves it was the cause. The local build included
+uncommitted match-notification routing changes. The preserved diagnostic and its
+actual test source are under
+`docs/evidence/hosting/guest-admin-recovery/round7-scale-25-simultaneous/`.
+This evidence does not establish 25-player gameplay or public capacity. QBrain
+`TR-ROOM-SYNCRECOVERY-038#LIVE-07` remains unsatisfied.
+
+A follow-up isolated diagnostic readied the last two players together and
+reached round one with 25 players, but failed after nine recorded solves. It
+recorded 15 uncertain retries and 453 request failures; only the first 100
+failure details were retained. The captured scorecard shows the round deadline
+had elapsed. The cause of the delay is not established. This exploratory run
+allowed 25 concurrent answers, outside the LIVE-07 limit of two. Receipt:
+`docs/evidence/hosting/guest-admin-recovery/round7-scale-25-ready-together/`.
+Another isolated run retained the last-two readiness adjustment and limited
+answer submissions to two at once, as LIVE-07 specifies. It failed in round one
+after two recorded solves, one uncertain retry and 396 request failures, with
+only the first 100 failure details retained. The answer control was absent when
+the test attempted to submit. The run reported no cleanup errors. Receipt:
+`docs/evidence/hosting/guest-admin-recovery/round7-scale-25-bounded/`. Its
+cause remains unproven, and the local candidate has not passed the 25-player
+case.
+
+A subsequent diagnostic collected request counts by phase and endpoint but
+failed during readiness before gameplay. In the test's readiness phase it
+started 1,563 room reads, observed 24 successful readiness responses, and
+recorded a maximum completed room-read time of approximately 9.1 seconds. The
+captured roster had 24 players. These are local observations, not proof of the
+source of the delay or of public-host performance. Receipt:
+`docs/evidence/hosting/guest-admin-recovery/round7-scale-25-metrics/`.
+
+An exploratory run suppressed periodic browser safety reads while keeping real
+push and presence heartbeats. All 25 readiness actions succeeded, but the test
+failed before it saw the category chooser; 22 captured clients were still
+loading the game. Request totals recorded after cleanup include cleanup traffic
+and cannot establish why the chooser was missing. This altered-timer run is not
+an acceptance test. Receipt:
+`docs/evidence/hosting/guest-admin-recovery/round7-scale-25-no-safety-polls/`.
+
+Another normal-polling diagnostic failed during readiness. Its pre-cleanup
+snapshot recorded 881 started room reads. An independent monitor sampled the
+isolated game database 36 times, with three idle connections observed in 35
+samples and no sampled database lock wait. Sampling can miss brief waits and
+does not establish the cause of the delay. The initial monitor attempt ran
+before PostgreSQL was ready and captured no samples; the corrected monitor was
+attached after startup. Receipt, monitor source and samples:
+`docs/evidence/hosting/guest-admin-recovery/round7-scale-25-db-monitored/`.
+
+After the deadline-worker change, a local 25-player run completed round one but
+failed in round two after 45 recorded solves. Its pre-cleanup round-two metrics
+recorded 33 answer conflicts, 20 successful answer responses, 1,896 reaction
+reads, 1,467 room reads and 1,171 match reads started. The monitor captured
+103 database snapshots, with lock waits in three snapshots. Sampling cannot
+establish their contribution to the failure. Receipt:
+`docs/evidence/hosting/guest-admin-recovery/round7-scale-25-post-deadline-fix/`.
+The change does not establish the 25-player acceptance case.
+
+After additionally separating game and reaction refresh keys, another local
+25-player run failed in round two after 29 recorded solves. It recorded 304
+reaction reads in round one, compared with 826 in the prior diagnostic; timing
+and run conditions differed, so the counts do not prove a capacity improvement.
+Receipt: `docs/evidence/hosting/guest-admin-recovery/round7-scale-25-post-social-fix/`.
+
+The local strict-push browser integration passed for two players and an observer
+through eight rounds, token renewal and reconnect with periodic UI reads
+suppressed. It used the uncommitted candidate build, an isolated TLS database
+and private local Realtime. Its receipt is in
+`docs/evidence/hosting/guest-admin-recovery/round7-strict-push/`; it does not
+establish deployed behavior or the former 2-to-25-player matrix. Current release
+verification must rerun the approved 2-to-15 matrix against the frozen candidate.

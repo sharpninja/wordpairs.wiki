@@ -2,6 +2,8 @@
 
 Current release scope: [guest-only game and owner-only GitHub admin PWA](admin_pwa_release.md). Configure server-only WORDPAIRS_GITHUB_CLIENT_ID/WORDPAIRS_GITHUB_CLIENT_SECRET and the exact canonical origin for administration. Public OpenAI/member sign-in, user delegation, nominations and community-submission UI are inactive. Public pages have no install metadata/controls; admin manifest/worker launch at /admin. Earlier feature counts and provider/delegation instructions below describe their historical snapshots. Current active browser tests use playwright.pwa.config.ts; superseded community cases are retained under docs/testing/historical/.
 
+The [current release amendment](release15-completion-plan.md) supports new rooms and matches with 2 through 15 players and up to 25 observers. Preserve larger historical running matches and results. Legacy waiting/countdown rooms above 15 show an explanation and keep Leave available; they do not start an oversized match or remove members merely to meet the new limit. Apply the forward migration after `012_guest_public_profiles.sql`; never rewrite applied migration files.
+
 
 The repository root contains the runnable Next.js application. Its pinned framework requires Node.js 20.9.0 or later. Use npm with the committed lockfile, PowerShell 7 for the integration runner, and Docker for disposable database/Realtime verification. Exact installed package versions are in `package.json`; reviewed package purposes are in [attributions](ATTRIBUTIONS.md).
 
@@ -38,14 +40,14 @@ Open `/admin` and sign in with the configured GitHub App. The current release au
 
 The following registration attempt predates the guest-only release and is retained as history. OpenAI sign-in and these callbacks are inactive; they are not setup instructions for the current release.
 
-Website sign-in requires an issued OpenAI OIDC client registration. The current
+Historically, website sign-in required an issued OpenAI OIDC client registration. The former
 [official registration instructions](https://developers.openai.com/siwc/request-client-id)
 direct applicants to an interest form; preparing that form does not issue a client
 ID. The [website integration guide](https://developers.openai.com/siwc/website)
 specifies Authorization Code with PKCE and verified ID tokens. An OpenAI API key
 or this coding agent's credentials cannot substitute for the application's client.
 
-Register these exact callbacks for the separately configured environments:
+The historical registration proposal used these callbacks; do not configure them for the current release:
 
 - Staging: `https://wordpairs.vercel.app/api/auth/callback`
 - Production: `https://wordpairs-j9jf.vercel.app/api/auth/callback`
@@ -119,4 +121,6 @@ The lease watcher captures its generation, exact container IDs/labels and Linux 
 Verify `/play`, private `/api/realtime`, actual channel subscription, the worker result and durable pending count. Verify the admin manifest separately at `/admin/manifest.webmanifest`. A successful HTTP shell alone cannot verify game delivery. See [live game design and evidence](room_sync_fix.md).
 
 For repeatable real UI testing without ngrok, use `scripts/run-local-ui-integration.ps1` after building. It creates owned disposable TLS PostgreSQL containers on bounded volatile test storage, applies migrations, verifies the exact application URL over TLS, and serves private loopback HTTPS. Never pair separate brokers with the same game database: competing publishers share its global outbox and can acknowledge notifications delivered to the wrong broker. The runner owns and removes its generated database and services; the original game database survives. See [testing](testing.md#disposable-loopback-https-ui-harness) for prerequisites, bounds and evidence qualifications.
+
+Select the approved full matrix explicitly with `-PlayerCounts '2,3,4,5,6,7,8,9,10,11,12,13,14,15'`: 14 games, 119 player participations and 952 accepted round solves. Use `-StrictPush` separately for the two-player/observer no-periodic-read journey. Every run needs its own retained reports; a subset or old dirty-build result is not evidence for the full changed release. Hosted targets remain the two isolated production-target projects in [hosting execution](hosting_execution.md), not a single project's Preview environment.
 
