@@ -4,10 +4,15 @@ Current release override, 28 October 2026: [guest game and GitHub admin PWA](adm
 defines the authorized guest-only public surface and fixed-owner GitHub admin PWA.
 Earlier public OpenAI, community submission, delegation and public installation
 portions below are historical. The current slice requires unit, PostgreSQL and
-rendered-browser evidence, Claude Opus hostile validation, then deployment of the
+rendered-browser evidence, independent hostile validation, then deployment of the
 exact reviewed commit to staging before production. Physical phone installation
 and hosted OAuth continuity remain separate observations and are never inferred
 from browser fixtures.
+
+The operator's latest 30 October reviewer override selects Cline with model Beam
+and High effort until Monday, 2 November 2026. It supersedes the pending
+Cursor/Grok and Claude Opus selections. Acceptance still requires at least 98%
+accuracy and 98% completeness; historical reviewer receipts remain unchanged.
 
 The operator's 30 October amendment sets new room capacities and match rosters to 2 through 15 players, with up to 25 observers and a 40-person maximum audience for the new release. The [current completion plan](release15-completion-plan.md) owns the remaining implementation, verification, review and rollout sequence. Its matrix is 14 games, 119 player participations and 952 accepted round solves. Preserve larger running matches, their stored results and Leave; legacy waiting/countdown rooms above 15 must explain the limit and prevent oversized starts/admission without forcing players out. Original phase results below remain historical evidence for their recorded bytes.
 
@@ -41,7 +46,7 @@ The work follows the [Byrd Development Process v4](https://github.com/sharpninja
 
 ### Validation responsibility clarification
 
-The user's execution goal requires independent hostile validation by GPT-6 Astra/high at each coding-phase exit. On 26 October 2026 the user corrected the personal-sign-off interpretation: "I don't recall adding human review gates". The plan's human-validation method wording was not a separately requested mandatory user sign-off. Automated acceptance and independent agent visual/usability review establish the coding-phase UX evidence; human feedback is optional unless the user explicitly requests a human gate. This corrects an agent-added blocker. It does not claim that human testing occurred or that the user waived an explicitly requested gate. Product ACs, test assertions, review thresholds and the Phase 7 deployment boundary remain unchanged.
+The original coding-phase execution goal selected independent hostile validation by GPT-6 Astra/high at each phase exit. That reviewer selection is historical; the current temporary reviewer override is stated above. On 26 October 2026 the user corrected the personal-sign-off interpretation: "I don't recall adding human review gates". The plan's human-validation method wording was not a separately requested mandatory user sign-off. Automated acceptance and independent agent visual/usability review establish the coding-phase UX evidence; human feedback is optional unless the user explicitly requests a human gate. This corrects an agent-added blocker. It does not claim that human testing occurred or that the user waived an explicitly requested gate. Product ACs, test assertions, review thresholds and the Phase 7 deployment boundary remain unchanged.
 
 ## 2. Approved Phase 0 baseline: architecture and interfaces
 

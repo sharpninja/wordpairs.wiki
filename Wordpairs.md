@@ -17,6 +17,8 @@ Wordpairs is a real-time word-association game. Its [requirements](docs/word_ass
 
 Current release in progress: [2 through 15 players and owner-only GitHub admin PWA](docs/release15-completion-plan.md). Public play uses guests; rooms retain a separate limit of 25 observers, for an audience of at most 40. Existing larger running matches remain finishable. The changed source requires fresh verification and staged deployment; historical evidence does not establish its hosted state.
 
+The operator selected Cline with model Beam and High effort for hostile validation until Monday, 2 November 2026. Acceptance still requires at least 98% accuracy and 98% completeness. Earlier reviewer selections and receipts retain their historical scope.
+
 Phases 0–6 completed implementation and independent phase-exit review, including multiplayer gameplay, moderation and final acceptance. Historical evidence remains in the [Phase 6 execution record](docs/phase6_execution.md). The earlier [administration and ACL extension](docs/admin_acl_design.md) included role-management pages; delegation is inactive in the current release. Hosted deployment remains Phase 7; a locally running app is not a hosted release.
 
 ## Local setup and validation

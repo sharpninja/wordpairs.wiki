@@ -191,8 +191,13 @@ desktop viewport instead of inheriting a phone viewport.
 Keep every failed test/build run and hostile-review round. Original admin ACL,
 OpenAI and public-PWA receipts remain historical, not approval of these bytes.
 The first architecture review rejected a nested manifest and missing callback
-feedback; both findings require fresh final evidence. Final source review is
-Claude Opus, explicitly selected by the operator. Real hosted GitHub consent,
+feedback; both findings require fresh final evidence. The operator's latest
+30 October override selects Cline with model Beam and High effort for final
+source review until Monday, 2 November 2026, superseding the pending Cursor/Grok
+and Claude Opus selections.
+Acceptance still requires at least 98% accuracy and 98% completeness. The Claude
+rounds below retain their original reviewer identity and outcomes.
+Real hosted GitHub consent,
 standalone phone OAuth cookie continuity and physical OS installation remain
 distinct from fixture/browser installability evidence. Deployment claims must
 name the actual reviewed source commit and verified public endpoint.

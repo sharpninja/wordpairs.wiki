@@ -4,7 +4,7 @@ Operator authorization:30October2026, "Please, finish the game!" and "Set the ca
 
 ## Intended result and scope
 
-Guests can create and join rooms with2 through15 players, play eight synchronized rounds through the actual browser UI, and see the same final ranking. Continue the existing guest-only public game, fixed-owner GitHub admin authentication, admin-only PWA, private historical member profiles, content moderation and word/hint administration, whitespace and invitation-copy corrections. Complete the current-source verification, requirements/documentation publication, Claude Opus review, staging verification and production deployment. Do not revive the retired public authentication, public installation or role-delegation features.
+Guests can create and join rooms with2 through15 players, play eight synchronized rounds through the actual browser UI, and see the same final ranking. Continue the existing guest-only public game, fixed-owner GitHub admin authentication, admin-only PWA, private historical member profiles, content moderation and word/hint administration, whitespace and invitation-copy corrections. Complete the current-source verification, requirements/documentation publication, independent review, staging verification and production deployment. The operator's latest30October reviewer amendment selects Cline with model Beam at High effort until Monday,2November2026; it supersedes the earlier Cursor/Grok and Claude Opus selections for this interval. The latest instruction specifies no exact expiration hour. Do not revive the retired public authentication, public installation or role-delegation features.
 
 ## Capacity and compatibility contract
 
@@ -35,11 +35,11 @@ Run `scripts/run-local-ui-integration.ps1 -PlayerCounts 2,3,4,5,6,7,8,9,10,11,12
 
 Read authoritative records/mappings back, associate current exact-source tests and criteria, export the supported QBrain wiki and publish intended pages to `https://github.com/sharpninja/wordpairs.wiki.git` while preserving unrelated pages. Follow the existing refresh-docs workflow. Address round6's evidence-provenance and documentation-drift findings across the entire chain, including committed producers, parent/producer run IDs, report hashes, README and deployment plan. Preserve raw receipts privately when they contain credential-bearing context; commit only verified safe exports. Do not publish credentials, private session files or historical marker content.
 
-###5. Claude Opus independent hostile review
+###5. Cline and Beam High independent hostile review
 
 Before launch, produce a source-pinned holistic self-review: user outcomes, authority/privacy, lifecycle, concurrency, boundary and legacy behavior, traceability, docs and deployed-artifact claims. Supply full TRX files for every unit test and the scoped integration/browser lanes, with native reports, run IDs, hashes, host, source revision and commands. Verify the launcher checks this evidence and the self-review before running.
 
-Claude Opus reviews read-only and does not build or run tests. Save request JSONL, the complete response stream, periodic progress entries and final full verdict; the reviewer logs its own turn and proves the entire verdict was persisted. No review timeout or size cap; terminate only after more than30 minutes without any stream update. Address findings contextually and inspect sibling paths, not merely the cited lines. Report every FAIL and UNKNOWN. Only AGREE with accuracy and completeness each at least98% permits tracked done claims. The latest historical round6 remains DISAGREE97/95 until superseded by an actual new result.
+Use Cline with model Beam at High effort, verifying the supported model identifier and runtime receipt before making a model claim. The reviewer uses its documented matching QBrain plugin identity and reviews read-only without building or running tests. Save request JSONL, the complete response stream, periodic progress entries and final full verdict; the reviewer logs its own turn and proves the entire verdict was persisted. No review timeout or size cap; terminate only after more than30 minutes without any stream update. Address findings contextually and inspect sibling paths, not merely the cited lines. Report every FAIL and UNKNOWN. Only AGREE with accuracy and completeness each at least98% permits tracked done claims. The latest historical Claude round6 remains DISAGREE97/95 until superseded by an actual new result. The temporary reviewer selection applies until Monday,2November2026, without an invented exact-hour cutoff.
 
 ###6. Staging then production
 
@@ -49,4 +49,4 @@ Verify live public guest-only behavior, lack of public install controls, privile
 
 ## Exit criteria
 
-The15-player cap is enforced consistently, existing data survives, every supported count completes the required real browser game, the applicable suites report zero failures/skips, QBrain/docs/wiki match, and independent Claude review reaches98/98 AGREE. Finish staging before production and report exactly which hosted behaviors were observed. No test count, local pass or deployment URL alone establishes completion of the game or its review.
+The15-player cap is enforced consistently, existing data survives, every supported count completes the required real browser game, the applicable suites report zero failures/skips, QBrain/docs/wiki match, and the currently selected independent reviewer reaches98/98 AGREE. Finish staging before production and report exactly which hosted behaviors were observed. No test count, local pass or deployment URL alone establishes completion of the game or its review.
