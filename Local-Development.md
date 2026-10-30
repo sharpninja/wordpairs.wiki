@@ -1,11 +1,11 @@
 # Local development
 
-Current release scope: [guest-only game and owner-only GitHub admin PWA](admin_pwa_release.md). Configure server-only WORDPAIRS_GITHUB_CLIENT_ID/WORDPAIRS_GITHUB_CLIENT_SECRET and the exact canonical origin for administration. Public OpenAI/member sign-in, user delegation, nominations and community-submission UI are inactive. Public pages have no install metadata/controls; admin manifest/worker launch at /admin. Earlier feature counts and provider/delegation instructions below describe their historical snapshots. Current active browser tests use playwright.pwa.config.ts; superseded community cases are retained under docs/testing/historical/.
+Current release scope: [guest-only game and owner-only GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA). Configure server-only WORDPAIRS_GITHUB_CLIENT_ID/WORDPAIRS_GITHUB_CLIENT_SECRET and the exact canonical origin for administration. Public OpenAI/member sign-in, user delegation, nominations and community-submission UI are inactive. Public pages have no install metadata/controls; admin manifest/worker launch at /admin. Earlier feature counts and provider/delegation instructions below describe their historical snapshots. Current active browser tests use playwright.pwa.config.ts; superseded community cases are retained under docs/testing/historical/.
 
-The [current release amendment](release15-completion-plan.md) supports new rooms and matches with 2 through 15 players and up to 25 observers. Preserve larger historical running matches and results. Legacy waiting/countdown rooms above 15 show an explanation and keep Leave available; they do not start an oversized match or remove members merely to meet the new limit. Apply the forward migration after `012_guest_public_profiles.sql`; never rewrite applied migration files.
+The [current release amendment](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) supports new rooms and matches with 2 through 15 players and up to 25 observers. Preserve larger historical running matches and results. Legacy waiting/countdown rooms above 15 show an explanation and keep Leave available; they do not start an oversized match or remove members merely to meet the new limit. Apply the forward migration after `012_guest_public_profiles.sql`; never rewrite applied migration files.
 
 
-The repository root contains the runnable Next.js application. Its pinned framework requires Node.js 20.9.0 or later. Use npm with the committed lockfile, PowerShell 7 for the integration runner, and Docker for disposable database/Realtime verification. Exact installed package versions are in `package.json`; reviewed package purposes are in [attributions](ATTRIBUTIONS.md).
+The repository root contains the runnable Next.js application. Its pinned framework requires Node.js 20.9.0 or later. Use npm with the committed lockfile, PowerShell 7 for the integration runner, and Docker for disposable database/Realtime verification. Exact installed package versions are in `package.json`; reviewed package purposes are in [attributions](https://github.com/sharpninja/wordpairs/wiki/Attributions).
 
 ## Install and start
 
@@ -14,7 +14,7 @@ The repository root contains the runnable Next.js application. Its pinned framew
 3. Supply the server variables below through the process environment or an ignored `.env.local` file.
 4. Run `npm run dev -- --hostname 127.0.0.1 --port 3000` and open the exact origin in `WORDPAIRS_ORIGIN`.
 
-For a local production build, stop the development server, run `npm run build`, then `npm run start -- --hostname 127.0.0.1 --port 3000`. `WORDPAIRS_ORIGIN` is required for production mutation requests, including a local production server. A successful build does not provision a database or hosted environment. Deployment operations remain in the [Phase 7 plan](deployment_plan.md).
+For a local production build, stop the development server, run `npm run build`, then `npm run start -- --hostname 127.0.0.1 --port 3000`. `WORDPAIRS_ORIGIN` is required for production mutation requests, including a local production server. A successful build does not provision a database or hosted environment. Deployment operations remain in the [Phase 7 plan](https://github.com/sharpninja/wordpairs/wiki/Deployment-and-Release-Plan).
 
 ## Server environment
 
@@ -32,7 +32,7 @@ Keep these settings on the server. The database URL, service key, JWT secret, si
 
 ## First administrator
 
-Open `/admin` and sign in with the configured GitHub App. The current release authorizes the fixed owner `sharpninja`; guest identities and the former profile-ID bootstrap do not grant administrator access. Open `/admin/words` to manage word pairs and three ordered hints. Role delegation and `/admin/users` are inactive. See the [current release configuration](admin_pwa_release.md).
+Open `/admin` and sign in with the configured GitHub App. The current release authorizes the fixed owner `sharpninja`; guest identities and the former profile-ID bootstrap do not grant administrator access. Open `/admin/words` to manage word pairs and three ordered hints. Role delegation and `/admin/users` are inactive. See the [current release configuration](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA).
 
 ## Guest-entry troubleshooting
 
@@ -74,7 +74,7 @@ The administrator app alone is installable: open `/admin` on an HTTPS origin and
 
 `http://localhost` and loopback are development exceptions, but a phone opening `http://<LAN-IP>:3000` is not a secure origin. HTTPS hosting or a deliberately configured trusted development HTTPS origin is needed; this feature does not create a public tunnel or deployment. The existing `WORDPAIRS_ORIGIN` exact-origin rule still applies.
 
-The current admin worker is scoped to `/admin` and must not cache private pages or API responses. The former root worker is retained to retire previous public installations. See the [admin PWA release record](admin_pwa_release.md) for its current behavior.
+The current admin worker is scoped to `/admin` and must not cache private pages or API responses. The former root worker is retained to retire previous public installations. See the [admin PWA release record](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA) for its current behavior.
 
 ## Source layout
 
@@ -89,7 +89,7 @@ The current admin worker is scoped to `/admin` and must not cache private pages 
 | `tests` | Contract, application, architecture, database and browser verification |
 | `public`, `third_party` | Category assets and preserved upstream notices |
 
-See [testing](testing.md) for validation commands and [the wiki manifest](wiki.yaml) for the documentation index.
+See [testing](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence) for validation commands and [the wiki manifest](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/wiki.yaml) for the documentation index.
 
 ## Local private Realtime and independent progression
 
@@ -118,9 +118,9 @@ Replace the example expiry and spell PowerShell parameters with a space before t
 
 The lease watcher captures its generation, exact container IDs/labels and Linux process start tokens. An obsolete watcher leaves a replacement lease alone. Restart the watcher after deliberately replacing its app/worker so it captures the new processes, preserving the same authorized expiry. It deletes only the matching endpoint and its captured resources. Cleanup failures remain explicit. The original runtime and game data survive. A stopped live runtime configuration must not be reused until its services are started again; rollback uses the original private runtime and a compatible build. To stop owned Realtime manually use `start-local-realtime.ps1` with the same runtime/origin and `-Stop`.
 
-Verify `/play`, private `/api/realtime`, actual channel subscription, the worker result and durable pending count. Verify the admin manifest separately at `/admin/manifest.webmanifest`. A successful HTTP shell alone cannot verify game delivery. See [live game design and evidence](room_sync_fix.md).
+Verify `/play`, private `/api/realtime`, actual channel subscription, the worker result and durable pending count. Verify the admin manifest separately at `/admin/manifest.webmanifest`. A successful HTTP shell alone cannot verify game delivery. See [live game design and evidence](https://github.com/sharpninja/wordpairs/wiki/Live-Multiplayer-and-UI-Integration).
 
-For repeatable real UI testing without ngrok, use `scripts/run-local-ui-integration.ps1` after building. It creates owned disposable TLS PostgreSQL containers on bounded volatile test storage, applies migrations, verifies the exact application URL over TLS, and serves private loopback HTTPS. Never pair separate brokers with the same game database: competing publishers share its global outbox and can acknowledge notifications delivered to the wrong broker. The runner owns and removes its generated database and services; the original game database survives. See [testing](testing.md#disposable-loopback-https-ui-harness) for prerequisites, bounds and evidence qualifications.
+For repeatable real UI testing without ngrok, use `scripts/run-local-ui-integration.ps1` after building. It creates owned disposable TLS PostgreSQL containers on bounded volatile test storage, applies migrations, verifies the exact application URL over TLS, and serves private loopback HTTPS. Never pair separate brokers with the same game database: competing publishers share its global outbox and can acknowledge notifications delivered to the wrong broker. The runner owns and removes its generated database and services; the original game database survives. See [testing](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence#disposable-loopback-https-ui-harness) for prerequisites, bounds and evidence qualifications.
 
-Select the approved full matrix explicitly with `-PlayerCounts '2,3,4,5,6,7,8,9,10,11,12,13,14,15'`: 14 games, 119 player participations and 952 accepted round solves. Use `-StrictPush` separately for the two-player/observer no-periodic-read journey. Every run needs its own retained reports; a subset or old dirty-build result is not evidence for the full changed release. Hosted targets remain the two isolated production-target projects in [hosting execution](hosting_execution.md), not a single project's Preview environment.
+Select the approved full matrix explicitly with `-PlayerCounts '2,3,4,5,6,7,8,9,10,11,12,13,14,15'`: 14 games, 119 player participations and 952 accepted round solves. Use `-StrictPush` separately for the two-player/observer no-periodic-read journey. Every run needs its own retained reports; a subset or old dirty-build result is not evidence for the full changed release. Hosted targets remain the two isolated production-target projects in [hosting execution](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md), not a single project's Preview environment.
 

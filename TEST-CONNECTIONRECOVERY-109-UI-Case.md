@@ -1,14 +1,14 @@
 # TEST-CONNECTIONRECOVERY-109 - Verify TR-09: Connection handling
 
-Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](../receipt.json); this documentation run executed no application tests.
+Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
 
 | Field | Specification |
 | --- | --- |
 | Objective | Verify Verify TR-09: Connection handling. |
 | QBrain reference/scope | `TEST-CONNECTIONRECOVERY-109`; Word Pairs / `PROD-WORDPAIRS`; workspace `<home>/github/WordGame/.mcpServer/wordpairs`; layer `layer-1` |
-| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](../sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
-| Source links | [word_association_client_message_flow.svg](../../../word_association_client_message_flow.svg); [room_sync_fix.md](../../../room_sync_fix.md) |
-| Frame/element identifiers | SCREEN-ROUND, STATE-ROUND-01, STATE-ROUND-02, STATE-ROUND-03, STATE-ROUND-04, STATE-ROUND-05, STATE-ROUND-06, SCREEN-SERVICE, STATE-SERVICE-01, STATE-SERVICE-02; exact SVG anchors are listed in [coverage.md](../coverage.md) |
+| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
+| Source links | [word_association_client_message_flow.svg](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_client_message_flow.svg); [room_sync_fix.md](https://github.com/sharpninja/wordpairs/wiki/Live-Multiplayer-and-UI-Integration) |
+| Frame/element identifiers | SCREEN-ROUND, STATE-ROUND-01, STATE-ROUND-02, STATE-ROUND-03, STATE-ROUND-04, STATE-ROUND-05, STATE-ROUND-06, SCREEN-SERVICE, STATE-SERVICE-01, STATE-SERVICE-02; exact SVG anchors are listed in [coverage.md](https://github.com/sharpninja/wordpairs/wiki/UI-Coverage) |
 | FR/TR → specific AC references | `TR-CONNECTION-RECOVERY-009#DEC-17`; `TR-CONNECTION-RECOVERY-009#TR-09-C01`; `TR-ROOM-CODES-010#DEC-17` |
 | Priority | high |
 | Platform/viewport | Phone Chromium/Android and Safari/iPhone where applicable; project matrix320x568,390x844,844x390;1280px at400%zoom and200%text enlargement. OS-native installation is a separate physical-device dependency. |

@@ -1,16 +1,16 @@
 # TEST-ROOMSYNC-139 - Real browser multiplayer, private push and recovery integration
 
-Current rules v2.7 amendment (30 October 2026): new games use every count 2 through 15. The full matrix is 14 games, 119 player participations and 952 accepted round solves. The separate observer limit remains 25 and the new-release audience is at most 40. Original design/receipt provenance remains historical; [the completion plan](../../../release15-completion-plan.md) governs fresh evidence.
+Current rules v2.7 amendment (30 October 2026): new games use every count 2 through 15. The full matrix is 14 games, 119 player participations and 952 accepted round solves. The separate observer limit remains 25 and the new-release audience is at most 40. Original design/receipt provenance remains historical; [the completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) governs fresh evidence.
 
-Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](../receipt.json); this documentation run executed no application tests.
+Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
 
 | Field | Specification |
 | --- | --- |
 | Objective | Verify Real browser multiplayer, private push and recovery integration. |
 | QBrain reference/scope | `TEST-ROOMSYNC-139`; Word Pairs / `PROD-WORDPAIRS`; workspace `<home>/github/WordGame/.mcpServer/wordpairs`; layer `layer-1` |
-| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](../sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
-| Source links | [word_association_client_message_flow.svg](../../../word_association_client_message_flow.svg); [room_sync_fix.md](../../../room_sync_fix.md) |
-| Frame/element identifiers | MSG-M03, MSG-M04, MSG-M05, MSG-M27, MSG-M28, MSG-M29, MSG-FLOW, SCREEN-ROUND, STATE-ROUND-01, STATE-ROUND-02, STATE-ROUND-03, STATE-ROUND-04, STATE-ROUND-05, STATE-ROUND-06; exact SVG anchors are listed in [coverage.md](../coverage.md) |
+| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
+| Source links | [word_association_client_message_flow.svg](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_client_message_flow.svg); [room_sync_fix.md](https://github.com/sharpninja/wordpairs/wiki/Live-Multiplayer-and-UI-Integration) |
+| Frame/element identifiers | MSG-M03, MSG-M04, MSG-M05, MSG-M27, MSG-M28, MSG-M29, MSG-FLOW, SCREEN-ROUND, STATE-ROUND-01, STATE-ROUND-02, STATE-ROUND-03, STATE-ROUND-04, STATE-ROUND-05, STATE-ROUND-06; exact SVG anchors are listed in [coverage.md](https://github.com/sharpninja/wordpairs/wiki/UI-Coverage) |
 | FR/TR → specific AC references | `TR-ROOM-SYNCRECOVERY-038#LIVE-02`; `TR-ROOM-SYNCRECOVERY-038#LIVE-03`; `TR-ROOM-SYNCRECOVERY-038#LIVE-07` |
 | Priority | critical |
 | Platform/viewport | Phone Chromium/Android and Safari/iPhone where applicable; project matrix320x568,390x844,844x390;1280px at400%zoom and200%text enlargement. OS-native installation is a separate physical-device dependency. |

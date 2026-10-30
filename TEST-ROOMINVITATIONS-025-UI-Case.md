@@ -1,14 +1,14 @@
 # TEST-ROOMINVITATIONS-025 - AC-25: Room invitations
 
-Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](../receipt.json); this documentation run executed no application tests.
+Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
 
 | Field | Specification |
 | --- | --- |
 | Objective | Verify AC-25: Room invitations. |
 | QBrain reference/scope | `TEST-ROOMINVITATIONS-025`; Word Pairs / `PROD-WORDPAIRS`; workspace `<home>/github/WordGame/.mcpServer/wordpairs`; layer `layer-1` |
-| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](../sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
-| Source links | [word_association_room_creation.svg](../../../word_association_room_creation.svg) |
-| Frame/element identifiers | ROOM-FLOW, ROOM-NODE-C, ROOM-NODE-G, ROOM-TRANS-C-D, ROOM-TRANS-B-G, ROOM-TRANS-G-D, MSG-M01, MSG-M02, SCREEN-JOIN, STATE-JOIN-01, STATE-JOIN-02, STATE-JOIN-03, STATE-JOIN-04, STATE-JOIN-05; exact SVG anchors are listed in [coverage.md](../coverage.md) |
+| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
+| Source links | [word_association_room_creation.svg](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_room_creation.svg) |
+| Frame/element identifiers | ROOM-FLOW, ROOM-NODE-C, ROOM-NODE-G, ROOM-TRANS-C-D, ROOM-TRANS-B-G, ROOM-TRANS-G-D, MSG-M01, MSG-M02, SCREEN-JOIN, STATE-JOIN-01, STATE-JOIN-02, STATE-JOIN-03, STATE-JOIN-04, STATE-JOIN-05; exact SVG anchors are listed in [coverage.md](https://github.com/sharpninja/wordpairs/wiki/UI-Coverage) |
 | FR/TR → specific AC references | `FR-LOBBYDISCOVERY-019#AC-25`; `FR-LOBBYLIFECYCLE-003#AC-25`; `FR-ROOMACCESS-001#AC-25` |
 | Priority | high |
 | Platform/viewport | Phone Chromium/Android and Safari/iPhone where applicable; project matrix320x568,390x844,844x390;1280px at400%zoom and200%text enlargement. OS-native installation is a separate physical-device dependency. |
@@ -64,7 +64,7 @@ If link creation fails or returns no link, no new link is shown or copied, no
 copy-success confirmation is announced, and an accessible error is shown.
 
 The automated cases are in
-[`invitation-copy.phase2.spec.ts`](../../../../tests/browser/invitation-copy.phase2.spec.ts).
+[`invitation-copy.phase2.spec.ts`](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/tests/browser/invitation-copy.phase2.spec.ts).
 They use the real rendered room screen with synthetic network responses; success,
 text-only clipboard support and denial are isolated fixtures, while a separate
 Chromium case writes and reads the actual browser clipboard. The mock gate also

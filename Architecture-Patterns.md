@@ -2,11 +2,11 @@
 
 **Status:** Implemented through Phase 6 and the administration/ACL extension; hosted deployment remains Phase 7
 **Requirements baseline:** `word_association_game_requirements.md` v2.6  
-**Related documents:** [`implementation_plan.md`](implementation_plan.md), [`deployment_plan.md`](deployment_plan.md)
+**Related documents:** [`implementation_plan.md`](https://github.com/sharpninja/wordpairs/wiki/Implementation-Plan), [`deployment_plan.md`](https://github.com/sharpninja/wordpairs/wiki/Deployment-and-Release-Plan)
 
 ## 1. Decision summary
 
-The [27 October administration/ACL extension](admin_acl_design.md) adds a centralized permission policy, trusted server allowlist for bootstrap administrators, a serialized ACL revision with retry records and audits, and shared/exclusive advisory locking for role changes racing with content mutations. Editorial changes append immutable pair versions through the existing moderation transaction and catalog projection; live rounds retain their original versions. Its hostile-review receipt is separate from the historical Phase 0–6 approvals.
+The [27 October administration/ACL extension](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control) adds a centralized permission policy, trusted server allowlist for bootstrap administrators, a serialized ACL revision with retry records and audits, and shared/exclusive advisory locking for role changes racing with content mutations. Editorial changes append immutable pair versions through the existing moderation transaction and catalog projection; live rounds retain their original versions. Its hostile-review receipt is separate from the historical Phase 0–6 approvals.
 
 Build Wordpairs as a **DDD modular monolith** with **ports and adapters**, **pure domain policies**, **transactional aggregate commands**, **idempotent command handling**, and a **transactional outbox** for committed state changes. Use **CQRS-lite** only for public/read-only projections such as the landing-page leaderboard and discoverable-lobby list. Keep the application in one deployment on the required Vercel target and use required Supabase Postgres as the concurrency arbiter and durable state store. Next.js/TypeScript is the selected v2.6 application stack, recorded in the approved ADR.
 
@@ -14,7 +14,7 @@ The design favors boundaries that can be tested with fakes and unit tests, while
 
 ## 2. Architectural shape
 
-![Wordpairs modular monolith and adapter boundaries](architecture_patterns.svg)
+![Wordpairs modular monolith and adapter boundaries](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/architecture_patterns.svg)
 
 Browser and Next.js presentation code call application use cases. Use cases depend on domain policies and ports; production adapters implement those ports with Supabase/Postgres, the approved OIDC provider, and deployment metadata. Browser code never calls privileged adapters. Server routes authenticate the caller, validate transport input, invoke a use case, and map its result. The domain imports no Next.js, Supabase SDK, React, or network clients.
 

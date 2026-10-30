@@ -1,6 +1,6 @@
 # Administration and access control
 
-> Current release policy (28 October 2026): [Guest game and GitHub admin PWA](admin_pwa_release.md) supersedes the public-install/OpenAI/multi-account delegation scope below. Public play is guest-only; only verified sharpninja administers through GitHub, and only admin remains installable. The following original design and approval evidence is historical and does not approve the changed release.
+> Current release policy (28 October 2026): [Guest game and GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA) supersedes the public-install/OpenAI/multi-account delegation scope below. Public play is guest-only; only verified sharpninja administers through GitHub, and only admin remains installable. The following original design and approval evidence is historical and does not approve the changed release.
 
 
 Implementation extension requested 27 October 2026, after the completed Phase 0–6 baseline. Historical phase approvals remain historical evidence; this extension receives its own hostile validation.
@@ -84,6 +84,6 @@ Pure policy and transport tests cover permission inheritance, configured adminis
 
 ## UI workflow extension
 
-The [UI implementation design and evidence](testing/ui/implementation.md) extends the existing authority and immutable-catalog boundary with reasoned changes_requested/resubmit and on_hold/resume transitions. Migration011 retains legacy pending records while adding pending_review and extending the one-open-suggestion index. The proposer-only revision path never bypasses independent review, curation or the rejection appeal policy. Actor, prior/new proposal, case version, reason and status are committed in the same audit transaction.
+The [UI implementation design and evidence](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Implementation) extends the existing authority and immutable-catalog boundary with reasoned changes_requested/resubmit and on_hold/resume transitions. Migration011 retains legacy pending records while adding pending_review and extending the one-open-suggestion index. The proposer-only revision path never bypasses independent review, curation or the rejection appeal policy. Actor, prior/new proposal, case version, reason and status are committed in the same audit transaction.
 
 Tab-local drafts, verified session generations, native profile Save/Cancel/Escape, canonical uncertain-command retention and acknowledged success results now survive authorized in-tab navigation. Authorization denial invalidates older reads before private data can return. The existing live room transport remains separately verified; fixture browser UI evidence does not establish the full real private-push player-count matrix.

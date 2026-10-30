@@ -1,6 +1,6 @@
 # Wordpairs Implementation Plan
 
-Current release override, 28 October 2026: [guest game and GitHub admin PWA](admin_pwa_release.md)
+Current release override, 28 October 2026: [guest game and GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA)
 defines the authorized guest-only public surface and fixed-owner GitHub admin PWA.
 Earlier public OpenAI, community submission, delegation and public installation
 portions below are historical. The current slice requires unit, PostgreSQL and
@@ -14,21 +14,21 @@ and High effort until Monday, 2 November 2026. It supersedes the pending
 Cursor/Grok and Claude Opus selections. Acceptance still requires at least 98%
 accuracy and 98% completeness; historical reviewer receipts remain unchanged.
 
-The operator's 30 October amendment sets new room capacities and match rosters to 2 through 15 players, with up to 25 observers and a 40-person maximum audience for the new release. The [current completion plan](release15-completion-plan.md) owns the remaining implementation, verification, review and rollout sequence. Its matrix is 14 games, 119 player participations and 952 accepted round solves. Preserve larger running matches, their stored results and Leave; legacy waiting/countdown rooms above 15 must explain the limit and prevent oversized starts/admission without forcing players out. Original phase results below remain historical evidence for their recorded bytes.
+The operator's 30 October amendment sets new room capacities and match rosters to 2 through 15 players, with up to 25 observers and a 40-person maximum audience for the new release. The [current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) owns the remaining implementation, verification, review and rollout sequence. Its matrix is 14 games, 119 player participations and 952 accepted round solves. Preserve larger running matches, their stored results and Leave; legacy waiting/countdown rooms above 15 must explain the limit and prevent oversized starts/admission without forcing players out. Original phase results below remain historical evidence for their recorded bytes.
 
 **Status:** Historical coding Phases 0–6 and administration/ACL extension reviewed; current guest/admin and 15-player release remains in progress
 **Planning baseline:** Requirements v2.6, 26 October 2026
 **Process:** Byrd Development Process draft v4  
 **Target repository:** `sharpninja/wordpairs`  
-**Execution tracker:** [`implementation_phase0_execution.md`](implementation_phase0_execution.md)
+**Execution tracker:** [`implementation_phase0_execution.md`](https://github.com/sharpninja/wordpairs/wiki/Phase-0-Execution)
 
-Current execution evidence is in [`phase6_execution.md`](phase6_execution.md), with subsequent administration behavior and validation in [`admin_acl_design.md`](admin_acl_design.md) and [`admin_acl_review_receipt.json`](admin_acl_review_receipt.json). The ordered gates below describe the completed coding sequence and the remaining deployment contract. They do not reopen completed phase approvals or impose a personal human sign-off gate.
+Current execution evidence is in [`phase6_execution.md`](https://github.com/sharpninja/wordpairs/wiki/Phase-6-Execution), with subsequent administration behavior and validation in [`admin_acl_design.md`](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control) and [`admin_acl_review_receipt.json`](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/admin_acl_review_receipt.json). The ordered gates below describe the completed coding sequence and the remaining deployment contract. They do not reopen completed phase approvals or impose a personal human sign-off gate.
 
-The earlier [phone PWA extension](pwa_design.md) documented public installation. It is historical for this release; the current [admin-only PWA](admin_pwa_release.md) retains separate hosted and physical-device verification.
+The earlier [phone PWA extension](https://github.com/sharpninja/wordpairs/wiki/Phone-Installation-and-PWA) documented public installation. It is historical for this release; the current [admin-only PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA) retains separate hosted and physical-device verification.
 
 ## 1. Purpose and governing documents
 
-This plan records the original reviewable coding increments and their acceptance-criterion coverage and mock-first gates. QBrain is authoritative; [`word_association_game_requirements.md`](word_association_game_requirements.md) retains the linked historical baseline, and [the current completion plan](release15-completion-plan.md) records the approved amendment. Deployment and release operations remain separate from source verification. Changed criteria require fresh evidence; prior approvals do not approve later bytes.
+This plan records the original reviewable coding increments and their acceptance-criterion coverage and mock-first gates. QBrain is authoritative; [`word_association_game_requirements.md`](https://github.com/sharpninja/wordpairs/wiki/Requirements-Baseline) retains the linked historical baseline, and [the current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) records the approved amendment. Deployment and release operations remain separate from source verification. Changed criteria require fresh evidence; prior approvals do not approve later bytes.
 
 Deployment, provisioning, SWBOM generation, environment isolation, and deployment-build gates are TR-bound technical work, not AC-bound behaviors. Their mockable checks are test-first, while live deployment/account checks remain technical integration/operational evidence and cannot satisfy AC coverage.
 
@@ -64,14 +64,14 @@ Requirements v2.6 resolves product decisions that affect active AC expected resu
 The following design artifacts were reviewed and approved at Phase 0 exit:
 
 - Historical architecture decision record describing the selected Next.js/TypeScript/npm stack, Vercel/Supabase adapters, guest/OpenAI OIDC identity, and server-authoritative game state. The current guest/admin identity override is linked above.
-- Pattern decision record in [`architecture_patterns.md`](architecture_patterns.md) covering DDD boundaries, ports/adapters, pure policy testing, room transactions, idempotency, and transactional outbox.
+- Pattern decision record in [`architecture_patterns.md`](https://github.com/sharpninja/wordpairs/wiki/Architecture-Patterns) covering DDD boundaries, ports/adapters, pure policy testing, room transactions, idempotency, and transactional outbox.
 - Context/container diagram and trust-boundary notes. Identify browser, Next.js server/API, Supabase database, Realtime, identity provider, Vercel deployment, and operator workstation responsibilities.
 - Domain model and state-transition diagrams for room/lobby readiness, membership/observer promotion, match, round/hint stages, nominations, moderation, and suggestions.
 - Public interface specifications: route/action inputs and outputs, event names/payloads, authorization checks, error codes, and versioning policy. Document which side owns each timer and timestamp.
 - Database schema and migrations for profiles, rooms, ordered player roster, observers/invitation context, ready states, curated categories/pairs, matches/rounds/submissions/scores, nominations, moderation, suggestions, and audit events. Include uniqueness, foreign-key, transaction, retention, and row-level-security policies.
 - Mock boundary catalog: clock, random-number source, repository/database, Realtime publisher/subscriber, OIDC verifier, environment/quota status, and Vercel build metadata. Production logic must depend on these interfaces rather than hidden globals.
 - Requirements-to-test traceability matrix, initial content plan, accessibility checks, security/threat review, deployment constraints and abstract environment-isolation evidence, and release/SWBOM artifact contract. Final branch/project topology and account-capacity verification are post-coding Phase 7 deployment-entry decisions, not Phase 0 exit conditions.
-- The approved command, event, logical data, authorization, transaction, and timer contracts are in [`phase0_interface_and_data_contracts.md`](phase0_interface_and_data_contracts.md).
+- The approved command, event, logical data, authorization, transaction, and timer contracts are in [`phase0_interface_and_data_contracts.md`](https://github.com/sharpninja/wordpairs/wiki/Phase-0-Interface-and-Data-Contracts).
 
 ## 3. Delivery sequence and phase gates
 
@@ -119,7 +119,7 @@ The operator selected the following environment mapping on 27 October. It supers
 - **Staging:** Vercel project `wordpairs`, production target at `https://wordpairs.vercel.app`, bound only to Supabase `jshjkaigwbxsbnnogfxs`. Validate the reviewed commit and forward migrations with owned synthetic data.
 - **Production:** Vercel project `wordpairs-j9jf`, production target at `https://wordpairs-j9jf.vercel.app`, bound only to Supabase `krdcuuhcynmdfcjlpbsf`. Deploy the same reviewed commit only after staging verification.
 
-Disable unsafe feature previews; they may not inherit production credentials. GitHub owner callbacks use each target's registered `/api/auth/github/callback`. See [hosting execution](hosting_execution.md) for automatic-build suppression and controlled rollout.
+Disable unsafe feature previews; they may not inherit production credentials. GitHub owner callbacks use each target's registered `/api/auth/github/callback`. See [hosting execution](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md) for automatic-build suppression and controlled rollout.
 
 Each environment has separately scoped credentials and Supabase/Vercel variables. Provisioning scripts must be repeatable and safe to rerun, print identifiers/status but never secret values, and make paid resource configuration impossible by default. Document free-plan limits and verify current account quotas at provisioning/release time.
 
@@ -144,7 +144,7 @@ This is the approved allocation of every criterion to its first implementation p
 | AC-29 | Phase 5 | Fixed five-emoji allowlist, five-second display, two-second per-player interval; arbitrary payload and state/score mutation rejected. |
 | AC-30–33 | Phase 3 | Transactional observer FIFO/tie order; roster compaction; 30s idle reset and once-per-version prompt; 5s holdout warning; 10s countdown; over-two boot; exactly-two holdout waits; post-lock no replacement; abort/close below two. |
 | AC-37 | Phase 1 | Fake quota provider returns a recoverable service-limit outcome without paid fallback. |
-| AC-38 | Phases 0–7 | [`ac_test_inventory.md`](ac_test_inventory.md) links all 45 active ACs to planned test IDs; it does not mean test code has been authored or passed. After Phase 0 approval, every active AC test must be authored and mock-validated before the first project implementation code. A fail-closed application build command is a separate TR-only build control and is not part of AC-38 evidence. |
+| AC-38 | Phases 0–7 | [`ac_test_inventory.md`](https://github.com/sharpninja/wordpairs/wiki/Acceptance-Criteria-Test-Inventory) links all 45 active ACs to planned test IDs; it does not mean test code has been authored or passed. After Phase 0 approval, every active AC test must be authored and mock-validated before the first project implementation code. A fail-closed application build command is a separate TR-only build control and is not part of AC-38 evidence. |
 | AC-39 | Phase 1 and any dependency/asset change | Lockfile consistency; attribution row/license/source for every direct package and external asset; unreviewed dependency/asset blocks release. |
 | AC-41 | Phase 7 and every source release | Temporary archive fixture contains tracked source, `LICENSE`, and `sbom/<sha>.cdx.json`; reject missing, malformed, or wrong-commit SWBOM. No deployed artifact is read. |
 | AC-42 | Phase 7 and every source release | Temporary source archive contains complete GPL-2.0-only text and required bundled-component notices. |
@@ -206,7 +206,7 @@ Use a server-owned clock and injected random source. Assign a stable event/order
 - `tests/`: unit, component, service-contract, integration, and browser suites organized by AC ID.
 - `scripts/`: provisioning, migration/status checks, SWBOM validation, release archive creation, and archive inspection. Scripts are safe to rerun and redact secrets.
 
-This section preserves the original planning boundary map. The implemented layout uses `src/domain`, `src/application`, `src/infrastructure`, `src/web` and App Router entries under `src/app`; see [local development](local_development.md). Provisioning and operational release scripts in this planned map remain Phase 7 work.
+This section preserves the original planning boundary map. The implemented layout uses `src/domain`, `src/application`, `src/infrastructure`, `src/web` and App Router entries under `src/app`; see [local development](https://github.com/sharpninja/wordpairs/wiki/Local-Development). Provisioning and operational release scripts in this planned map remain Phase 7 work.
 
 ### 7.3 Critical data invariants
 
@@ -229,7 +229,7 @@ This section preserves the original planning boundary map. The implemented layou
 
 This section applies only after coding Phases 1–6 are complete. Deployment is not part of those coding phases.
 
-Deploy the exact reviewed Git commit to the production target of `wordpairs` first, then to the production target of `wordpairs-j9jf` after staging passes. Use separate database bindings and credentials. Suppress automatic production Git builds while staged validation is in progress, as [hosting execution](hosting_execution.md) specifies. The app build command first runs the complete test suite. After tests pass, generate a CycloneDX JSON 1.6 SWBOM from the exact committed lockfile and Vercel build metadata, then build the app so the report is included at `public/sbom/<commit-sha>.cdx.json` in that immutable deployment. The report includes direct/transitive runtime and development components, declared licenses, package URLs, dependency relationships, build timestamp, commit SHA, deployment environment, and deployment URL; it contains no secrets.
+Deploy the exact reviewed Git commit to the production target of `wordpairs` first, then to the production target of `wordpairs-j9jf` after staging passes. Use separate database bindings and credentials. Suppress automatic production Git builds while staged validation is in progress, as [hosting execution](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md) specifies. The app build command first runs the complete test suite. After tests pass, generate a CycloneDX JSON 1.6 SWBOM from the exact committed lockfile and Vercel build metadata, then build the app so the report is included at `public/sbom/<commit-sha>.cdx.json` in that immutable deployment. The report includes direct/transitive runtime and development components, declared licenses, package URLs, dependency relationships, build timestamp, commit SHA, deployment environment, and deployment URL; it contains no secrets.
 
 For each release, a manual, reproducible packaging command obtains the SWBOM for the selected Production deployment and verifies schema, hash/commit identity, and required metadata. It creates a source archive containing the complete source for that release, root `LICENSE`, attribution notices, and the same report at `sbom/<commit-sha>.cdx.json`. Validate the archive contents and open/read the SWBOM before publishing the release. Fail closed if the report is missing, invalid, secret-bearing, or references a different commit. Do not substitute a newly generated report from a different dependency lockfile or a Preview deployment.
 
@@ -254,8 +254,8 @@ Before locking dependencies, review direct/transitive licenses and whether shipp
 
 A coding increment is complete only when its approved ACs map to passing mock-first tests, implementation and regression suites pass, security/data invariants are verified, and migrations/interfaces are documented. Do not deploy during coding Phases 1–6. After those phases and the full active-AC suite complete, Phase 7 performs deployment, operational verification, and release packaging. Deployment checks and deployed artifacts remain outside AC coverage.
 
-The global AC mock-oracle suite had 67 primary AC scenarios, 27 supplemental scenarios, four separate TR-19 cases and 112 named controls; its 316 tests passed independent exact-commit review at 99% accuracy / 100% completeness on `f7b5ff8302e24c6eae4dd1d2f21d7cba8577ac29`. Phases 1–6 subsequently implemented and independently validated the application, including gameplay. [Phase 6](phase6_execution.md) records formal coding completion. The later administration extension passed 502 unit/contract tests, 66 PostgreSQL tests, 31 browser journeys and the production build, with an independent 99/99 review. Those extension results supplement the historical baseline; they do not replace its recorded source-bound acceptance mapping or claim Phase 7 completion.
+The global AC mock-oracle suite had 67 primary AC scenarios, 27 supplemental scenarios, four separate TR-19 cases and 112 named controls; its 316 tests passed independent exact-commit review at 99% accuracy / 100% completeness on `f7b5ff8302e24c6eae4dd1d2f21d7cba8577ac29`. Phases 1–6 subsequently implemented and independently validated the application, including gameplay. [Phase 6](https://github.com/sharpninja/wordpairs/wiki/Phase-6-Execution) records formal coding completion. The later administration extension passed 502 unit/contract tests, 66 PostgreSQL tests, 31 browser journeys and the production build, with an independent 99/99 review. Those extension results supplement the historical baseline; they do not replace its recorded source-bound acceptance mapping or claim Phase 7 completion.
 
 ## Live transport follow-up
 
-The phone stale-roster defect expanded the follow-up from lobby recovery to actual private delivery and autonomous progression. [The reviewed plan and execution evidence](room_sync_fix.md) cover real UI integration, scheduler failure handling, bounded publication, resume coalescing and lifecycle cleanup. The previous administration/PWA review receipts remain historical snapshots.
+The phone stale-roster defect expanded the follow-up from lobby recovery to actual private delivery and autonomous progression. [The reviewed plan and execution evidence](https://github.com/sharpninja/wordpairs/wiki/Live-Multiplayer-and-UI-Integration) cover real UI integration, scheduler failure handling, bounded publication, resume coalescing and lifecycle cleanup. The previous administration/PWA review receipts remain historical snapshots.

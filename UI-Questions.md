@@ -1,8 +1,8 @@
 # Design questions and dependencies
 
-Current release scope is [rules v2.7 and the 15-player amendment](../../release15-completion-plan.md), with 25 observers unchanged. [Guest-only public play and owner GitHub admin-only PWA](../../admin_pwa_release.md) supersede the original public identity/install and community decisions. The historical issue register below preserves its original dispositions; its old OpenAI prerequisites do not block the current release.
+Current release scope is [rules v2.7 and the 15-player amendment](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan), with 25 observers unchanged. [Guest-only public play and owner GitHub admin-only PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA) supersede the original public identity/install and community decisions. The historical issue register below preserves its original dispositions; its old OpenAI prerequisites do not block the current release.
 
-The operator instructed "Fill gaps" and "The documentation should be kept in sync with reqs." [UI-DEC-01..08](decisions.md) resolve the design gaps without claiming the original diagrams already specified them.
+The operator instructed "Fill gaps" and "The documentation should be kept in sync with reqs." [UI-DEC-01..08](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Decisions) resolve the design gaps without claiming the original diagrams already specified them.
 
 | Prior ID | Resolution / exact remaining dependency | Canonical record/case |
 | --- | --- | --- |
@@ -19,4 +19,4 @@ The operator instructed "Fill gaps" and "The documentation should be kept in syn
 
 The original 13 UI gap records and 49 criterion entries have scoped historical implementation evidence. Current changed criteria retain their own pending evidence. The live 2 through 15 matrix requires 14 eight-round games, 119 player participations and 952 accepted round solves; the former 2 through 25 scope is historical. Non-UI database, release, legal, deployment and statistical obligations retain separate verification coverage. No execution or current persistence is inferred from this edit.
 
-Contest release dependencies and operator eligibility attestation are tracked in [the submission checklist](../../submission/README.md); unavailable conduct text is not invented or treated as reviewed.
+Contest release dependencies and operator eligibility attestation are tracked in [the submission checklist](https://github.com/sharpninja/wordpairs/wiki/Contest-Readiness); unavailable conduct text is not invented or treated as reviewed.

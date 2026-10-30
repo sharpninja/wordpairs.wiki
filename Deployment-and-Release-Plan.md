@@ -1,6 +1,6 @@
 # Wordpairs Deployment and Release Plan
 
-Current release override, 28 October 2026: [guest game and GitHub admin PWA](admin_pwa_release.md)
+Current release override, 28 October 2026: [guest game and GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA)
 is the current identity and installation contract. Public play has no manifest or
 installation controls; `/admin/manifest.webmanifest` and `/admin-sw.js` serve the
 admin PWA. Only verified GitHub owner sharpninja may administer it; profile-ID
@@ -9,9 +9,9 @@ their production target, with explicit reviewed-commit staging deployment before
 production. Earlier Preview/public-PWA/OpenAI/bootstrap proposals and their
 original diagrams are historical. No GitHub Actions are added.
 
-The [30 October 2026 release amendment](release15-completion-plan.md) sets rules v2.7: new room capacities and match rosters are 2 through 15, with the independent 25-observer limit unchanged (40-person maximum audience). The complete service/UI matrix requires 14 eight-round games, 119 player participations and 952 accepted solves. Preserve larger historical running matches and stored results; above-limit waiting/countdown rooms keep Leave and an explicit compatibility notice rather than forced eviction or oversized start. Apply forward migrations with staging-first verification and never rewrite applied migration bytes.
+The [30 October 2026 release amendment](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) sets rules v2.7: new room capacities and match rosters are 2 through 15, with the independent 25-observer limit unchanged (40-person maximum audience). The complete service/UI matrix requires 14 eight-round games, 119 player participations and 952 accepted solves. Preserve larger historical running matches and stored results; above-limit waiting/countdown rooms keep Leave and an explicit compatibility notice rather than forced eviction or oversized start. Apply forward migrations with staging-first verification and never rewrite applied migration bytes.
 
-**Status:** Hosted setup in progress; see [execution and current blockers](hosting_execution.md)
+**Status:** Hosted setup in progress; see [execution and current blockers](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md)
 **Requirements baseline:** current QBrain layer and rules v2.7; `word_association_game_requirements.md` v2.6 is historical
 **Implementation sequence:** `implementation_plan.md`  
 **Hosting constraint:** Vercel Hobby and Supabase Free; no paid add-ons or fallback  
@@ -22,16 +22,16 @@ The [30 October 2026 release amendment](release15-completion-plan.md) sets rules
 The operator selected two existing projects: `wordpairs` for logical Staging and
 `wordpairs-j9jf` for Production. Each uses its own stable Vercel production-target
 domain and matching isolated Supabase project. This supersedes the single-project
-Staging Preview proposal. The [execution record](hosting_execution.md)
+Staging Preview proposal. The [execution record](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md)
 documents the current server-only configuration, scheduler, migrations and evidence.
 
-The current installation contract is the admin-only PWA in [guest game and GitHub admin PWA](admin_pwa_release.md). The public game has no installation prompt or manifest; `/sw.js` retires the former public worker. Operational checks for the admin app must separately verify hosted GitHub sign-in, installation and relaunch on physical devices. Local Chromium diagnostics do not establish those observations.
+The current installation contract is the admin-only PWA in [guest game and GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA). The public game has no installation prompt or manifest; `/sw.js` retires the former public worker. Operational checks for the admin app must separately verify hosted GitHub sign-in, installation and relaunch on physical devices. Local Chromium diagnostics do not establish those observations.
 
 This document defines how Wordpairs will be provisioned, built, deployed, operated, rolled back, and released under the project's current constraints. Deployment, provisioning, build/SWBOM, and environment-isolation checks are bound to technical requirements TR-20–TR-29, not to ACs. Any live deployment/account/database checks are TR-only integration or operational evidence and cannot satisfy the AC mock-coverage gate. The public landing behavior remains covered by active AC-43 and AC-50 tests against local components and mocked projections; deployed smoke checks are operational diagnostics only.
 
 The system uses Vercel Git integration for deployment from `sharpninja/wordpairs` and Supabase Postgres/Realtime for durable and live room data. Next.js/TypeScript is the selected application stack recorded in the approved Phase 0 technical ADR. GitHub Actions is not used. Provisioning and release archive creation are manually invoked from an authenticated workstation. The build and release gates are implemented only after the project's planning and mock-first TDD gates pass.
 
-![Historical single-project deployment proposal; current two-project mapping is specified below](word_association_vercel_deployment.svg)
+![Historical single-project deployment proposal; current two-project mapping is specified below](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_vercel_deployment.svg)
 
 ## 2.1 TR-only verification, separate from AC coverage
 
@@ -53,7 +53,7 @@ The following contract tests are specified before implementation and validated a
 2. **Hobby is personal/non-commercial:** Vercel documents Hobby as personal, non-commercial use. Confirm continued eligibility before launch and whenever the project's use changes. If use becomes commercial, this deployment target no longer satisfies the requirement; stop and revise the hosting decision before continuing.
 3. **Repository and author requirements:** the repo is public under the `sharpninja` account. Keep Vercel connected to the matching personal Git provider account. Vercel's current Hobby Git rules require the commit author to own the destination Hobby team; verify this on the first deployment and after changing Git identities. Private repositories in GitHub organizations are not deployable to Hobby under current Vercel rules.
 4. **Environment separation:** local Development, `wordpairs` staging and `wordpairs-j9jf` production use distinct secrets and data. Disable unsafe feature previews; never provide production credentials to a preview or staging deployment.
-5. **Control deployment order:** deploy the same reviewed Git commit to `wordpairs` first and `wordpairs-j9jf` after staging passes. Suppress automatic production Git builds during staged validation, using the existing controls in [hosting execution](hosting_execution.md), so a push cannot bypass this sequence.
+5. **Control deployment order:** deploy the same reviewed Git commit to `wordpairs` first and `wordpairs-j9jf` after staging passes. Suppress automatic production Git builds during staged validation, using the existing controls in [hosting execution](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md), so a push cannot bypass this sequence.
 6. **Migrations are versioned:** schema changes live in reviewed migration files. No manual dashboard schema edits in a hosted environment; make any emergency repair immediately reproducible in a migration.
 7. **Deployment is not a release:** every Vercel build has its own SWBOM. A public release additionally requires a source archive containing the same Production build's SWBOM and the complete GPL license.
 8. **Landing-page data is public by design:** expose only an explicit, approved read model for leaderboard and discoverable lobby metadata. A landing-page query is never a shortcut to the private room API.
@@ -77,7 +77,7 @@ Keep the two existing Supabase projects for staging and production; verify curre
 
 ### Administration configuration
 
-The earlier profile-ID bootstrap and role-delegation workflow in the [administration/ACL extension](admin_acl_design.md) is historical for this release. The current server-only GitHub App configuration and fixed-owner authorization are specified in [guest game and GitHub admin PWA](admin_pwa_release.md); `/admin/users` does not manage grants in the current release. Staging and production retain separate configuration and databases.
+The earlier profile-ID bootstrap and role-delegation workflow in the [administration/ACL extension](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control) is historical for this release. The current server-only GitHub App configuration and fixed-owner authorization are specified in [guest game and GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA); `/admin/users` does not manage grants in the current release. Staging and production retain separate configuration and databases.
 
 ### 4.1 Preconditions
 
@@ -235,8 +235,8 @@ Checked 26 October 2026; re-check at provisioning and release because plan rules
 - [Supabase pricing](https://supabase.com/pricing) — Free project limits, included quotas, and backup availability.
 - [Supabase Free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing) — low activity pause behavior and recovery.
 - [Supabase local development](https://supabase.com/docs/guides/local-development) and [database migrations](https://supabase.com/docs/guides/local-development/database-migrations) — local stack and versioned schema changes.
-- [`SWBOM.md`](SWBOM.md) and [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md) — project artifact and license-inventory contracts.
+- [`SWBOM.md`](SWBOM.md) and [`ATTRIBUTIONS.md`](https://github.com/sharpninja/wordpairs/wiki/Attributions) — project artifact and license-inventory contracts.
 
 ## Temporary local validation
 
-The local Realtime gateway, independent scheduler and real browser integration are documented in [the live multiplayer extension](room_sync_fix.md). This temporary leased runtime preserves the game database and is not a Vercel/Supabase cloud deployment. A cloud deployment must provide an independent deadline/outbox trigger and verify actual private delivery before release; browser polling does not establish scheduler health.
+The local Realtime gateway, independent scheduler and real browser integration are documented in [the live multiplayer extension](https://github.com/sharpninja/wordpairs/wiki/Live-Multiplayer-and-UI-Integration). This temporary leased runtime preserves the game database and is not a Vercel/Supabase cloud deployment. A cloud deployment must provide an independent deadline/outbox trigger and verify actual private delivery before release; browser polling does not establish scheduler health.

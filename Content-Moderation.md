@@ -1,6 +1,6 @@
 # Wordpairs Content Moderation Plan
 
-Current release override, 28 October 2026: [guest game and GitHub admin PWA](admin_pwa_release.md)
+Current release override, 28 October 2026: [guest game and GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA)
 disables public nominations, category submissions and role delegation. Existing
 case/history and catalog moderation remain available only to the verified GitHub
 owner sharpninja. The earlier multi-role community workflow below is retained as
@@ -58,7 +58,7 @@ Candidate matching uses the requirements' Unicode NFKC, trim, internal-whitespac
 
 ## 4. Roles and permissions
 
-Historical design: the 27 October 2026 [admin/ACL extension](admin_acl_design.md) described delegated moderation and administration. The current release instead uses the fixed-owner GitHub administrator described in [the release record](admin_pwa_release.md); community submissions and role delegation are inactive. The table below records the earlier policy, not current access.
+Historical design: the 27 October 2026 [admin/ACL extension](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control) described delegated moderation and administration. The current release instead uses the fixed-owner GitHub administrator described in [the release record](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA); community submissions and role delegation are inactive. The table below records the earlier policy, not current access.
 
 Historically, bootstrap administrators used a server-only profile-ID allowlist and persisted audited grants. This is not an authorization path for the current release.
 
@@ -225,4 +225,4 @@ Moderation is complete for a release only when every approved moderation criteri
 
 ## 13. Resolved policy and remaining technical review
 
-The product policy checklist is resolved by requirements v2.6; there are no open product decisions for nomination count, nomination eligibility, moderation roles, appeal count, lifetime-win scope, public aliases, or retention. Phase 0 approved the technical role assignment, authorization/RLS, state transitions, concurrent threshold enforcement, audit transaction boundaries, and test interfaces. Phase 5 implemented the community workflow; the [administration/ACL extension](admin_acl_design.md) supplies the dedicated pages and audited role management. Real database guarantees remain separate TR integration evidence.
+The product policy checklist is resolved by requirements v2.6; there are no open product decisions for nomination count, nomination eligibility, moderation roles, appeal count, lifetime-win scope, public aliases, or retention. Phase 0 approved the technical role assignment, authorization/RLS, state transitions, concurrent threshold enforcement, audit transaction boundaries, and test interfaces. Phase 5 implemented the community workflow; the [administration/ACL extension](https://github.com/sharpninja/wordpairs/wiki/Administration-and-Access-Control) supplies the dedicated pages and audited role management. Real database guarantees remain separate TR integration evidence.
