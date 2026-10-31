@@ -1,0 +1,73 @@
+{
+  "at": "2026-10-31T12:04:22.0476236-05:00",
+  "runId": "1d683e40-74a2-40e5-9770-2faf6c0cd2a3",
+  "invocationId": "648c586d08db4c57bfc6ead1a58f3629",
+  "junitSha256": "4A61194181A77ED8433E5E69B87872FF8BC6300615BFCDDFA1FE489DB0BCD121",
+  "producerSha256": "8D892F664735E3A8B239DC03DD734B58552E0E86EE2BA182D2C9054F3CFE9F06",
+  "errorNodes": 1,
+  "classification": [
+    {
+      "node": "error",
+      "attributeNames": [
+        "message",
+        "type"
+      ],
+      "typeKnown": "AssertionError",
+      "typeLength": 14,
+      "nameKnown": "unknown-or-absent",
+      "nameLength": 0,
+      "parts": [
+        {
+          "part": "message-attribute",
+          "length": 34,
+          "firstNonemptyLineKnownClasses": [],
+          "firstNonemptyLineKnownSourceMessages": [
+            "Malformed rendered command version"
+          ],
+          "firstNonemptyLineUnknown": false,
+          "containsUnknownPendingConstant": false,
+          "exactStandaloneKnownMessageLines": [],
+          "sourceSnippetLines": [],
+          "rawTextWithheld": true
+        },
+        {
+          "part": "inner-text",
+          "length": 2096,
+          "firstNonemptyLineKnownClasses": [],
+          "firstNonemptyLineKnownSourceMessages": [],
+          "firstNonemptyLineUnknown": true,
+          "containsUnknownPendingConstant": true,
+          "exactStandaloneKnownMessageLines": [],
+          "sourceSnippetLines": [
+            {
+              "errorTextLine": 7,
+              "sourceLine": 11
+            },
+            {
+              "errorTextLine": 8,
+              "sourceLine": 12
+            },
+            {
+              "errorTextLine": 9,
+              "sourceLine": 13
+            },
+            {
+              "errorTextLine": 11,
+              "sourceLine": 14
+            },
+            {
+              "errorTextLine": 12,
+              "sourceLine": 15
+            },
+            {
+              "errorTextLine": 13,
+              "sourceLine": 16
+            }
+          ],
+          "rawTextWithheld": true
+        }
+      ]
+    }
+  ],
+  "qualification": "An arbitrary occurrence of a source constant does not establish the error message. Exact first-line and standalone known-message classifications are separated from source-snippet line boundaries. Unknown first lines/types/names remain withheld. No raw message, source snippet, selector or payload is exported."
+}

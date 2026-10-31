@@ -5,7 +5,7 @@ OpenAI sign-in, public PWA installation and browser role-delegation portions of
 the earlier designs. QBrain is authoritative; this is its linked implementation
 and verification projection. Implementation and hosted rollout are in progress.
 
-The operator's 30 October capacity amendment is [the 15-player completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan): new rooms and matches support 2 through 15 players, with the separate 25-observer limit unchanged and a maximum audience of 40. The full service and UI matrix is 14 eight-round games, 119 player participations and 952 accepted round solves. Existing larger running matches remain readable and finishable; a legacy waiting/countdown room above 15 must show a compatibility notice, preserve Leave and wait for voluntary departures before starting. It must not remove players merely to meet the new limit. QBrain `FR-ROOMACCESS-001#CAP15-LEGACY` records that compatibility obligation. This is the target contract, not a claim that the changed source is deployed or approved.
+The operator's 31 October capacity amendment is [the 10-player completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan): new rooms and matches support 2 through 10 players, with the separate 25-observer limit unchanged and a maximum audience of 35. The full service and UI matrix is 9 eight-round games, 54 player participations and 432 accepted round solves. Existing larger running matches remain readable and finishable; a legacy waiting/countdown room above 10 must show a compatibility notice, preserve Leave and wait for voluntary departures before starting. It must not remove players merely to meet the new limit. QBrain `FR-ROOMACCESS-001#CAP15-LEGACY` records that compatibility obligation. This is the target contract, not a claim that the changed source is deployed or approved.
 
 ## Behavior and boundaries
 
@@ -297,7 +297,7 @@ Neither run establishes the changed committed release or hosted capacity.
 
 The following 25-player investigations retain their original scope and outcomes
 as historical evidence. They are not the current LIVE-07 acceptance range,
-which is now 2 through 15, and they must not be rewritten as passing results.
+which is now 2 through 10, and they must not be rewritten as passing results.
 
 An additional isolated 25-player diagnostic failed during readiness before its
 simultaneous-answer experiment. The captured screens show the game playing with
@@ -372,4 +372,4 @@ suppressed. It used the uncommitted candidate build, an isolated TLS database
 and private local Realtime. Its receipt is in
 `docs/evidence/hosting/guest-admin-recovery/round7-strict-push/`; it does not
 establish deployed behavior or the former 2-to-25-player matrix. Current release
-verification must rerun the approved 2-to-15 matrix against the frozen candidate.
+verification must rerun the approved 2-to-10 matrix against the frozen candidate.

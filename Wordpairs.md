@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/readme/wordpairs-desktop-perspective.png">
-  <img src="https://raw.githubusercontent.com/sharpninja/wordpairs/131269a590046a3c1c83314d11ff79f2b731799c/docs/images/readme/wordpairs-slideshow.gif" alt="Wordpairs gameplay on a phone and desktop, showing hints, answer entry and player scores." width="1200">
+  <img src="https://raw.githubusercontent.com/sharpninja/wordpairs/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/images/readme/wordpairs-slideshow.gif" alt="Wordpairs gameplay on a phone and desktop, showing hints, answer entry and player scores." width="1200">
 </picture>
 
 Actual game UI with demonstration players. Slides alternate every seven seconds.
 
-[Phone view](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/images/readme/wordpairs-phone-perspective.png) · [Desktop view](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/images/readme/wordpairs-desktop-perspective.png) · [Capture details](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/images/readme/capture-receipt.json)
+[Phone view](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/images/readme/wordpairs-phone-perspective.png) · [Desktop view](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/images/readme/wordpairs-desktop-perspective.png) · [Capture details](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/images/readme/capture-receipt.json)
 
 Every category has cel-shaded comic backgrounds in **9:16 for phones** and **16:9 for desktop**, displayed behind a frosted translucent game surface. [View all twelve backgrounds and their design](https://github.com/sharpninja/wordpairs/wiki/Category-Artwork).
 
@@ -15,7 +15,9 @@ Wordpairs is a real-time word-association game. Its [requirements](https://githu
 
 ## Project status
 
-Current release in progress: [2 through 15 players and owner-only GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan). Public play uses guests; rooms retain a separate limit of 25 observers, for an audience of at most 40. Existing larger running matches remain finishable. The changed source requires fresh verification and staged deployment; historical evidence does not establish its hosted state.
+Current release in progress: [2 through 10 players and owner-only GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan). Public play uses guests; rooms retain a separate limit of 25 observers, for an audience of at most 35. The creation default stays 4; the current rules metadata target is v2.8, dated 31 October 2026. Existing larger running matches remain finishable. The [31 October authoritative amendment](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/current-cap10/3269B6D0AFA5EAABB551468BD7F12E8C1AC298BB2A268A2274F58D3CEE0D1CF5/qbrain-update-receipt.json) updates 19 existing requirements and leaves all 28 changed criteria unsatisfied pending new evidence. The changed source requires fresh verification and staged deployment; historical evidence does not establish its hosted state. The canonical plan filename retains release15 for stable links.
+
+31 October prior-candidate validation history: source `0e8d31a638e4db63e96302ca60fa7512c6accc96` passed its [local source/build lane](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/current-cap10/935E6A5CA943BBD2794728F5C29AEB20655BE08A36E39418AECB3991F25CBC9A/validation.json), but the [full multiplayer repeat](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/current-cap10/1539304290A135103007E43F6CAADBD318D7A072602C4AABB63EBEAAEF420F4D/live-ui.xml) reports 13 passing games and one failure at 15 players. Strict push validation and subsequent evidence preparation did not run. Independent acceptance and staged deployment remain pending; this is not a completed release.
 
 The operator selected Cline with model Beam and High effort for hostile validation until Monday, 2 November 2026. Acceptance still requires at least 98% accuracy and 98% completeness. Earlier reviewer selections and receipts retain their historical scope.
 
@@ -27,7 +29,7 @@ The application uses Next.js 16.4.3, React 19.3.1 and TypeScript 6.0.3, pinned i
 
 The [testing guide](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence) lists unit, PostgreSQL, multiplayer, administration, Realtime and browser commands and their evidence boundaries. The administration candidate passed 502 unit/contract tests, 66 PostgreSQL tests and 31 browser journeys, plus the production build. Its [independent hostile review](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/admin_acl_review_receipt.json) approved the recorded [189-file snapshot](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/admin_acl_review_manifest.json) at 99/100 for accuracy and completeness with no unresolved findings. This documentation refresh follows that snapshot and does not relabel it as a review of later bytes.
 
-The [wiki manifest](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/wiki.yaml) indexes current guides and historical execution records. MCP trust and logging were restored by registering this repository and correcting the service configuration file's ACL mask. The [maintenance receipt](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/maintenance_receipt.json) records the recovery, triage reports and requirements-export outcome.
+The [wiki manifest](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/wiki.yaml) indexes current guides and historical execution records. MCP trust and logging were restored by registering this repository and correcting the service configuration file's ACL mask. The [maintenance receipt](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/maintenance_receipt.json) records the recovery, triage reports and requirements-export outcome.
 
 ## Administration and installation
 
@@ -59,7 +61,7 @@ cookie continuity are separate from automated Chromium installability checks.
 
 Run `npm run test:multiplayer` with Docker, PowerShell 7, and installed npm dependencies. The runner creates a disposable, loopback-only PostgreSQL container, applies every migration, and removes the container in `finally`. It does not use the running game's database.
 
-The current release matrix requires eight-round games at every size from 2 through 15 players: 14 games, 119 player participations and 952 accepted round solves. It exercises real identity, room, lobby, match and PostgreSQL services, including simultaneous answer conflicts and retries, all hint/scoring stages, shared final standings and idempotent profile awards. Time and random draws are controlled; actual browser UI and private Realtime have separate integration suites. The full `tests/integration/run-phase1.ps1` run also includes the service matrix. Earlier 2 through 25 results remain historical and do not prove the changed release.
+The current release matrix requires eight-round games at every size from 2 through 10 players: 9 games, 54 player participations and 432 accepted round solves. It exercises real identity, room, lobby, match and PostgreSQL services, including simultaneous answer conflicts and retries, all hint/scoring stages, shared final standings and idempotent profile awards. Time and random draws are controlled; actual browser UI and private Realtime have separate integration suites. The full `tests/integration/run-phase1.ps1` run also includes the service matrix. Earlier 2 through 25 results remain historical and do not prove the changed release.
 
 ## License
 
@@ -67,13 +69,13 @@ The game is intended to use GNU GPL version 2 only (`GPL-2.0-only`). See [`LICEN
 
 ## Deployment target
 
-The application deploys from `sharpninja/wordpairs` to two existing Vercel projects: `wordpairs` is logical staging and `wordpairs-j9jf` is production. Both use Vercel's production target with separate Supabase databases and secrets. Verify the same reviewed commit in staging before production; prevent automatic Git builds from bypassing that sequence. See [hosting execution](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md) and [the current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan).
+The application deploys from `sharpninja/wordpairs` to two existing Vercel projects: `wordpairs` is logical staging and `wordpairs-j9jf` is production. Both use Vercel's production target with separate Supabase databases and secrets. Verify the same reviewed commit in staging before production; prevent automatic Git builds from bypassing that sequence. See [hosting execution](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/hosting_execution.md) and [the current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan).
 
 ## Live multiplayer runtime
 
 Live gameplay needs authenticated Realtime configuration and an independent deadline/outbox worker. A rendered page alone does not establish a working game. See [local live setup](https://github.com/sharpninja/wordpairs/wiki/Local-Development) and [real browser integration](https://github.com/sharpninja/wordpairs/wiki/Live-Multiplayer-and-UI-Integration). `npm run test:live-ui` targets an explicitly configured real runtime and complements the service integration suite.
 
-For a repeatable local browser matrix, run `pwsh -NoProfile -NonInteractive -File scripts/run-local-ui-integration.ps1 -PlayerCounts '2,3,4,5,6,7,8,9,10,11,12,13,14,15'` after a production build. It uses installed Chromium, owned disposable TLS databases on volatile test storage, private Realtime and loopback HTTPS, then cleans up only its owned resources. Readiness, categories and every answer use the UI, with at most two simultaneous answer submissions. It does not establish disk durability or hosted capacity. See [the UI harness guide](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence#disposable-loopback-https-ui-harness).
+For a repeatable local browser matrix, run `pwsh -NoProfile -NonInteractive -File scripts/run-local-ui-integration.ps1 -PlayerCounts '2,3,4,5,6,7,8,9,10'` after a production build. It uses installed Chromium, owned disposable TLS databases on volatile test storage, private Realtime and loopback HTTPS, then cleans up only its owned resources. Readiness, categories and every answer use the UI, with at most two simultaneous answer submissions. It does not establish disk durability or hosted capacity. See [the UI harness guide](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence#disposable-loopback-https-ui-harness).
 
 ## UI workflow and recovery extension
 
@@ -86,4 +88,4 @@ journeys remain in the current browser suite. No-solver rounds still advance
 after the server delay. See the [current release design](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA)
 and [historical UI implementation](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-Implementation).
 
-Contest readiness and all historical hostile-validation evidence are tracked in [the submission checklist](https://github.com/sharpninja/wordpairs/wiki/Contest-Readiness). The official cutoff is earlier than the public marketing date; final public/live evidence and entrant prerequisites remain explicit.
+Contest readiness and all historical hostile-validation evidence are tracked in [the submission checklist](https://github.com/sharpninja/wordpairs/wiki/Contest-Readiness). The operator directed us to use **31 October 2026 as the working deadline**. The original PDF/public-date conflict remains recorded; no sponsor extension or exact cutoff hour is asserted. Final public/live evidence and entrant prerequisites remain explicit.

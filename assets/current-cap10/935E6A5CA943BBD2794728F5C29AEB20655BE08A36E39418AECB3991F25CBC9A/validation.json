@@ -1,0 +1,129 @@
+{
+  "runId": "a31e9da6-a1b0-480d-9756-2bcaedbfc564",
+  "hostName": "[PRIVATE HOST]",
+  "startedAt": "2026-10-31T10:40:05",
+  "finishedAt": "2026-10-31T10:43:59",
+  "revision": "0e8d31a638e4db63e96302ca60fa7512c6accc96",
+  "status": "passed",
+  "failure": null,
+  "steps": [
+    {
+      "name": "typecheck",
+      "runId": "a31e9da6-a1b0-480d-9756-2bcaedbfc564",
+      "hostName": "[PRIVATE HOST]",
+      "revision": "0e8d31a638e4db63e96302ca60fa7512c6accc96",
+      "startedAt": "2026-10-31T10:40:05",
+      "finishedAt": "2026-10-31T10:40:08",
+      "executable": "npm",
+      "arguments": [
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "log": "typecheck.log",
+      "junit": "",
+      "junitSha256": null
+    },
+    {
+      "name": "lint",
+      "runId": "a31e9da6-a1b0-480d-9756-2bcaedbfc564",
+      "hostName": "[PRIVATE HOST]",
+      "revision": "0e8d31a638e4db63e96302ca60fa7512c6accc96",
+      "startedAt": "2026-10-31T10:40:08",
+      "finishedAt": "2026-10-31T10:40:08",
+      "executable": "npm",
+      "arguments": [
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "log": "lint.log",
+      "junit": "",
+      "junitSha256": null
+    },
+    {
+      "name": "unit",
+      "runId": "a31e9da6-a1b0-480d-9756-2bcaedbfc564",
+      "hostName": "[PRIVATE HOST]",
+      "revision": "0e8d31a638e4db63e96302ca60fa7512c6accc96",
+      "startedAt": "2026-10-31T10:40:08",
+      "finishedAt": "2026-10-31T10:41:10",
+      "executable": "npm",
+      "arguments": [
+        "exec",
+        "vitest",
+        "--",
+        "run",
+        "--maxWorkers=4",
+        "--reporter=default",
+        "--reporter=junit",
+        "--outputFile.junit=\u003Crepo\u003E/docs/evidence/release15/frozen-0e8d31a-observed-20261031T103209/full/unit.xml"
+      ],
+      "exitCode": 0,
+      "log": "unit.log",
+      "junit": "unit.xml",
+      "junitSha256": "F5262F8D820CE07B1E783969D48973DAC38592D241BBD3639658300715C6DF0F"
+    },
+    {
+      "name": "postgres",
+      "runId": "a31e9da6-a1b0-480d-9756-2bcaedbfc564",
+      "hostName": "[PRIVATE HOST]",
+      "revision": "0e8d31a638e4db63e96302ca60fa7512c6accc96",
+      "startedAt": "2026-10-31T10:41:10",
+      "finishedAt": "2026-10-31T10:42:30",
+      "executable": "pwsh",
+      "arguments": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        "tests/integration/run-phase1.ps1",
+        "-ReportDirectory",
+        "\u003Crepo\u003E/docs/evidence/release15/frozen-0e8d31a-observed-20261031T103209/full",
+        "-VolatileStorage"
+      ],
+      "exitCode": 0,
+      "log": "postgres.log",
+      "junit": "postgres.xml",
+      "junitSha256": "8FC5D5B6E8BE8766C0E5418E9D538E8EBB5B8B095D26503AFA123493EC98AD32"
+    },
+    {
+      "name": "build",
+      "runId": "a31e9da6-a1b0-480d-9756-2bcaedbfc564",
+      "hostName": "[PRIVATE HOST]",
+      "revision": "0e8d31a638e4db63e96302ca60fa7512c6accc96",
+      "startedAt": "2026-10-31T10:42:30",
+      "finishedAt": "2026-10-31T10:42:34",
+      "executable": "npm",
+      "arguments": [
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "log": "build.log",
+      "junit": "",
+      "junitSha256": null
+    },
+    {
+      "name": "browser",
+      "runId": "a31e9da6-a1b0-480d-9756-2bcaedbfc564",
+      "hostName": "[PRIVATE HOST]",
+      "revision": "0e8d31a638e4db63e96302ca60fa7512c6accc96",
+      "startedAt": "2026-10-31T10:42:34",
+      "finishedAt": "2026-10-31T10:43:59",
+      "executable": "npm",
+      "arguments": [
+        "exec",
+        "playwright",
+        "--",
+        "test",
+        "--config=playwright.pwa.config.ts",
+        "--reporter=line,junit"
+      ],
+      "exitCode": 0,
+      "log": "browser.log",
+      "junit": "browser.xml",
+      "junitSha256": "AD48D42B1E8A94BCB76D3DF6776981251EB40A56895DF6FA00558C3A02A99FE0"
+    }
+  ],
+  "qualification": "Local source validation with disposable PostgreSQL and a local browser server."
+}

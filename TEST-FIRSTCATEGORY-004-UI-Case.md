@@ -1,6 +1,8 @@
 # TEST-FIRSTCATEGORY-004 - AC-04: First category
 
-Current rules v2.7 (30 October 2026) allow new match rosters of 2 through 15. Repeat anchor endpoint assertions at 2/8/15; original design hashes and historical execution evidence remain unchanged. See [the completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan).
+Current amendment persistence: [19-record QBrain readback](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/current-cap10/3269B6D0AFA5EAABB551468BD7F12E8C1AC298BB2A268A2274F58D3CEE0D1CF5/qbrain-update-receipt.json) confirms the current cap10 requirement amendment, stable IDs/native mappings and 28 changed criteria still unsatisfied. Original design provenance, case synchronization receipts, v2.7 before copies and execution history remain retained; current case/export reconciliation and exact-source execution are separate obligations. `CAP15-LEGACY` retains its historical ID with current10-player text. Documentation does not satisfy criteria or establish a passing game.
+
+Current rules v2.8 (31 October 2026) allow new match rosters of 2 through 10. Repeat anchor endpoint assertions at 2/8/10; original design hashes and historical execution evidence remain unchanged. See [the completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan).
 
 Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
 
@@ -44,6 +46,6 @@ Feature: AC-04: First category
 
 ## Boundaries
 
-Repeat each selected index and the endpoints 1/N for allowed roster sizes 2/8/15, including the other-player branch. UI verifies the selected player's authority and shared presentation, not statistical uniformity. New 16-player match rejection and historical larger running-match compatibility are separate capacity cases. Stable-index distribution proof remains technical coverage.
+Repeat each selected index and the endpoints 1/N for allowed roster sizes 2/8/10, including the other-player branch. UI verifies the selected player's authority and shared presentation, not statistical uniformity. New 11-player match rejection and historical larger running-match compatibility are separate capacity cases. Stable-index distribution proof remains technical coverage.
 
 Criterion references identify intended verification. Non-UI transaction, distribution, release/deployment and native OS guarantees retain separate technical/operational tests; this document is not a claim that a compound criterion passed.

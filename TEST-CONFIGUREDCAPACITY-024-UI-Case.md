@@ -1,6 +1,8 @@
 # TEST-CONFIGUREDCAPACITY-024 - AC-24: Configured capacity
 
-Current rules v2.7 amendment (30 October 2026) is [the 15-player completion contract](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan). Parent criterion references remain stable; original design/receipt provenance below is historical and does not verify these changed boundaries.
+Current amendment persistence: [19-record QBrain readback](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/current-cap10/3269B6D0AFA5EAABB551468BD7F12E8C1AC298BB2A268A2274F58D3CEE0D1CF5/qbrain-update-receipt.json) confirms the current cap10 requirement amendment, stable IDs/native mappings and 28 changed criteria still unsatisfied. Original design provenance, case synchronization receipts, v2.7 before copies and execution history remain retained; current case/export reconciliation and exact-source execution are separate obligations. `CAP15-LEGACY` retains its historical ID with current10-player text. Documentation does not satisfy criteria or establish a passing game.
+
+Current rules v2.8 amendment (31 October 2026) is [the 10-player completion contract](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan). Parent criterion references remain stable; original design/receipt provenance below is historical and does not verify these changed boundaries.
 
 Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
 
@@ -15,7 +17,7 @@ Linked specification for the matching authoritative QBrain TEST record. Persiste
 | Priority | high |
 | Platform/viewport | Phone Chromium/Android and Safari/iPhone where applicable; project matrix320x568,390x844,844x390;1280px at400%zoom and200%text enlargement. OS-native installation is a separate physical-device dependency. |
 | Preconditions/roles | An identified player can create a room. |
-| Test data | Every integral capacity 2 through 15; rejected inputs 1, 16, 25, a fractional value and a numeric string; historical waiting/countdown and playing rooms above 15. |
+| Test data | Every integral capacity 2 through 10; rejected inputs 1, 11, 15, 25, a fractional value and a numeric string; historical waiting/countdown and playing rooms above 10. |
 | Synchronization | Await the explicit observable conditions and source-defined deadlines below; no fixed sleeps. Harness timeouts do not create a product response-time SLA. |
 | Cleanup | Close case-owned contexts and reset only isolated fixture accounts, rooms or content, including after failure. Preserve shared catalog and real profile data. |
 | Automation readiness | Ready for automation once isolated UI fixture seeding and observations are available; documentation only. |
@@ -26,9 +28,9 @@ Linked specification for the matching authoritative QBrain TEST record. Persiste
 
 | Step | Action / condition | Observable expected result |
 | --- | --- | --- |
-| 1 | Try capacities 1, 16, 25, a fractional value and a numeric string. | Every invalid value is rejected without creating a room. |
-| 2 | Create separate rooms for every integral capacity 2 through 15. | Each room stores/displays the selected limit and correct open slots; the control advertises maximum 15. |
-| 3 | Open a pre-existing waiting/countdown room containing more than 15 players and attempt another admission/start. | Membership is readable; a compatibility notice and Leave are present; no oversized admission/start or forced eviction occurs. |
+| 1 | Try capacities 1, 11, 15, 25, a fractional value and a numeric string. | Every invalid value is rejected without creating a room. |
+| 2 | Create separate rooms for every integral capacity 2 through 10. | Each room stores/displays the selected limit and correct open slots; the control advertises maximum 10. |
+| 3 | Open a pre-existing waiting/countdown room containing more than 10 players and attempt another admission/start. | Membership is readable; a compatibility notice and Leave are present; no oversized admission/start or forced eviction occurs. |
 | 4 | Read and continue an existing larger running match, then inspect its final result. | Existing participants can finish/leave and stored history is preserved; the new-capacity guard does not reject unchanged historical match updates. |
 
 ## Scenario
@@ -37,15 +39,15 @@ Linked specification for the matching authoritative QBrain TEST record. Persiste
 Feature: AC-24: Configured capacity
   Scenario: TEST-CONFIGUREDCAPACITY-024 design verification
     Given An identified player can create a room.
-    And the fixture data includes every integral capacity 2 through 15
-    And invalid inputs are 1, 16, 25, a fraction and a numeric string
+    And the fixture data includes every integral capacity 2 through 10
+    And invalid inputs are 1, 11, 15, 25, a fraction and a numeric string
     When I try each invalid capacity
     Then no invalid room is created
-    When I create a room for each integral capacity 2 through 15
+    When I create a room for each integral capacity 2 through 10
     Then Each room stores and displays exactly its selected limit and correct open slots.
 
   Scenario: TEST-CONFIGUREDCAPACITY-024 preserves historical larger rooms
-    Given a historical waiting or countdown room has more than 15 players
+    Given a historical waiting or countdown room has more than 10 players
     When I read the room and attempt an additional player admission or new match start
     Then I see the compatibility notice and Leave action
     And no oversized new admission or match start succeeds

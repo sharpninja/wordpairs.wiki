@@ -14,9 +14,9 @@ and High effort until Monday, 2 November 2026. It supersedes the pending
 Cursor/Grok and Claude Opus selections. Acceptance still requires at least 98%
 accuracy and 98% completeness; historical reviewer receipts remain unchanged.
 
-The operator's 30 October amendment sets new room capacities and match rosters to 2 through 15 players, with up to 25 observers and a 40-person maximum audience for the new release. The [current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) owns the remaining implementation, verification, review and rollout sequence. Its matrix is 14 games, 119 player participations and 952 accepted round solves. Preserve larger running matches, their stored results and Leave; legacy waiting/countdown rooms above 15 must explain the limit and prevent oversized starts/admission without forcing players out. Original phase results below remain historical evidence for their recorded bytes.
+The operator's 31 October amendment sets new room capacities and match rosters to 2 through 10 players, with up to 25 observers and a 35-person maximum audience for the new release. The [current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) owns the remaining implementation, verification, review and rollout sequence. Its matrix is 9 games, 54 player participations and 432 accepted round solves. Preserve larger running matches, their stored results and Leave; legacy waiting/countdown rooms above 10 must explain the limit and prevent oversized starts/admission without forcing players out. Original phase results below remain historical evidence for their recorded bytes.
 
-**Status:** Historical coding Phases 0–6 and administration/ACL extension reviewed; current guest/admin and 15-player release remains in progress
+**Status:** Historical coding Phases 0–6 and administration/ACL extension reviewed; current guest/admin and 10-player release remains in progress
 **Planning baseline:** Requirements v2.6, 26 October 2026
 **Process:** Byrd Development Process draft v4  
 **Target repository:** `sharpninja/wordpairs`  
@@ -119,7 +119,7 @@ The operator selected the following environment mapping on 27 October. It supers
 - **Staging:** Vercel project `wordpairs`, production target at `https://wordpairs.vercel.app`, bound only to Supabase `jshjkaigwbxsbnnogfxs`. Validate the reviewed commit and forward migrations with owned synthetic data.
 - **Production:** Vercel project `wordpairs-j9jf`, production target at `https://wordpairs-j9jf.vercel.app`, bound only to Supabase `krdcuuhcynmdfcjlpbsf`. Deploy the same reviewed commit only after staging verification.
 
-Disable unsafe feature previews; they may not inherit production credentials. GitHub owner callbacks use each target's registered `/api/auth/github/callback`. See [hosting execution](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md) for automatic-build suppression and controlled rollout.
+Disable unsafe feature previews; they may not inherit production credentials. GitHub owner callbacks use each target's registered `/api/auth/github/callback`. See [hosting execution](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/hosting_execution.md) for automatic-build suppression and controlled rollout.
 
 Each environment has separately scoped credentials and Supabase/Vercel variables. Provisioning scripts must be repeatable and safe to rerun, print identifiers/status but never secret values, and make paid resource configuration impossible by default. Document free-plan limits and verify current account quotas at provisioning/release time.
 
@@ -210,7 +210,7 @@ This section preserves the original planning boundary map. The implemented layou
 
 ### 7.3 Critical data invariants
 
-- New room capacities and new match rosters are 2 through 15; assignment is atomic under concurrency. The independent observer limit remains 25. Preserve larger historical running matches; legacy waiting/countdown rooms above 15 stay readable, allow Leave and reject oversized admission/start without forced eviction.
+- New room capacities and new match rosters are 2 through 10; assignment is atomic under concurrency. The independent observer limit remains 25. Preserve larger historical running matches; legacy waiting/countdown rooms above 10 stay readable, allow Leave and reject oversized admission/start without forced eviction.
 - A player appears once in an active roster; order is explicit and stable except the confirmed pre-countdown compaction rule.
 - Promotion only occurs before countdown start, selects the earliest observer, places them last, shifts other players up without reordering them, and preserves remaining observers.
 - Start countdown and roster lock happen atomically when all players are ready, or when an expired holdout is removed from a room with more than two players. In an exactly two-player room, expiry leaves the holdout in place and does not start the countdown. After lock, departures create a vacancy and never trigger replacement.
@@ -229,7 +229,7 @@ This section preserves the original planning boundary map. The implemented layou
 
 This section applies only after coding Phases 1–6 are complete. Deployment is not part of those coding phases.
 
-Deploy the exact reviewed Git commit to the production target of `wordpairs` first, then to the production target of `wordpairs-j9jf` after staging passes. Use separate database bindings and credentials. Suppress automatic production Git builds while staged validation is in progress, as [hosting execution](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md) specifies. The app build command first runs the complete test suite. After tests pass, generate a CycloneDX JSON 1.6 SWBOM from the exact committed lockfile and Vercel build metadata, then build the app so the report is included at `public/sbom/<commit-sha>.cdx.json` in that immutable deployment. The report includes direct/transitive runtime and development components, declared licenses, package URLs, dependency relationships, build timestamp, commit SHA, deployment environment, and deployment URL; it contains no secrets.
+Deploy the exact reviewed Git commit to the production target of `wordpairs` first, then to the production target of `wordpairs-j9jf` after staging passes. Use separate database bindings and credentials. Suppress automatic production Git builds while staged validation is in progress, as [hosting execution](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/hosting_execution.md) specifies. The app build command first runs the complete test suite. After tests pass, generate a CycloneDX JSON 1.6 SWBOM from the exact committed lockfile and Vercel build metadata, then build the app so the report is included at `public/sbom/<commit-sha>.cdx.json` in that immutable deployment. The report includes direct/transitive runtime and development components, declared licenses, package URLs, dependency relationships, build timestamp, commit SHA, deployment environment, and deployment URL; it contains no secrets.
 
 For each release, a manual, reproducible packaging command obtains the SWBOM for the selected Production deployment and verifies schema, hash/commit identity, and required metadata. It creates a source archive containing the complete source for that release, root `LICENSE`, attribution notices, and the same report at `sbom/<commit-sha>.cdx.json`. Validate the archive contents and open/read the SWBOM before publishing the release. Fail closed if the report is missing, invalid, secret-bearing, or references a different commit. Do not substitute a newly generated report from a different dependency lockfile or a Preview deployment.
 
@@ -244,7 +244,7 @@ Before locking dependencies, review direct/transitive licenses and whether shipp
 | Concurrent joins overfill rooms. | Atomic database reservation and concurrency integration tests; quick-match uses the same reservation path as direct join. |
 | OIDC assumptions fail against the chosen provider. | Verify discovery metadata and token-validation contract in planning; mock success/failure first; no token trust from browser input. |
 | Realtime exposes hidden answers or private guesses. | Explicit event allowlist and per-recipient projections; security tests assert secret fields are absent. |
-| Free-tier pause/quota disrupts play. | Isolated quota adapter, recoverable UX, validate the amended target of one full 15-player room plus up to 25 observers (40-person audience) during operational quota simulation; no paid fallback. |
+| Free-tier pause/quota disrupts play. | Isolated quota adapter, recoverable UX, validate the amended target of one full 10-player room plus up to 25 observers (35-person audience) during operational quota simulation; no paid fallback. |
 | GPL conflict in runtime/transitive bundle or artwork. | Lockfile/SWBOM/license review before adding or shipping each component; preserve notices; release gate blocks unresolved licenses. |
 | Mock differs from Supabase/OIDC behavior. | Adapter contract tests plus staged integration test suite after mock-first unit tests. |
 | Build artifact and source archive describe different commits. | Embed commit SHA in SWBOM; verify deployment, source tag, lockfile, and archive all match before publication. |

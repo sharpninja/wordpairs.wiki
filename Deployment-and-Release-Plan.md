@@ -9,10 +9,10 @@ their production target, with explicit reviewed-commit staging deployment before
 production. Earlier Preview/public-PWA/OpenAI/bootstrap proposals and their
 original diagrams are historical. No GitHub Actions are added.
 
-The [30 October 2026 release amendment](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) sets rules v2.7: new room capacities and match rosters are 2 through 15, with the independent 25-observer limit unchanged (40-person maximum audience). The complete service/UI matrix requires 14 eight-round games, 119 player participations and 952 accepted solves. Preserve larger historical running matches and stored results; above-limit waiting/countdown rooms keep Leave and an explicit compatibility notice rather than forced eviction or oversized start. Apply forward migrations with staging-first verification and never rewrite applied migration bytes.
+The [31 October 2026 release amendment](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) sets rules v2.8: new room capacities and match rosters are 2 through 10, with the independent 25-observer limit unchanged (35-person maximum audience). The complete service/UI matrix requires 9 eight-round games, 54 player participations and 432 accepted solves. Preserve larger historical running matches and stored results; above-limit waiting/countdown rooms keep Leave and an explicit compatibility notice rather than forced eviction or oversized start. Apply forward migrations with staging-first verification and never rewrite existing migration file bytes.
 
-**Status:** Hosted setup in progress; see [execution and current blockers](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md)
-**Requirements baseline:** current QBrain layer and rules v2.7; `word_association_game_requirements.md` v2.6 is historical
+**Status:** Hosted setup in progress; see [execution and current blockers](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/hosting_execution.md)
+**Requirements baseline:** current QBrain layer and rules v2.8; `word_association_game_requirements.md` v2.6 is historical
 **Implementation sequence:** `implementation_plan.md`  
 **Hosting constraint:** Vercel Hobby and Supabase Free; no paid add-ons or fallback  
 **Automation constraint:** no GitHub Actions
@@ -22,7 +22,7 @@ The [30 October 2026 release amendment](https://github.com/sharpninja/wordpairs/
 The operator selected two existing projects: `wordpairs` for logical Staging and
 `wordpairs-j9jf` for Production. Each uses its own stable Vercel production-target
 domain and matching isolated Supabase project. This supersedes the single-project
-Staging Preview proposal. The [execution record](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md)
+Staging Preview proposal. The [execution record](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/hosting_execution.md)
 documents the current server-only configuration, scheduler, migrations and evidence.
 
 The current installation contract is the admin-only PWA in [guest game and GitHub admin PWA](https://github.com/sharpninja/wordpairs/wiki/Guest-Game-and-GitHub-Admin-PWA). The public game has no installation prompt or manifest; `/sw.js` retires the former public worker. Operational checks for the admin app must separately verify hosted GitHub sign-in, installation and relaunch on physical devices. Local Chromium diagnostics do not establish those observations.
@@ -53,7 +53,7 @@ The following contract tests are specified before implementation and validated a
 2. **Hobby is personal/non-commercial:** Vercel documents Hobby as personal, non-commercial use. Confirm continued eligibility before launch and whenever the project's use changes. If use becomes commercial, this deployment target no longer satisfies the requirement; stop and revise the hosting decision before continuing.
 3. **Repository and author requirements:** the repo is public under the `sharpninja` account. Keep Vercel connected to the matching personal Git provider account. Vercel's current Hobby Git rules require the commit author to own the destination Hobby team; verify this on the first deployment and after changing Git identities. Private repositories in GitHub organizations are not deployable to Hobby under current Vercel rules.
 4. **Environment separation:** local Development, `wordpairs` staging and `wordpairs-j9jf` production use distinct secrets and data. Disable unsafe feature previews; never provide production credentials to a preview or staging deployment.
-5. **Control deployment order:** deploy the same reviewed Git commit to `wordpairs` first and `wordpairs-j9jf` after staging passes. Suppress automatic production Git builds during staged validation, using the existing controls in [hosting execution](https://github.com/sharpninja/wordpairs/blob/131269a590046a3c1c83314d11ff79f2b731799c/docs/hosting_execution.md), so a push cannot bypass this sequence.
+5. **Control deployment order:** deploy the same reviewed Git commit to `wordpairs` first and `wordpairs-j9jf` after staging passes. Suppress automatic production Git builds during staged validation, using the existing controls in [hosting execution](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/hosting_execution.md), so a push cannot bypass this sequence.
 6. **Migrations are versioned:** schema changes live in reviewed migration files. No manual dashboard schema edits in a hosted environment; make any emergency repair immediately reproducible in a migration.
 7. **Deployment is not a release:** every Vercel build has its own SWBOM. A public release additionally requires a source archive containing the same Production build's SWBOM and the complete GPL license.
 8. **Landing-page data is public by design:** expose only an explicit, approved read model for leaderboard and discoverable lobby metadata. A landing-page query is never a shortcut to the private room API.
@@ -129,7 +129,7 @@ Do not connect the repository to Vercel or execute deployments during coding Pha
 2. Before implementation, pass the increment's mock-first TDD gate. The build cannot proceed if tests fail.
 3. Freeze and push the candidate with automatic production builds suppressed. Deploy the reviewed SHA to the production target of `wordpairs`. The build sequence is lockfile install, static/type/content checks, the full test suite, SWBOM generation/validation, then the framework build containing that report.
 4. Validate staging's immutable URL, logical environment, source commit, database target and SWBOM endpoint. Run real multiplayer/admin checks with owned synthetic staging data; review accessibility and errors.
-5. After staging passes, apply the same compatible forward migrations and deploy the same reviewed SHA to the production target of `wordpairs-j9jf`. Verify the canonical domain as well as its immutable deployment; restore normal Git-build behavior only under the recorded rollout controls.
+5. After staging passes, apply the same compatible forward migrations and deploy the same reviewed SHA to the production target of `wordpairs-j9jf`. Verify the canonical domain as well as its immutable deployment. Preserve both projects' global Ignored Build Step commands as `exit 0` throughout and afterward; never restore automatic builds as part of this rollout. Use only the exact-SHA Dashboard Redeploy dialog's one-time unchecked **Use project's Ignore Build Step** checkbox, with no persistent project-setting or `ignoreCommand` override, as specified in the [guarded rollout procedure](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/evidence/release15/hosting-readiness/guarded-rollout-procedure.md).
 6. Run a post-deploy smoke checklist against the immutable Production deployment URL and canonical domain; inspect errors and quota dashboard. Do not run destructive tests against Production.
 
 ### 5.3 Build command and gates
@@ -235,7 +235,7 @@ Checked 26 October 2026; re-check at provisioning and release because plan rules
 - [Supabase pricing](https://supabase.com/pricing) — Free project limits, included quotas, and backup availability.
 - [Supabase Free project pausing](https://supabase.com/docs/guides/platform/free-project-pausing) — low activity pause behavior and recovery.
 - [Supabase local development](https://supabase.com/docs/guides/local-development) and [database migrations](https://supabase.com/docs/guides/local-development/database-migrations) — local stack and versioned schema changes.
-- [`SWBOM.md`](SWBOM.md) and [`ATTRIBUTIONS.md`](https://github.com/sharpninja/wordpairs/wiki/Attributions) — project artifact and license-inventory contracts.
+- [`SWBOM.md`](https://github.com/sharpninja/wordpairs/wiki/SWBOM) and [`ATTRIBUTIONS.md`](https://github.com/sharpninja/wordpairs/wiki/Attributions) — project artifact and license-inventory contracts.
 
 ## Temporary local validation
 

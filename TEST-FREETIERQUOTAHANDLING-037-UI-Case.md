@@ -1,6 +1,8 @@
 # TEST-FREETIERQUOTAHANDLING-037 - AC-37: Free-tier quota handling
 
-Current release target under rules v2.7 (30 October 2026): one new room with 15 players and up to 25 observers, an audience of 40. [The completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) and `TR-FREETIER-OPERATION-021#DEC-20` amend the old 25-player target. A fixture quota response does not establish actual provider capacity or billing behavior.
+Current amendment persistence: [19-record QBrain readback](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/current-cap10/3269B6D0AFA5EAABB551468BD7F12E8C1AC298BB2A268A2274F58D3CEE0D1CF5/qbrain-update-receipt.json) confirms the current cap10 requirement amendment, stable IDs/native mappings and 28 changed criteria still unsatisfied. Original design provenance, case synchronization receipts, v2.7 before copies and execution history remain retained; current case/export reconciliation and exact-source execution are separate obligations. `CAP15-LEGACY` retains its historical ID with current10-player text. Documentation does not satisfy criteria or establish a passing game.
+
+Current release target under rules v2.8 (31 October 2026): one new room with 10 players and up to 25 observers, an audience of 35. [The completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) and `TR-FREETIER-OPERATION-021#DEC-20` amend the old 25-player target. A fixture quota response does not establish actual provider capacity or billing behavior.
 
 Linked specification for the matching authoritative QBrain TEST record. Persistence is reported by [receipt.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/receipt.json); this documentation run executed no application tests.
 

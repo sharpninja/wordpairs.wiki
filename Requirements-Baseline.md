@@ -3,7 +3,19 @@
 **Functional behavior, technical requirements, and acceptance criteria**  
 Version 2.6 · 26 October 2026 · Approved baseline
 
-## Current rules v2.7 amendment, 30 October 2026
+## Current rules v2.8 amendment, 31 October 2026
+
+The operator directed "Set max players to10". QBrain remains authoritative for Word Pairs (`PROD-WORDPAIRS`), workspace `wordpairs`, layer `layer-1`. The [atomic amendment and readback](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/current-cap10/3269B6D0AFA5EAABB551468BD7F12E8C1AC298BB2A268A2274F58D3CEE0D1CF5/qbrain-update-receipt.json) updates 19 existing records, preserving their IDs, 1,427 native mapping edges and prior notes. The [full before snapshot](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/current-cap10/2BA711C729DF06C3E8C21899E4F288913F7269D7A7CF673AB61C724A6130F0E3/qbrain-before.json) preserves earlier criterion evidence; all 28 changed criteria remain unsatisfied pending new exact-source evidence. This documentation does not establish execution or acceptance.
+
+New rooms and new match rosters support integral capacities 2 through 10; the creation default stays 4. Keep the separate 25-observer limit and maximum new-release audience of 35. Complete service and real-browser matrices each require 9 eight-round games, 54 player participations and 432 accepted round solves. Required boundaries include valid 2/8/10 and invalid 1/11/15/25, fractions and numeric strings at the appropriate transport/domain seam.
+
+Current traceability is `FR-ROOMACCESS-001#AC-01/02/24/CAP15-LEGACY`, `FR-LOBBYLIFECYCLE-003#AC-01/02/24`, `FR-ANCHORSELECTION-007#AC-04`, `FR-CATEGORIES-005#AC-04`, `TR-ANCHOR-RANDOMNESS-013#TR-13-C01`, `TR-ROOM-CODES-010#TR-10-C01/CAP15-LEGACY`, `TR-FREETIER-OPERATION-021#DEC-20`, `TR-MULTIPLAYER-INTEGRATION-034#TR-34-C01` and `TR-ROOM-SYNCRECOVERY-038#LIVE-07`, with their existing TEST IDs. `CAP15-LEGACY` is a stable historical criterion ID; its current text uses the 10-player boundary.
+
+Historical larger running matches remain readable, replayable and finishable, with Leave and stored results preserved. Waiting/countdown rooms above 10 cannot admit another player above 10 or start an oversized new match; show compatibility feedback and Leave without forced eviction to fit the cap. A historical room with at most 10 players can start an allowed match. Existing migration files 001 through 013 remain byte-identical; new safeguards use forward migration 014. File immutability is not proof those migrations have been applied to either hosted database. Keep guest-only public play, private historical member identities, fixed-owner GitHub administration and the admin-only PWA. The [canonical completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) retains its filename for existing links. Wiki regeneration/publication remains pending source/test reconciliation.
+
+## Historical rules v2.7 amendment, 30 October 2026
+
+The following amendment preserves the earlier 15-player scope as dated history. Where it differs, current v2.8 and current QBrain records above govern; no historical pass transfers to changed source.
 
 QBrain is authoritative for product **Word Pairs** (`PROD-WORDPAIRS`). The operator approved new room capacities and match rosters of 2 through 15 players. The separate 25-observer limit remains, with a new-release audience of at most 40. The complete service and real-browser range is 14 eight-round games, 119 player participations and 952 accepted round solves; documentation alone does not establish their execution.
 
@@ -17,7 +29,7 @@ The linked [UI decisions](https://github.com/sharpninja/wordpairs/wiki/UI-Gap-De
 
 ## Historical v2.6 baseline
 
-All remaining sections, diagrams, numeric bounds, identity/deployment proposals and criterion text below retain the 26 October baseline as history. They are superseded where the current QBrain layer and the v2.7/guest-admin amendments above differ. A historical 25-player result or original OIDC/public-PWA diagram is not the current release contract.
+All remaining sections, diagrams, numeric bounds, identity/deployment proposals and criterion text below retain the 26 October baseline as history. They are superseded where the current QBrain layer and the current v2.8/guest-admin amendments above differ. A historical 25-player result or original OIDC/public-PWA diagram is not the current release contract.
 
 ## Purpose and scope
 
@@ -190,7 +202,7 @@ The game is licensed under GNU GPL version 2 only (`GPL-2.0-only`), with the com
 
 The planned development and test dependencies are TypeScript and its Node/React type packages, Vitest, React Testing Library, `@testing-library/user-event`, `@testing-library/jest-dom`, jsdom, Mock Service Worker (MSW), Playwright, and `@cyclonedx/cyclonedx-npm` for build-specific software bills of materials. Vitest, Testing Library, and MSW support the required mock-first unit and component tests; Playwright covers browser-level acceptance flows with network calls intercepted or mocked where applicable. Every active acceptance criterion must have a named test and pass mock validation before any project implementation code is written. The global active-AC mock gate must pass before any application implementation. Post-coding deployment/build commands also fail closed on test and SWBOM failures; that deployment behavior is TR-only.
 
-Exact compatible versions are selected and locked after Phase 0 approval and before project setup. Maintain package purposes, license identifiers, and upstream links in [`ATTRIBUTIONS.md`](https://github.com/sharpninja/wordpairs/wiki/Attributions); refresh it whenever a direct dependency or external asset changes. Before distributing code or assets as part of the game, verify their licenses are compatible with `GPL-2.0-only` and preserve their notices. Build and test tools are not bundled into the game. Follow the per-deployment artifact contract in [`SWBOM.md`](SWBOM.md).
+Exact compatible versions are selected and locked after Phase 0 approval and before project setup. Maintain package purposes, license identifiers, and upstream links in [`ATTRIBUTIONS.md`](https://github.com/sharpninja/wordpairs/wiki/Attributions); refresh it whenever a direct dependency or external asset changes. Before distributing code or assets as part of the game, verify their licenses are compatible with `GPL-2.0-only` and preserve their notices. Build and test tools are not bundled into the game. Follow the per-deployment artifact contract in [`SWBOM.md`](https://github.com/sharpninja/wordpairs/wiki/SWBOM).
 
 ## Technical requirements
 

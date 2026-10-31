@@ -1,6 +1,6 @@
 # Acceptance-Criteria Gap Analysis
 
-Current amendment, 30 October 2026: QBrain and [the release completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) now require rules v2.7 with 2 through 15 players, 25 observers unchanged and a 40-person new-release audience. The full matrix is 14 games, 119 player participations and 952 accepted round solves. Preserve larger running matches/results and above-limit legacy waiting/countdown membership; provide Leave and explicit compatibility feedback without forced eviction or oversized new starts/admission. The original assessment and approvals below are historical and do not approve these changed criteria or deployed bytes.
+Current amendment, 31 October 2026: QBrain and [the release completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) now require rules v2.8 with 2 through 10 players, 25 observers unchanged and a 35-person new-release audience. The full matrix is 9 games, 54 player participations and 432 accepted round solves. Preserve larger running matches/results and above-limit legacy waiting/countdown membership; provide Leave and explicit compatibility feedback without forced eviction or oversized new starts/admission. The original assessment and approvals below are historical and do not approve these changed criteria or deployed bytes.
 
 **Baseline reviewed:** `word_association_game_requirements.md` v2.6  
 **Review date:** 26 October 2026  

@@ -2,7 +2,7 @@
 
 ## Current release amendment
 
-QBrain is authoritative. Rules v2.7, dated 30 October 2026, and [the current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) amend new room/match capacities to every integer 2 through 15. Use valid boundaries 2/8/15 and reject 1/16/25, fractional and nonnumeric creation inputs. Preserve the separate 25-observer limit and test a 40-person new-release audience. The service/UI range is 14 eight-round games, 119 player participations and 952 accepted round solves.
+QBrain is authoritative. Rules v2.8, dated 31 October 2026, and [the current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan) amend new room/match capacities to every integer 2 through 10. Use valid boundaries 2/8/10 and reject 1/11/15/25, fractional and nonnumeric creation inputs. Preserve the separate 25-observer limit and test a 35-person new-release audience. The service/UI range is 9 eight-round games, 54 player participations and 432 accepted round solves.
 
 Current `AC-01/02/24` cases verify that all admission paths share the amended limit; `AC-04` uses random anchor endpoints 1 and N for allowed rosters. `FR-ROOMACCESS-001#CAP15-LEGACY` additionally requires preserved larger running matches and results, readable legacy waiting/countdown rooms, an explicit compatibility notice, Leave, and no oversized new start/admission or forced eviction. The linked [current UI cases](https://github.com/sharpninja/wordpairs/wiki/UI-Index) and new frozen evidence must cover those outcomes before any changed criterion is satisfied. Earlier pass counts below establish only their historical snapshots.
 

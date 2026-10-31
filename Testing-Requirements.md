@@ -61,11 +61,11 @@ Verify fixed-owner administration, guest denial, disabled delegation, phone word
 
 ### TEST-ANCHORRANDOMNESS-113
 
-Inject every random boundary/index for2,8,15-player rosters; assert uniform-source bounds and only the selected anchor may choose the first category.
+Inject every random boundary/index for2,8,10-player rosters; assert uniform-source bounds and only the selected anchor may choose the first category.
 
 **Acceptance Criteria:**
-- [ ] Inject every random boundary/index for2,8,15-player rosters; assert uniform-source bounds and only the selected anchor may choose the first category. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
-- [ ] At game start, the service snapshots and indexes the active roster from 1 through N, where N is 2-15. It draws a random integer uniformly from 1 through N, inclusive, and assigns the matching player as anchor for the match. The index remains stable for the match. The service accepts the first category selection only from the anchor and synchronizes the assignment and selected category to all room clients. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Inject every random boundary/index for2,8,10-player rosters; assert uniform-source bounds and only the selected anchor may choose the first category. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
+- [ ] At game start, the service snapshots and indexes the active roster from 1 through N, where N is 2-10. It draws a random integer uniformly from 1 through N, inclusive, and assigns the matching player as anchor for the match. The index remains stable for the match. The service accepts the first category selection only from the anchor and synchronizes the assignment and selected category to all room clients. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 
 
 ## TEST-ANSWERCONFIDENTIALITY
@@ -235,11 +235,11 @@ Control server clock across all stages, accepted solves and deadlines; assert el
 
 ### TEST-CONFIGUREDCAPACITY-024
 
-Given a player creates a room, when they set a maximum capacity from 2 through 15, then the room stores and displays that limit. Values below 2 or above 15 are rejected.
+Given a player creates a room, when they set a maximum capacity from 2 through 10, then the room stores and displays that limit. Values below 2 or above 10 are rejected.
 
 **Acceptance Criteria:**
-- [ ] Given a player creates a room, when they set a maximum capacity from 2 through 15, then the room stores and displays that limit. Values below 2 or above 15 are rejected. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
-- [ ] New rooms and new matches allow at most15 players. Existing running matches, including historical larger rosters, remain readable, replayable and finishable; existing members can leave. Oversized legacy waiting rooms admit no new player beyond15 and cannot start a new oversized match. They show a clear15-player compatibility notice and retain Leave. No existing room, player, match or historical result is deleted or forcibly evicted. (evidence: Operator approved15-player cap30October2026. Compatibility implementation and tests pending.)
+- [ ] Given a player creates a room, when they set a maximum capacity from 2 through 10, then the room stores and displays that limit. Values below 2 or above 10 are rejected. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
+- [ ] New rooms and new matches allow at most10 players. Existing running matches, including historical larger rosters, remain readable, replayable and finishable; existing members can leave. Oversized legacy waiting/countdown rooms admit no additional player above10 and cannot start a new oversized match. They show a clear10-player compatibility notice and retain Leave. No existing room, player, match or historical result is deleted, and membership/readiness deadlines never forcibly evict members merely to fit the new cap. Legacy rooms with at most10 players may start an allowed match using safe effective capacity. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 
 
 ## TEST-CONNECTIONRECOVERY
@@ -355,22 +355,22 @@ Given the configured final round ends, when players have different total scores,
 
 ### TEST-FIRSTCATEGORY-004
 
-Given a new game with 2-15 players, when the game indexes the start roster from 1 through N and draws a random integer from 1 through N inclusive, then the player with that index becomes anchor; when that player chooses a category, the first round uses the chosen category and its background.
+Given a new game with 2-10 players, when the game indexes the start roster from 1 through N and draws a random integer from 1 through N inclusive, then the player with that index becomes anchor; when that player chooses a category, the first round uses the chosen category and its background.
 
 **Acceptance Criteria:**
-- [ ] Given a new game with 2-15 players, when the game indexes the start roster from 1 through N and draws a random integer from 1 through N inclusive, then the player with that index becomes anchor; when that player chooses a category, the first round uses the chosen category and its background. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Given a new game with 2-10 players, when the game indexes the start roster from 1 through N and draws a random integer from 1 through N inclusive, then the player with that index becomes anchor; when that player chooses a category, the first round uses the chosen category and its background. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 
 
 ## TEST-FREETIEROPERATION
 
 ### TEST-FREETIEROPERATION-121
 
-Assert recoverable quota rejection with canonical retry and no paid fallback; verify one15-player/25-observer target against actual approved Free-tier resources in Phase7.
+Assert recoverable quota rejection with canonical retry and no paid fallback; verify one10-player/25-observer target against actual approved Free-tier resources in Phase7.
 
 **Acceptance Criteria:**
-- [ ] Assert recoverable quota rejection with canonical retry and no paid fallback; verify one15-player/25-observer target against actual approved Free-tier resources in Phase7. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Assert recoverable quota rejection with canonical retry and no paid fallback; verify one10-player/25-observer target against actual approved Free-tier resources in Phase7. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 - [ ] The deployment must remain on free tiers: Vercel Hobby and Supabase Free. Do not enable paid add-ons, metered upgrades, or paid external services. The product is personal and non-commercial while using Vercel Hobby. Current Supabase Free constraints include a 500 MB database, 200 concurrent Realtime connections, 100 Realtime messages per second, 2 million Realtime messages per month, and automatic pause after one week of inactivity. Treat these as capacity limits and provide graceful handling when service quotas are reached. (evidence: Local implementation/fixtures may cover part of this obligation; Phase7 operational completion is not claimed.)
-- [ ] Quota behavior and initial load target: Initial supported target is one full 15-player room plus up to 25 observers. Quota rejection returns a recoverable `SERVICE_LIMIT`, preserves the last committed state, and allows retry with the same command ID; no paid fallback or non-idempotent automatic retry. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Quota behavior and initial load target: Initial supported target is one full 10-player room plus up to 25 observers. Quota rejection returns a recoverable `SERVICE_LIMIT`, preserves the last committed state, and allows retry with the same command ID; no paid fallback or non-idempotent automatic retry. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 
 
 ## TEST-FREETIERQUOTAHANDLING
@@ -580,10 +580,10 @@ Given an actor is not authorized to perform moderation or catalog activation, wh
 
 ### TEST-MULTIPLAYERINTEGRATION-134
 
-Exercise the real identity/room/lobby/match/PostgreSQL services in complete eight-round games for every integer player count2..15, using disposable infrastructure.
+Exercise the real identity/room/lobby/match/PostgreSQL services in complete eight-round games for every integer player count2..10, using disposable infrastructure.
 
 **Acceptance Criteria:**
-- [ ] Run14 complete games with119 player participations and952 accepted round solves; every game reaches shared final standings. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Run9 complete games with54 player participations and432 accepted round solves; every game reaches shared final standings. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 - [x] Exercise all hint/scoring stages, simultaneous conflicts/retries, roster/anchor transitions and exactly-once profile awards. Keep deterministic clocks/randomness; preserve all assertions under bounded fixture wall-clock timeouts. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
 - [x] Use a disposable loopback-only database, apply every migration and remove owned containers/fixtures in finally without touching the running game database. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
 - [x] No response and no solver: A missing answer counts as unsolved and advances to the next hint. After Hint 3 deadline the round reveals and awards zero to remaining players. If nobody solves, choose the next category uniformly from the six configured categories. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
@@ -661,10 +661,10 @@ Verify the documented UI behavior: No solver advances without a human chooser.
 
 ### TEST-OBSERVERPERMISSIONS-118
 
-Fill25 observer seats, bind inviter perspective, promote FIFO before lock and reject all observer state/scoring writes; preserve40-member audiences.
+Fill25 observer seats, bind inviter perspective, promote FIFO before lock and reject all observer state/scoring writes; preserve35-member audiences.
 
 **Acceptance Criteria:**
-- [ ] Fill25 observer seats, bind inviter perspective, promote FIFO before lock and reject all observer state/scoring writes; preserve40-member audiences. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Fill25 observer seats, bind inviter perspective, promote FIFO before lock and reject all observer state/scoring writes; preserve35-member audiences. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 - [x] An observer session is read-only, limited to 25 observers per room, and is bound to the player who invited the observer. Signed links carry inviter context; a manual room-code observer selects an active inviter from the roster. Observer queue order is transactional, with stable profile ID as tie-break. The service streams the same player-authorized game view that the inviter’s client receives, including updates as the inviter’s view changes, while rejecting guesses, category choices, and other game-affecting commands from the observer. Observers do not count toward player capacity or scoring. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
 - [x] Observer behavior: Maximum 25 observers per room. Signed links bind the inviter. Manual room-code observers select an active player as inviter. Observer arrival order is assigned transactionally; ties use stable profile ID. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
 
@@ -713,10 +713,10 @@ Given a phone-sized viewport in portrait or landscape, when a player enters an a
 
 ### TEST-PLAYERLIMIT-002
 
-Given a room has reached its configured player capacity from 2 through 15, when another player attempts to join, then the game rejects the additional player without changing existing room state. This is true for any configured capacity, including 2, 8, and 15.
+Given a room has reached its configured player capacity from 2 through 10, when another player attempts to join, then the game rejects the additional player without changing existing room state. This is true for any configured capacity, including 2, 8, and 10.
 
 **Acceptance Criteria:**
-- [ ] Given a room has reached its configured player capacity from 2 through 15, when another player attempts to join, then the game rejects the additional player without changing existing room state. This is true for any configured capacity, including 2, 8, and 15. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Given a room has reached its configured player capacity from 2 through 10, when another player attempts to join, then the game rejects the additional player without changing existing room state. This is true for any configured capacity, including 2, 8, and 10. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 
 
 ## TEST-POSTGRESPERSISTENCE
@@ -881,7 +881,7 @@ Test valid/invalid/expired eight-character codes,10-per-minute attempts, atomic 
 
 **Acceptance Criteria:**
 - [x] Test valid/invalid/expired eight-character codes,10-per-minute attempts, atomic final-slot admission, empty-room expiry and generic not-found privacy. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
-- [ ] Room codes identify the intended active room and reject invalid or expired codes. Each room stores a configured capacity from 2 through 15. Room-code joins and deep-link joins use the same authoritative slot check as lobby browsing and quick match. When full, a valid invite permits the player to request observer mode instead of a player slot. Before countdown, promote the oldest observer into the last player position when a player leaves a full room; break equal observer-arrival times by stable profile ID. Use an eight-character Crockford Base32 code, valid while the room is active and expired on close; close empty rooms after 30 minutes and limit invalid-code attempts to 10 per minute per session. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Room codes identify the intended active room and reject invalid or expired codes. Each room stores a configured capacity from 2 through 10. Room-code joins and deep-link joins use the same authoritative slot check as lobby browsing and quick match. When full, a valid invite permits the player to request observer mode instead of a player slot. Before countdown, promote the oldest observer into the last player position when a player leaves a full room; break equal observer-arrival times by stable profile ID. Use an eight-character Crockford Base32 code, valid while the room is active and expired on close; close empty rooms after 30 minutes and limit invalid-code attempts to 10 per minute per session. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 - [x] Room code, reconnect, creator departure: Use an eight-character Crockford Base32 code. Codes remain valid while the room is active and expire on close; empty rooms close after 30 minutes. Reconnect retains membership for a two-minute grace interval. Creator departure grants no special authority; remaining players retain control. Invalid/expired codes return the same generic not-found response; limit code attempts to 10 per minute per session. (evidence: docs/phase6_execution.md; docs/admin_acl_review_receipt.json; docs/testing.md)
 
 
@@ -902,17 +902,17 @@ Given a player is in a room, when they share its room code or deep link, then an
 
 ### TEST-ROOMJOINING-001
 
-Given a valid room code and 2-15 players on separate devices, when each joins, then every joined player appears in the same room with their selected icon.
+Given a valid room code and 2-10 players on separate devices, when each joins, then every joined player appears in the same room with their selected icon.
 
 **Acceptance Criteria:**
-- [ ] Given a valid room code and 2-15 players on separate devices, when each joins, then every joined player appears in the same room with their selected icon. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Given a valid room code and 2-10 players on separate devices, when each joins, then every joined player appears in the same room with their selected icon. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 
 
 ## TEST-ROOMSYNC
 
 ### TEST-ROOMSYNC-139
 
-Run repeatable UI integration against an explicitly selected actual database-backed runtime with real private WebSockets and no HTTP fixtures, plus focused concurrency, lifecycle, scheduler and negative authorization regressions. Exercise2 through15 players and an observer, retain evidence and distinguish local runtime proof from hosted deployment.
+Run repeatable UI integration against an explicitly selected actual database-backed runtime with real private WebSockets and no HTTP fixtures, plus focused concurrency, lifecycle, scheduler and negative authorization regressions. Exercise2 through10 players and an observer, retain evidence and distinguish local runtime proof from hosted deployment.
 
 **Acceptance Criteria:**
 - [x] Actual private WebSocket subscriptions deliver only event/aggregate/version metadata to authenticated per-profile audiences; anonymous, cross-profile subscriptions and client publication are denied. (evidence: docs/evidence/room-sync/live-ui-final.log; docs/evidence/room-sync/live-ui-observations.json; docs/evidence/room-sync/runtime-health.json; docs/evidence/room-sync/auth-callback-green.log; docs/evidence/room-sync/lease-contract.log; docs/evidence/room-sync/unit-regression-final.log; tests/browser/live-player-counts.integration.spec.ts (matrix pending))
@@ -921,7 +921,7 @@ Run repeatable UI integration against an explicitly selected actual database-bac
 - [x] The temporary HTTPS gateway serves app and Realtime paths while rejecting tenant management paths; private credentials and internal ports remain private. Cleanup acts only on its captured lease generation and owned resource identities. A separate-broker harness must own a separate strict-TLS game database/outbox; partial startup or unconfirmed cleanup preserves recovery identities and blocks replacement. (evidence: docs/evidence/room-sync/live-ui-final.log; docs/evidence/room-sync/live-ui-observations.json; docs/evidence/room-sync/runtime-health.json; docs/evidence/room-sync/auth-callback-green.log; docs/evidence/room-sync/lease-contract.log; docs/evidence/room-sync/unit-regression-final.log; tests/browser/live-player-counts.integration.spec.ts (matrix pending))
 - [x] Focus, visibility and online recovery trigger authorized reads; concurrent reads coalesce one follow-up, older responses cannot lose newer notifications, and unmount/account changes prevent obsolete subscriptions after deferred authentication. Connected game/social safety reads use15seconds and disconnected recovery uses1second; cadence changes preserve in-flight/coalesced reads and independent display clocks. Presence responses are fully consumed before clearing canonical retries and refreshing; a body-read failure retains the exact retry command. (evidence: docs/evidence/room-sync/live-ui-final.log; docs/evidence/room-sync/live-ui-observations.json; docs/evidence/room-sync/runtime-health.json; docs/evidence/room-sync/auth-callback-green.log; docs/evidence/room-sync/lease-contract.log; docs/evidence/room-sync/unit-regression-final.log; tests/browser/live-player-counts.integration.spec.ts (matrix pending))
 - [x] Real UI integration proves token renewal beyond the original120-second expiry and actual WebSocket close/reconnect followed by another push-driven game transition. (evidence: docs/evidence/room-sync/live-ui-final.log; docs/evidence/room-sync/live-ui-observations.json; docs/evidence/room-sync/runtime-health.json; docs/evidence/room-sync/auth-callback-green.log; docs/evidence/room-sync/lease-contract.log; docs/evidence/room-sync/unit-regression-final.log; tests/browser/live-player-counts.integration.spec.ts (matrix pending))
-- [ ] Repeatable browser integration plays real eight-round games at every player count2 through15, with UI readiness/categories/every answer and identical final rankings, using a separately owned TLS game database and private Realtime outbox. At most two UI answers are submitted simultaneously; local results do not establish public-tunnel capacity. Cleanup is truthful and bounded. (evidence: Changed release scope30October2026; pending fresh cap15 validation and independent review. Prior criterion/evidence retained in docs/evidence/release15/qbrain-before.json.)
+- [ ] Repeatable browser integration plays real eight-round games at every player count2 through10, with UI readiness/categories/every answer and identical final rankings, using a separately owned TLS game database and private Realtime outbox. At most two UI answers are submitted simultaneously; local results do not establish public-tunnel capacity. Cleanup is truthful and bounded. (evidence: Changed current scope31October2026 to cap10; pending fresh exact-source validation and independent Cline Beam High review. Prior full criterion/evidence preserved in docs/evidence/release10/qbrain-before.json.)
 
 
 ## TEST-ROUNDSUMMARY
@@ -938,11 +938,11 @@ Given a round ends, when the summary appears, then it ranks all players by curre
 
 ### TEST-SCHEMAPROVISIONING-123
 
-Verify fresh/versioned migrations and repeatable credential-redacted provisioning with separated Preview/Production settings; actual provisioning entry point and hosted checks remain Phase7.
+Verify fresh/versioned migrations and repeatable credential-redacted provisioning with separated settings for wordpairs logical staging and wordpairs-j9jf production on their isolated Vercel production targets, with unsafe feature previews disabled until separately and safely bound to non-production resources; actual provisioning entry point and hosted checks remain Phase7.
 
 **Acceptance Criteria:**
-- [ ] Verify fresh/versioned migrations and repeatable credential-redacted provisioning with separated Preview/Production settings; actual provisioning entry point and hosted checks remain Phase7. (evidence: Verification contract recorded; local partial evidence retained, Phase7 completion not claimed.)
-- [ ] Provide a manually invoked, repeatable provisioning script using the Supabase and Vercel CLIs. It must create or link the projects, apply version-controlled database migrations, and set required Vercel environment variables for Preview and Production. The script must accept authenticated credentials from the operator’s environment, never commit or print secret values, and avoid configuring paid resources. (evidence: Local implementation/fixtures may cover part of this obligation; Phase7 operational completion is not claimed.)
+- [ ] Verify fresh/versioned migrations and repeatable credential-redacted provisioning with separated settings for wordpairs logical staging and wordpairs-j9jf production on their isolated Vercel production targets, with unsafe feature previews disabled until separately and safely bound to non-production resources; actual provisioning entry point and hosted checks remain Phase7. (evidence: Verification contract recorded; local partial evidence retained, Phase7 completion not claimed.)
+- [ ] Provide a manually invoked, repeatable provisioning script using the Supabase and Vercel CLIs. It must create or link the projects, apply version-controlled database migrations, and set required Vercel environment variables for wordpairs logical staging and wordpairs-j9jf production, each on its own isolated Vercel production target with unsafe feature previews disabled until separately and safely bound to non-production resources. The script must accept authenticated credentials from the operator’s environment, never commit or print secret values, and avoid configuring paid resources. (evidence: Local implementation/fixtures may cover part of this obligation; Phase7 operational completion is not claimed.)
 - [ ] Deadline scheduler: Store versioned deadline jobs in Postgres and process due jobs using Supabase Cron/`pg_cron` at one-second cadence; each job calls a transactional database function, with stale-version and duplicate delivery as no-ops. This is a TR technical choice; verify current Free-plan capability at Phase 7 deployment entry after coding. (evidence: Requirement imported; operational portions remain unverified until the documented Phase7 check.)
 - [ ] Given the planner is supplied recorded hosted history of core 001 through 011 followed by the hosted scheduler and private realtime migrations, it proposes later core extensions in order; changed, out-of-order, or unknown longer history is rejected before applying any migration.
 
