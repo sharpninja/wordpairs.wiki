@@ -1,7 +1,7 @@
 # Wordpairs
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/readme/wordpairs-desktop-perspective.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/sharpninja/wordpairs/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/images/readme/wordpairs-desktop-perspective.png">
   <img src="https://raw.githubusercontent.com/sharpninja/wordpairs/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/images/readme/wordpairs-slideshow.gif" alt="Wordpairs gameplay on a phone and desktop, showing hints, answer entry and player scores." width="1200">
 </picture>
 
