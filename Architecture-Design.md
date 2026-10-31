@@ -126,7 +126,7 @@ The command path validates the command key, locks/reloads the aggregate in one t
 
 Vercel hosts the web application selected by the architecture decision record; the selected v2.6 stack is Next.js/TypeScript, recorded in the Phase 0-approved ADR. Supabase Postgres is the durable source of truth; Supabase Realtime transports committed allowlisted outbox events. Domain code stays inside the application modules. A deadline scheduler is accessed through a port and must use a supported free-tier mechanism with durable, idempotent callbacks; a serverless process or browser timer is never treated as the authority. Build and release pipelines validate tests and the commit-matched SWBOM per the technical requirements.
 
-`wordpairs` is logical staging and `wordpairs-j9jf` is production. Each uses its own Vercel production target, stable domain and Supabase database. The same reviewed source must pass staging before production; Git integration must not skip this order. Earlier single-project Preview proposals are historical. The detailed mapping and migration/scheduler checks are in [hosting execution](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/hosting_execution.md).
+`wordpairs` is logical staging and `wordpairs-j9jf` is production. Each uses its own Vercel production target, stable domain and Supabase database. The same reviewed source must pass staging before production; Git integration must not skip this order. Earlier single-project Preview proposals are historical. The detailed mapping and migration/scheduler checks are in [hosting execution](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/hosting_execution.md).
 
 ## Open decisions preserved
 

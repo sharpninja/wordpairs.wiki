@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/readme/wordpairs-desktop-perspective.png">
-  <img src="https://raw.githubusercontent.com/sharpninja/wordpairs/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/images/readme/wordpairs-slideshow.gif" alt="Wordpairs gameplay on a phone and desktop, showing hints, answer entry and player scores." width="1200">
+  <img src="https://raw.githubusercontent.com/sharpninja/wordpairs/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/images/readme/wordpairs-slideshow.gif" alt="Wordpairs gameplay on a phone and desktop, showing hints, answer entry and player scores." width="1200">
 </picture>
 
 Actual game UI with demonstration players. Slides alternate every seven seconds.
 
-[Phone view](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/images/readme/wordpairs-phone-perspective.png) · [Desktop view](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/images/readme/wordpairs-desktop-perspective.png) · [Capture details](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/images/readme/capture-receipt.json)
+[Phone view](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/images/readme/wordpairs-phone-perspective.png) · [Desktop view](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/images/readme/wordpairs-desktop-perspective.png) · [Capture details](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/images/readme/capture-receipt.json)
 
 Every category has cel-shaded comic backgrounds in **9:16 for phones** and **16:9 for desktop**, displayed behind a frosted translucent game surface. [View all twelve backgrounds and their design](https://github.com/sharpninja/wordpairs/wiki/Category-Artwork).
 
@@ -29,7 +29,7 @@ The application uses Next.js 16.4.3, React 19.3.1 and TypeScript 6.0.3, pinned i
 
 The [testing guide](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence) lists unit, PostgreSQL, multiplayer, administration, Realtime and browser commands and their evidence boundaries. The administration candidate passed 502 unit/contract tests, 66 PostgreSQL tests and 31 browser journeys, plus the production build. Its [independent hostile review](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/admin_acl_review_receipt.json) approved the recorded [189-file snapshot](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/admin_acl_review_manifest.json) at 99/100 for accuracy and completeness with no unresolved findings. This documentation refresh follows that snapshot and does not relabel it as a review of later bytes.
 
-The [wiki manifest](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/wiki.yaml) indexes current guides and historical execution records. MCP trust and logging were restored by registering this repository and correcting the service configuration file's ACL mask. The [maintenance receipt](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/maintenance_receipt.json) records the recovery, triage reports and requirements-export outcome.
+The [wiki manifest](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/wiki.yaml) indexes current guides and historical execution records. MCP trust and logging were restored by registering this repository and correcting the service configuration file's ACL mask. The [maintenance receipt](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/maintenance_receipt.json) records the recovery, triage reports and requirements-export outcome.
 
 ## Administration and installation
 
@@ -69,7 +69,7 @@ The game is intended to use GNU GPL version 2 only (`GPL-2.0-only`). See [`LICEN
 
 ## Deployment target
 
-The application deploys from `sharpninja/wordpairs` to two existing Vercel projects: `wordpairs` is logical staging and `wordpairs-j9jf` is production. Both use Vercel's production target with separate Supabase databases and secrets. Verify the same reviewed commit in staging before production; prevent automatic Git builds from bypassing that sequence. See [hosting execution](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/docs/hosting_execution.md) and [the current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan).
+The application deploys from `sharpninja/wordpairs` to two existing Vercel projects: `wordpairs` is logical staging and `wordpairs-j9jf` is production. Both use Vercel's production target with separate Supabase databases and secrets. Verify the same reviewed commit in staging before production; prevent automatic Git builds from bypassing that sequence. See [hosting execution](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/hosting_execution.md) and [the current completion plan](https://github.com/sharpninja/wordpairs/wiki/Release15-Completion-Plan).
 
 ## Live multiplayer runtime
 

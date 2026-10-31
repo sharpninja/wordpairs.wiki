@@ -64,7 +64,7 @@ If link creation fails or returns no link, no new link is shown or copied, no
 copy-success confirmation is announced, and an accessible error is shown.
 
 The automated cases are in
-[`invitation-copy.phase2.spec.ts`](https://github.com/sharpninja/wordpairs/blob/56e3beff377ae19d9ea719da216c1aac723dbfbd/tests/browser/invitation-copy.phase2.spec.ts).
+[`invitation-copy.phase2.spec.ts`](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/tests/browser/invitation-copy.phase2.spec.ts).
 They use the real rendered room screen with synthetic network responses; success,
 text-only clipboard support and denial are isolated fixtures, while a separate
 Chromium case writes and reads the actual browser clipboard. The mock gate also
