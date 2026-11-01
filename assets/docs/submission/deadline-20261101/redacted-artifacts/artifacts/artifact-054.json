@@ -55,7 +55,7 @@
       }
     },
     "model": "reflection/beam-free",
-    "sourceSha256": "042a030f0bbf56f7e4641681def62598f53cbcd8",
+    "sourceSha256": "a33a197ef947550a4ec4b1f75baee20d8b702aa6",
     "dataPath": "[HOME]/github/WordGame/.mcpServer/wordpairs-local/private-hv/20261031T181236-release10-source-round7/data",
     "launchPins": [
       {

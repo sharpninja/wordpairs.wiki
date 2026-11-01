@@ -2,7 +2,7 @@
 
 The operator stopped product release work on November 1, 2026. The recurring progress timer was deleted. Only subsequent documentation publication and wrap-up were authorized. This public handoff is a bounded extract; the private original is retained unchanged.
 
-Published application base: `f7483eb5db3528914b5ce92339ec8ffdc6061ef7`. Game source used for the full local chain: `042a030f0bbf56f7e4641681def62598f53cbcd8`. The later source successor changes the operational schema planner and documentation, not application UI. Historical wiki base: `d6ee2357bd7238bf252cc41f80c3e3141ef763d5`.
+Published application base: `f41edb922ee34e82cef1b24b142f4e5e57d100fe`. Game source used for the full local chain: `a33a197ef947550a4ec4b1f75baee20d8b702aa6`. The later source successor changes the operational schema planner and documentation, not application UI. Historical wiki base: `114ff231ee87a1f825ee57ed99546a021841f29c`.
 
 The intended release is guest-only public play for 2 through 10 players, eight rounds, 25 observers, with a separate owner-only GitHub admin PWA. Local test evidence and the rejected/partial review receipts remain qualified in the [deadline report](report.md) and [supporting evidence](evidence-index.md).
 

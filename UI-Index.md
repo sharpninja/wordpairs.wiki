@@ -77,4 +77,4 @@ Documentation uses ISO/IEC/IEEE29119-3:2021 as a reference and Gherkin without a
 
 Release verification outside this design-derived58-case set: [TEST-CONTESTREADINESS-147](https://github.com/sharpninja/wordpairs/wiki/Contest-Readiness), mapped to `TR-CONTEST-READINESS-041#CONTEST-01..05`. All10contest entries remain unsatisfied.
 
-Recurring documentation verification: `TR-DOCS-WIKIPUBLISH-042#WIKI-01..03` and `TEST-WIKIPUBLISH-148` cover authoritative export, GitHub wiki push/readback, transformed links and retained private-safe HV evidence. [Publication receipt](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/submission/wiki-publication.json).
+Recurring documentation verification: `TR-DOCS-WIKIPUBLISH-042#WIKI-01..03` and `TEST-WIKIPUBLISH-148` cover authoritative export, GitHub wiki push/readback, transformed links and retained private-safe HV evidence. [Publication receipt](https://github.com/sharpninja/wordpairs/blob/a33a197ef947550a4ec4b1f75baee20d8b702aa6/docs/submission/wiki-publication.json).

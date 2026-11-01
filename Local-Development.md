@@ -89,7 +89,7 @@ The current admin worker is scoped to `/admin` and must not cache private pages 
 | `tests` | Contract, application, architecture, database and browser verification |
 | `public`, `third_party` | Category assets and preserved upstream notices |
 
-See [testing](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence) for validation commands and [the wiki manifest](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/wiki.yaml) for the documentation index.
+See [testing](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence) for validation commands and [the wiki manifest](https://github.com/sharpninja/wordpairs/blob/a33a197ef947550a4ec4b1f75baee20d8b702aa6/docs/wiki.yaml) for the documentation index.
 
 ## Local private Realtime and independent progression
 
@@ -122,5 +122,5 @@ Verify `/play`, private `/api/realtime`, actual channel subscription, the worker
 
 For repeatable real UI testing without ngrok, use `scripts/run-local-ui-integration.ps1` after building. It creates owned disposable TLS PostgreSQL containers on bounded volatile test storage, applies migrations, verifies the exact application URL over TLS, and serves private loopback HTTPS. Never pair separate brokers with the same game database: competing publishers share its global outbox and can acknowledge notifications delivered to the wrong broker. The runner owns and removes its generated database and services; the original game database survives. See [testing](https://github.com/sharpninja/wordpairs/wiki/Testing-and-Evidence#disposable-loopback-https-ui-harness) for prerequisites, bounds and evidence qualifications.
 
-Select the approved full matrix explicitly with `-PlayerCounts '2,3,4,5,6,7,8,9,10'`: 9 games, 54 player participations and 432 accepted round solves. Use `-StrictPush` separately for the two-player/observer no-periodic-read journey. Every run needs its own retained reports; a subset or old dirty-build result is not evidence for the full changed release. Hosted targets remain the two isolated production-target projects in [hosting execution](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/docs/hosting_execution.md), not a single project's Preview environment.
+Select the approved full matrix explicitly with `-PlayerCounts '2,3,4,5,6,7,8,9,10'`: 9 games, 54 player participations and 432 accepted round solves. Use `-StrictPush` separately for the two-player/observer no-periodic-read journey. Every run needs its own retained reports; a subset or old dirty-build result is not evidence for the full changed release. Hosted targets remain the two isolated production-target projects in [hosting execution](https://github.com/sharpninja/wordpairs/blob/a33a197ef947550a4ec4b1f75baee20d8b702aa6/docs/hosting_execution.md), not a single project's Preview environment.
 

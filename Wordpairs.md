@@ -1,13 +1,13 @@
 # Wordpairs
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/sharpninja/wordpairs/b0f5a5c30b4b1e128d35d3a50e769ab2246bbc70/docs/images/readme/wordpairs-desktop-perspective.png">
-  <img src="https://raw.githubusercontent.com/sharpninja/wordpairs/b0f5a5c30b4b1e128d35d3a50e769ab2246bbc70/docs/images/readme/wordpairs-slideshow.gif" alt="Wordpairs gameplay on a phone and desktop, showing hints, answer entry and player scores." width="1200">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/sharpninja/wordpairs/0efab7e3103dc457690a5943283cd6a6e5a384c7/docs/images/readme/wordpairs-desktop-perspective.png">
+  <img src="https://raw.githubusercontent.com/sharpninja/wordpairs/0efab7e3103dc457690a5943283cd6a6e5a384c7/docs/images/readme/wordpairs-slideshow.gif" alt="Wordpairs gameplay on a phone and desktop, showing hints, answer entry and player scores." width="1200">
 </picture>
 
 Actual game UI with demonstration players. Slides alternate every seven seconds.
 
-[Phone view](https://raw.githubusercontent.com/sharpninja/wordpairs/b0f5a5c30b4b1e128d35d3a50e769ab2246bbc70/docs/images/readme/wordpairs-phone-perspective.png) · [Desktop view](https://raw.githubusercontent.com/sharpninja/wordpairs/b0f5a5c30b4b1e128d35d3a50e769ab2246bbc70/docs/images/readme/wordpairs-desktop-perspective.png) · [Capture details](https://github.com/sharpninja/wordpairs/blob/b0f5a5c30b4b1e128d35d3a50e769ab2246bbc70/docs/images/readme/capture-receipt.json)
+[Phone view](https://raw.githubusercontent.com/sharpninja/wordpairs/0efab7e3103dc457690a5943283cd6a6e5a384c7/docs/images/readme/wordpairs-phone-perspective.png) · [Desktop view](https://raw.githubusercontent.com/sharpninja/wordpairs/0efab7e3103dc457690a5943283cd6a6e5a384c7/docs/images/readme/wordpairs-desktop-perspective.png) · [Capture details](https://github.com/sharpninja/wordpairs/blob/0efab7e3103dc457690a5943283cd6a6e5a384c7/docs/images/readme/capture-receipt.json)
 
 Every category has cel-shaded comic backgrounds in **9:16 for phones** and **16:9 for desktop**, displayed behind a frosted translucent game surface. [View all twelve backgrounds and their design](Category-Artwork).
 
@@ -71,7 +71,7 @@ The game is intended to use GNU GPL version 2 only (`GPL-2.0-only`). See [`LICEN
 
 ## Deployment target
 
-The application deploys from `sharpninja/wordpairs` to two existing Vercel projects: `wordpairs` is logical staging and `wordpairs-j9jf` is production. Both use Vercel's production target with separate Supabase databases and secrets. Verify the same reviewed commit in staging before production; prevent automatic Git builds from bypassing that sequence. See [hosting execution](https://github.com/sharpninja/wordpairs/blob/b0f5a5c30b4b1e128d35d3a50e769ab2246bbc70/docs/hosting_execution.md) and [the current completion plan](Release15-Completion-Plan).
+The application deploys from `sharpninja/wordpairs` to two existing Vercel projects: `wordpairs` is logical staging and `wordpairs-j9jf` is production. Both use Vercel's production target with separate Supabase databases and secrets. Verify the same reviewed commit in staging before production; prevent automatic Git builds from bypassing that sequence. See [hosting execution](https://github.com/sharpninja/wordpairs/blob/0efab7e3103dc457690a5943283cd6a6e5a384c7/docs/hosting_execution.md) and [the current completion plan](Release15-Completion-Plan).
 
 ## Live multiplayer runtime
 

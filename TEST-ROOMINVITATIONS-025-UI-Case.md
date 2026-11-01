@@ -6,7 +6,7 @@ Linked specification for the matching authoritative QBrain TEST record. Persiste
 | --- | --- |
 | Objective | Verify AC-25: Room invitations. |
 | QBrain reference/scope | `TEST-ROOMINVITATIONS-025`; Word Pairs / `PROD-WORDPAIRS`; workspace `<home>/github/WordGame/.mcpServer/wordpairs`; layer `layer-1` |
-| Source revision | Original designs at `3273c121de6517aec34503d8c769b0159e9e52df`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
+| Source revision | Original designs at `435be05abac5310172cfb9a9290c9d7ea0d1cbde`; exact dirty prose/decision hashes in [sources.json](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/testing/ui/sources.json). New UI-DEC decisions derive from the operator instruction to fill gaps. |
 | Source links | [word_association_room_creation.svg](https://raw.githubusercontent.com/wiki/sharpninja/wordpairs/assets/docs/word_association_room_creation.svg) |
 | Frame/element identifiers | ROOM-FLOW, ROOM-NODE-C, ROOM-NODE-G, ROOM-TRANS-C-D, ROOM-TRANS-B-G, ROOM-TRANS-G-D, MSG-M01, MSG-M02, SCREEN-JOIN, STATE-JOIN-01, STATE-JOIN-02, STATE-JOIN-03, STATE-JOIN-04, STATE-JOIN-05; exact SVG anchors are listed in [coverage.md](https://github.com/sharpninja/wordpairs/wiki/UI-Coverage) |
 | FR/TR → specific AC references | `FR-LOBBYDISCOVERY-019#AC-25`; `FR-LOBBYLIFECYCLE-003#AC-25`; `FR-ROOMACCESS-001#AC-25` |
@@ -64,7 +64,7 @@ If link creation fails or returns no link, no new link is shown or copied, no
 copy-success confirmation is announced, and an accessible error is shown.
 
 The automated cases are in
-[`invitation-copy.phase2.spec.ts`](https://github.com/sharpninja/wordpairs/blob/042a030f0bbf56f7e4641681def62598f53cbcd8/tests/browser/invitation-copy.phase2.spec.ts).
+[`invitation-copy.phase2.spec.ts`](https://github.com/sharpninja/wordpairs/blob/a33a197ef947550a4ec4b1f75baee20d8b702aa6/tests/browser/invitation-copy.phase2.spec.ts).
 They use the real rendered room screen with synthetic network responses; success,
 text-only clipboard support and denial are isolated fixtures, while a separate
 Chromium case writes and reads the actual browser clipboard. The mock gate also

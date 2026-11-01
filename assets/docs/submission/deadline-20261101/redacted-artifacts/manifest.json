@@ -148,7 +148,7 @@
           "bytes": 7865
         }
       ],
-      "redactedSha256": "276BD1BDFF883C62D5AB9F16C996E29921C1856F949C1E12E20A72EE192CAD97",
+      "redactedSha256": "64E4E7F7529715B9CEC1EA301E2E6B0D97C41DB305FC814B7B377D94AB7A20F7",
       "redactedBytes": 7555,
       "originalRecords": 2,
       "blankLines": 0,
@@ -231,8 +231,8 @@
           "bytes": 486379
         }
       ],
-      "redactedSha256": "AF74220DB37F1E2EEC85454DD932059D1B3296E41BD1A76B9C0CBD3F9510BA79",
-      "redactedBytes": 332464,
+      "redactedSha256": "EC06347B1AFAF43428333EDC6340A6334C7430A755DA4E67EE57D3C3522DD7A6",
+      "redactedBytes": 332471,
       "originalRecords": 308,
       "blankLines": 0,
       "publishedRecords": 308,
@@ -256,8 +256,8 @@
           "bytes": 1843518
         }
       ],
-      "redactedSha256": "2AE55AD4BC1E10F45677CD050D7A0887BB37532A674DD2E632E53FF746A16C7A",
-      "redactedBytes": 1364551,
+      "redactedSha256": "134731E10F2E3F4F537D75FB5E8F68449AD522CB9FC8685F7BEA54DD270CE78B",
+      "redactedBytes": 1365284,
       "originalRecords": 1127,
       "blankLines": 0,
       "publishedRecords": 1127,
@@ -381,8 +381,8 @@
           "bytes": 3368140
         }
       ],
-      "redactedSha256": "1136DC01590000C9C024040052FAB1D51E73D81618FACDEB6B497147B72ACE55",
-      "redactedBytes": 2605346,
+      "redactedSha256": "51931AB86B82282C2F0A3EA8A39D72343C12CE0BF9CEEA7FD5BE12F9B41C5704",
+      "redactedBytes": 2607046,
       "originalRecords": 2156,
       "blankLines": 0,
       "publishedRecords": 2156,
@@ -506,7 +506,7 @@
           "bytes": 14459
         }
       ],
-      "redactedSha256": "6A5BEB0693847666FEB01E145DC426B73B2B9E6285555B00A33B200A80329EAE",
+      "redactedSha256": "D67954653DFAFD57D9DB47BB44C09C0D85A537BF8A77CCE656DE2FFCD19412FE",
       "redactedBytes": 13993,
       "originalRecords": 3,
       "blankLines": 0,
@@ -531,7 +531,7 @@
           "bytes": 257095
         }
       ],
-      "redactedSha256": "C8FB2FD5406D1B4014DCBFD0E448BD6A5224E3B4D871E62BA8017CC774B595D5",
+      "redactedSha256": "C662EEBD49133E11720AB84B45CBC16D163D257754957CEA83E6EB7EEB490EB6",
       "redactedBytes": 232564,
       "originalRecords": 1,
       "blankLines": 0,
@@ -736,8 +736,8 @@
           "bytes": 2902335
         }
       ],
-      "redactedSha256": "4FDEDAD47EA9DE0724114722CA3DB890FA8DA9DEF7C783819348E254DFEC4A2B",
-      "redactedBytes": 1664082,
+      "redactedSha256": "3A9CDF282DADB36EED97D8DA15A3C6E413EADF86F16AB3BD38C2A10331628748",
+      "redactedBytes": 1665018,
       "originalRecords": 1506,
       "blankLines": 0,
       "publishedRecords": 1506,
@@ -818,8 +818,8 @@
           "bytes": 573186
         }
       ],
-      "redactedSha256": "AF79686595C03945BE6469801E631D6BD42D42403ED6F8AD3A5D2DB06DF8DCA4",
-      "redactedBytes": 354986,
+      "redactedSha256": "BEBCADC83E6848789398C224296A30D47CEC33B05C6F011991EE6A355F91CAC7",
+      "redactedBytes": 354993,
       "originalRecords": 298,
       "blankLines": 0,
       "publishedRecords": 298,
@@ -868,7 +868,7 @@
           "bytes": 953037
         }
       ],
-      "redactedSha256": "BA4139EB5C0CE56F25E15968BBBD2BD369A23B29C2F2DA7339694EF27B7347F3",
+      "redactedSha256": "F85B6877528E53821BF61773F67AF179F6B254C15C71C0F76008A8BC2CA97F74",
       "redactedBytes": 533696,
       "originalRecords": 574,
       "blankLines": 0,
@@ -918,7 +918,7 @@
           "bytes": 687552
         }
       ],
-      "redactedSha256": "4F05AD7ADE8AC99DCDED78541A8DC51A3EEA7B7C018CF6CAB023DAFB1D0746A3",
+      "redactedSha256": "AD06B74464C728E64E5AFFEB843BE48D5C40EBF3CDB2B9468029F04CF3EE0CF6",
       "redactedBytes": 684301,
       "originalRecords": 1,
       "blankLines": 0,
@@ -943,7 +943,7 @@
           "bytes": 45987
         }
       ],
-      "redactedSha256": "8953945E36C64CD7F33159D69104A6A2FEB5475B1C5778750E77B6B0181A3161",
+      "redactedSha256": "FE73292B47ACCE376D19A95F2A4B4F3F2DDC1F4BB47CFD527B11723383B8FC42",
       "redactedBytes": 44515,
       "originalRecords": 10,
       "blankLines": 0,
@@ -1034,7 +1034,7 @@
           "bytes": 270298
         }
       ],
-      "redactedSha256": "17201A76020BD37342A38CC4FA4E7C016B2699AAD2E0DB5FFAEA8B3B21864416",
+      "redactedSha256": "278B2CDF765B92901153F352D4D9F793D8CA3905646F7D2FAD32782D72182862",
       "redactedBytes": 244211,
       "originalRecords": 1,
       "blankLines": 0,
@@ -1084,8 +1084,8 @@
           "bytes": 2702235
         }
       ],
-      "redactedSha256": "9A00C9756E485A2D047887495752C5E2D24D550DC16A3F6DD2C54AB7B65FD0DF",
-      "redactedBytes": 1625008,
+      "redactedSha256": "F1389AAD17BA3EC60C8DE7DD0C6E73531D51E5C8790AB686263EF867A07C04A4",
+      "redactedBytes": 1625949,
       "originalRecords": 1369,
       "blankLines": 0,
       "publishedRecords": 1369,
@@ -1136,7 +1136,7 @@
           "bytes": 230004
         }
       ],
-      "redactedSha256": "961EB2B85FF69AEB6847B23D28E64A2E921A8FF102E876F6F5B2422DB0D6FB2C",
+      "redactedSha256": "10842D7E5717CFF6B3D8DA8FE04D40A166F37843861D0C89C01A4AE166080149",
       "redactedBytes": 221855,
       "originalRecords": 1,
       "blankLines": 0,
@@ -1244,8 +1244,8 @@
           "bytes": 989908
         }
       ],
-      "redactedSha256": "F8E8178E20E654F4F411AFBEC63671FF57A9DD429D395B2D360FE82BBF4A515E",
-      "redactedBytes": 608501,
+      "redactedSha256": "7029A32F3FB0613F08D7771D30DDADD4DBD8FA1F0EDFAC550ABD070645BBD24F",
+      "redactedBytes": 608515,
       "originalRecords": 488,
       "blankLines": 0,
       "publishedRecords": 488,
@@ -1302,8 +1302,8 @@
           "bytes": 408097
         }
       ],
-      "redactedSha256": "B479A670D522F82485F00008B0F5407A46C6FE1D10B57141A82CAEC3BDEF46B1",
-      "redactedBytes": 256266,
+      "redactedSha256": "36FD943FD3067806F14B7C5004FB9AA224A1B1F7988E79695045928BB1C81F83",
+      "redactedBytes": 256273,
       "originalRecords": 173,
       "blankLines": 0,
       "publishedRecords": 173,
@@ -1376,8 +1376,8 @@
           "bytes": 2368837
         }
       ],
-      "redactedSha256": "0C89632FABFD224501EA569C343021B9B98D6222FBB2730EB7469EF90D11DCE2",
-      "redactedBytes": 1779619,
+      "redactedSha256": "3D153841A19D24D9FDF7C6981EDB9412FF4353FB95A1BDA2E324468C9D829AB6",
+      "redactedBytes": 1780701,
       "originalRecords": 1770,
       "blankLines": 0,
       "publishedRecords": 1770,
@@ -1401,8 +1401,8 @@
           "bytes": 640966
         }
       ],
-      "redactedSha256": "344C0B765F0EB37A6891BD166BC23AB316A8611EE02E21F811EA246BCD8E01B7",
-      "redactedBytes": 410568,
+      "redactedSha256": "255B46F91B661F4F0B5D985AB179F78EFE6E073A4DE073FD8310743889BAA1D9",
+      "redactedBytes": 410582,
       "originalRecords": 826,
       "blankLines": 0,
       "publishedRecords": 826,
@@ -1451,7 +1451,7 @@
           "bytes": 314118
         }
       ],
-      "redactedSha256": "B2985747244068F91A3AC3E5682276B703B9AC618A80E300FE3184181E565B7E",
+      "redactedSha256": "D540C95359DF42FE4BB59196FEDA26826048C0A86E8398BB26BA4035E4EC447F",
       "redactedBytes": 270918,
       "originalRecords": 1,
       "blankLines": 0,
@@ -1526,8 +1526,8 @@
           "bytes": 2090708
         }
       ],
-      "redactedSha256": "29C0D8CC39056FEAE0909CBA38E4DBE4BA963E2F4F2E25FE31E1BF48C1D6E6E1",
-      "redactedBytes": 1453880,
+      "redactedSha256": "4674797A2BDE933BE71A5067DAD1A1D59EE0AED0BFBA3F632B4BEA788A3DB2E5",
+      "redactedBytes": 1454360,
       "originalRecords": 1529,
       "blankLines": 0,
       "publishedRecords": 1529,
@@ -1551,6 +1551,12 @@
     {
       "receipt": "docs/receipts/hv/20261101T150909-operator-context-publication-correction.json",
       "beforeCurrentBindingSha256": "475842DA07A4CDCFDB9C036F608B89AE76D77CD406461705E40DFC6C9E9EF296",
+      "originalBytesRetainedPrivately": true,
+      "qualification": "Current published derivative bindings were updated after the privacy correction. Historical original hashes and historical review or validation outcomes retain their original meaning. This creates no new execution, independent review acceptance, or requirement satisfaction."
+    },
+    {
+      "receipt": "docs/receipts/hv/20261101T160215-operator-context-publication-correction-wiki.json",
+      "beforeCurrentBindingSha256": "CAF6DB3FE35F8BB94C6C076EC3396E6F0480A660E7A4865D39E8C738666FBD36",
       "originalBytesRetainedPrivately": true,
       "qualification": "Current published derivative bindings were updated after the privacy correction. Historical original hashes and historical review or validation outcomes retain their original meaning. This creates no new execution, independent review acceptance, or requirement satisfaction."
     }

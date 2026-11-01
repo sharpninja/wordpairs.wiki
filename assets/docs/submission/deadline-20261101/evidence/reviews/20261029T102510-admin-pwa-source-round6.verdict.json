@@ -2,7 +2,7 @@
   "timestamp": "2026-10-29T10:42:32",
   "gate": "admin-pwa-source-round6",
   "reviewedRevision": "3fb4a49a28ce5281ab91fa88c4d488458762ea27",
-  "baseRevision": "8e2f62417e0fe46cefd884e8a61024b12860a2cf",
+  "baseRevision": "96d78801dfec5af0dd9fd599c5de5ae1e1622ef2",
   "requestReceipt": "\u003Crepo\u003E/docs/receipts/hv/20261029T102510-admin-pwa-source-round6.request.jsonl",
   "responseReceipt": "\u003Crepo\u003E/docs/receipts/hv/20261029T102510-admin-pwa-source-round6.response.jsonl",
   "selfReview": "\u003Crepo\u003E/docs/receipts/hv/20261029T102510-admin-pwa-source-round6.self-review.json",
@@ -237,7 +237,7 @@
       "id": "S1-13",
       "surface": "requested-claims",
       "status": "PASS",
-      "claim": "Wiki publication: git ls-remote of https://github.com/sharpninja/wordpairs.wiki.git returns HEAD and refs/heads/master 430298bbfe5f085e6f68c64840d1b7330dc1e8e5, matching wiki-publication.json and wiki-export.json; both receipts are committed in 3fb4a49 and consistent (publicationPending false, published true), resolving round5 I-R5-5; the committed zip hash 1341D9E1 equals both. The remote page content was not diffed against the export (revision only) and relativeSourceLinksNeedReview remains true.",
+      "claim": "Wiki publication: git ls-remote of https://github.com/sharpninja/wordpairs.wiki.git returns HEAD and refs/heads/master 1ef36f7ccc81569f0e4c99200052f14b1a9104b7, matching wiki-publication.json and wiki-export.json; both receipts are committed in 3fb4a49 and consistent (publicationPending false, published true), resolving round5 I-R5-5; the committed zip hash 1341D9E1 equals both. The remote page content was not diffed against the export (revision only) and relativeSourceLinksNeedReview remains true.",
       "anchors": [
         "docs/receipts/hv/claude-opus-round6-tools/C08-Misc.ps1 -Mode LsRemote 10:34:01",
         "docs/evidence/invitation-copy/wiki-publication.json:1-9",

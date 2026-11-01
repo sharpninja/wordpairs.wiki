@@ -3230,7 +3230,7 @@
     "currentTurnPath": "[HOME]/github/WordGame/.mcpServer/wordpairs-local/private-hv/20261031T222756-gameplay-acp-review/plugin-cache/current-turn.yaml",
     "dataPath": "[HOME]/github/WordGame/.mcpServer/wordpairs-local/private-hv/20261031T181236-release10-source-round7/data",
     "model": "reflection/beam-free",
-    "sourceSha256": "042a030f0bbf56f7e4641681def62598f53cbcd8"
+    "sourceSha256": "a33a197ef947550a4ec4b1f75baee20d8b702aa6"
   },
   "savedSessionId": "1793500789433_zypdy",
   "sourceRoot": "[HOME]/github/WordGame/.mcpServer/wordpairs-local/installed-source-042a030-20261031T172348",

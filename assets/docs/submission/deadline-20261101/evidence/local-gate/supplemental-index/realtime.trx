@@ -37,7 +37,7 @@
     <Counters pending="0" error="0" notRunnable="0" completed="4" failed="0" aborted="0" total="4" disconnected="0" executed="4" timeout="0" notExecuted="0" inconclusive="0" passedButRunAborted="0" passed="4" inProgress="0" />
     <RunInfos>
       <RunInfo outcome="Completed" computerName="[PRIVATE HOST]" timestamp="2026-10-31T17:55:45.9080406-05:00">
-        <Text>Adapted individual JUnit names, outcomes and reported durations. TRX Times are conversion timestamps, not invented original execution intervals. Source=<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/realtime/realtime.xml; SHA256=73FB0D1C5457AFC168CC3E67C309557389082AB8F8C9F88919C03C110BC145CE; reviewed revision=042a030f0bbf56f7e4641681def62598f53cbcd8</Text>
+        <Text>Adapted individual JUnit names, outcomes and reported durations. TRX Times are conversion timestamps, not invented original execution intervals. Source=<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/realtime/realtime.xml; SHA256=73FB0D1C5457AFC168CC3E67C309557389082AB8F8C9F88919C03C110BC145CE; reviewed revision=a33a197ef947550a4ec4b1f75baee20d8b702aa6</Text>
       </RunInfo>
     </RunInfos>
   </ResultSummary>

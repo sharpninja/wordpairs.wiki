@@ -160,7 +160,7 @@
     {
       "published": "evidence/local-gate/chain-completion.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/chain-completion.json",
-      "sha256": "8CD69F3229EEFB4E6A31176E20AFE076ABF470FDE82A45B842402BA96F7B1DDB",
+      "sha256": "79DE7BA100DEBC12776512A2C8691090DEB1F8BC08C2CFB32FE7AA2A4264175E",
       "bytes": 6017,
       "transformation": "none; exact retained bytes"
     },
@@ -195,42 +195,42 @@
     {
       "published": "evidence/local-gate/capacity-fixture/fixture-plan.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/capacity-fixture/fixture-plan.trx",
-      "sha256": "F7D9DEC5BD4D72EFD1468F4904322649E16C3D964165B08F5C0A3CE73CB20942",
+      "sha256": "B532248DD173AF12AF99AD055AC4CB5CDA9A06B5CB729A64B88B2703E15FC23C",
       "bytes": 10806,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/powershell/contracts-contracts.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/powershell/contracts-contracts.trx",
-      "sha256": "6A0AAE908193CD84BB37C852F3A1474605C701CA82B22C842BBFA3D0F1066E84",
+      "sha256": "7FA5641C3346D6655A42818B797E099506788B46CEFE9982229B002A959CAD2B",
       "bytes": 4364,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/powershell/docs-docs.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/powershell/docs-docs.trx",
-      "sha256": "603CFFCA66F10052E7D80AE93697F03E41014BB1555688A93B5905B75354A9B4",
+      "sha256": "A8F92AB6C54E65DABCE4D92ACC8160C21BB5210FA8B171E894C2718F3C8084ED",
       "bytes": 36691,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/powershell/planner-mock.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/powershell/planner-mock.trx",
-      "sha256": "59107345FDE70AA201AB97C68265330A466DD9C136C39536D3E005BAA1A9ECF9",
+      "sha256": "F17D486BDCEC9A261E12647D5DBC9572BA1DC73FCA9DB5F1180CCE01C0FC4F98",
       "bytes": 14807,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/powershell/planner-real.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/powershell/planner-real.trx",
-      "sha256": "5726AF238463F8DC5F700E10E291161B9B8CABC8DA57656D724699EB88CB5B9B",
+      "sha256": "AD01210081C54912DE0FB3068F6E8263D87DA5F8D24153D5EC21A4BCA66929B7",
       "bytes": 14807,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/powershell/provenance-provenance.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/powershell/provenance-provenance.trx",
-      "sha256": "FCCC72C08BD7662B023886F944BA7CBA76C1CB50C19F401DD7535E8E0E86318F",
+      "sha256": "830D7F532385D18345F914E79C1E42BD43E41A7E277169EC529C5F0051194900",
       "bytes": 15245,
       "transformation": "none; exact retained bytes"
     },
@@ -300,7 +300,7 @@
     {
       "published": "evidence/local-gate/realtime/postgres.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/realtime/postgres.trx",
-      "sha256": "5A0F6F9702DEE710299F5DF77220627DA510B845B713ECFB7CABA41A1E7E218B",
+      "sha256": "68F61D567651D34ADAABA14A691A696AD9D1DE7EB145F609D949F70011B6012C",
       "bytes": 77650,
       "transformation": "none; exact retained bytes"
     },
@@ -335,63 +335,63 @@
     {
       "published": "evidence/local-gate/core-index/browser.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/core-index/browser.trx",
-      "sha256": "9D34EF520A6EE96B05521C07E6C1402927475FC7A13668DEA78961E9A11C3D85",
+      "sha256": "2CAAB5D5BD3C4D9DC7566534459FE9DC9AA3A119A260BFF0289838985BF8CE85",
       "bytes": 128875,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/core-index/docs-drift.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/core-index/docs-drift.trx",
-      "sha256": "8FF1A69889E695A28DEFC3229D7F4572BC24DAF2BB5D569932F3F4D5904E3E6A",
+      "sha256": "B543A4876B2594060F21D150F95FA422B45B5635C9E764005C08F131D0EBC63D",
       "bytes": 36691,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/core-index/planner-mock.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/core-index/planner-mock.trx",
-      "sha256": "4C151A7957A1A8A9D5515B932463476CEC6CFC64253ABBFA7F4EF92D5FB7F3D5",
+      "sha256": "6BF46B64171833D9230CFFD9593A30807837551B236DA9D412F52254600E98BA",
       "bytes": 14807,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/core-index/planner-real.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/core-index/planner-real.trx",
-      "sha256": "A6EB796D030FBCE310492E18D67508B36335BB91DA2A4B019714177E465EA34E",
+      "sha256": "DD833648CD40B85BB1275BBC4F7C90C94B0BE55BBD0CDE633AF1EC8D19D34F85",
       "bytes": 14807,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/core-index/postgres.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/core-index/postgres.trx",
-      "sha256": "53348A0D40A1AF7BEDD97D7A5312522FBCC5244ACB1848EA52D27EED1A04169A",
+      "sha256": "2C04E39FC900FB0D04181DF38308A9842D8EF4EB05583F6620BA1C9643C73C50",
       "bytes": 77646,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/core-index/provenance.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/core-index/provenance.trx",
-      "sha256": "0853774D7C829B773E780ABD737F339A44B0A633AAF983656C1136112C98536C",
+      "sha256": "88C7A3AA062FB278DBED52C81DA35B1E223304B2A6B2BCBBCB1BE432AEC2EC1F",
       "bytes": 15245,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/core-index/script-contracts.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/core-index/script-contracts.trx",
-      "sha256": "4B15050039917D3634349EEE503C71E0455D5F597CE2557F5781A308A2CBB5A2",
+      "sha256": "53A19D2BD0FCA1D6699678FA29A0FF7AE0FC1143E66EC96D3A1AFD4A07B0DD57",
       "bytes": 4364,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/core-index/unit.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/core-index/unit.trx",
-      "sha256": "EE0421438FCD18994D565E080A198A98B711977714A7A0F967C12976E78CA60E",
+      "sha256": "CDC00F6B99C0014E4188782156132A0F4F6CCDD4F3CB675A2217869B89ACADB1",
       "bytes": 1247511,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/preparer-real/Real.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/preparer-real/Real.trx",
-      "sha256": "719B85F8EB2A401F676AB7CC1DAD5DBE319AA4A6B04E8E69F3F41643E4C4812D",
+      "sha256": "6F04199FB11E48D7DE66C3D14D5E84D4D854BFEB1F21CCC6C990DE254407E54F",
       "bytes": 37131,
       "transformation": "none; exact retained bytes"
     },
@@ -405,112 +405,112 @@
     {
       "published": "evidence/local-gate/supplemental-index/live-ui.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/supplemental-index/live-ui.trx",
-      "sha256": "E1991554A50D2862CF20A3E3E0B4A146D45E4EF7A0B25E08ACE5F9772C966414",
+      "sha256": "BC89034B45CBD4FE91C8B1DC42B7DC48B67889737BC0DADE2EDA395928281FD6",
       "bytes": 11583,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/supplemental-index/realtime.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/supplemental-index/realtime.trx",
-      "sha256": "3E667C42E726F01F37C671397830F1C0439F15387736CE2B4971C216FE4AFF87",
+      "sha256": "0E938F8EA20B4EE21EC6304F8B1FAC3B2864282FF29D67F7B63301F54262E8FA",
       "bytes": 6771,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/supplemental-index/strict-ui.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/supplemental-index/strict-ui.trx",
-      "sha256": "04B44AAC50E67649459ABF50E040C406859BEEF5694B56AE5F5C3522C2B57688",
+      "sha256": "95AD7640FCC3BA922B008E81893C4AFF39E82E4200E398C325B252A063D15E0C",
       "bytes": 2727,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/full/validation.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/full/validation.json",
-      "sha256": "68A49D503DF9E42A67D4DD6318067057DB6CBE3A0E948CBC4D918A5E21C2D995",
+      "sha256": "92753F222F39F139C98F657E762B27EE632351CB83DABF8BB3696B85C41F41BF",
       "bytes": 3970,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/core-index/evidence-index.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/core-index/evidence-index.json",
-      "sha256": "6712EBB7FE7F1AADC2707BD174BBF4DD00172FBE18F32972A37BF0C2CD29CA15",
+      "sha256": "89E2CB1D43765D4D0C9ECA2BF1D9CB350C2A4F01305C3E48AFBAED6B327FFFE1",
       "bytes": 16818,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/supplemental-index/supplemental-evidence-index.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/supplemental-index/supplemental-evidence-index.json",
-      "sha256": "6B220ECEF04809EEF12AE23317B6175F582414DAD2666D9C2CDEC9B725192201",
+      "sha256": "EFDDFB6DC59672B35B331139F5BDA53B5A819CF9E8233672C97BD59820C88DAD",
       "bytes": 7848,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/powershell/evidence.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/powershell/evidence.json",
-      "sha256": "A2F7C62B139B839F803A62A37C3A48C3AAB13EF0787A0B53D0F49A54198D568A",
+      "sha256": "9DBACE52C71552D7B7E0CFE819AC7995E2FCB8C56CC41878E31EAB6E0EA4F77C",
       "bytes": 9204,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/capacity-fixture/receipt.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/capacity-fixture/receipt.json",
-      "sha256": "074AC107BE32D189808B8B2B793631909BF5EF4B676060A4BE77BD847D99AEDC",
+      "sha256": "FC86281C185F848BEDA9B146A4D3909F23FB27B0800CE570B37E355C75AD5542",
       "bytes": 2457,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/root-review-support/authority-receipt.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/root-review-support/authority-receipt.json",
-      "sha256": "C2985E8CA7F1B2E32FF958ACA544127B11BA42E4272822053D3C2DEEDE8A30D8",
+      "sha256": "7196782E4F155594C0C6DC4EA1EFC59AEC58FFC81761219FDA733AD92FA97546",
       "bytes": 1723,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/local-gate/root-review-support/matrix-current-summary.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/root-review-support/matrix-current-summary.json",
-      "sha256": "670130E12F4207C1BE2665D67D17C591ACBC4C85E7B207EF06BEB3264FE05305",
+      "sha256": "903EBBBDA7D654BACAE3C5CF8DFBD0914315A1FFD9D098ADCCD6BA4E949C43B6",
       "bytes": 111202,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/status-fix/contracts-contracts.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/ship-bugfix-validation-20261101T004248/contracts-contracts.trx",
-      "sha256": "5ED9EB26B548FF1739F59180A6B46F7A2DAE3430F24188445585CD0194A0957B",
+      "sha256": "922D627EAF2E31C190089922FD28B63DE6A9F61CDF2DFB98DA112140C9B7B5B6",
       "bytes": 4348,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/status-fix/docs-docs.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/ship-bugfix-validation-20261101T004248/docs-docs.trx",
-      "sha256": "9D8ECDC2E5DFC4913DBB6A77FFDED6E468FC92AFB6AEE7BCA5D6FC557807E847",
+      "sha256": "FA79971633ECFB53BF5C03B8615DEAAC9B06D89E5E337208C995E08C1AB59CCC",
       "bytes": 37555,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/status-fix/evidence.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/ship-bugfix-validation-20261101T004248/evidence.json",
-      "sha256": "ADE5E267974DD4B736FE7D5F71F8DADC9536E0E54C413324C5FBBB77FAE05C77",
+      "sha256": "85AE973229168E104348D7A1BC88C45C55F666D183D685C77D6258B87CCCBA85",
       "bytes": 8918,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/status-fix/planner-mock.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/ship-bugfix-validation-20261101T004248/planner-mock.trx",
-      "sha256": "DF8364D6C557EC0AC1B9829DF3AEEE9675F15DDE47CD0D1110D764E105BD669A",
+      "sha256": "EDBCE42A30B5CBBF8D5733D172A074F1614F11E6F3127130C7EA013CEAC0A7E5",
       "bytes": 15111,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/status-fix/planner-real.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/ship-bugfix-validation-20261101T004248/planner-real.trx",
-      "sha256": "7F423D27390156D70E19D68B4F13A5A53E40C9684282BFB0F7AA79D3177BD26E",
+      "sha256": "9140515EF14D3CC1BE41A8B3095631A2A74ED75330BE02466B6AA043C54C1FA5",
       "bytes": 15111,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/status-fix/provenance-provenance.trx",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/ship-bugfix-validation-20261101T004248/provenance-provenance.trx",
-      "sha256": "454B766683FAFCA38A78AB63BCBD51470794917424FE5E2A843DDDDAE30186FE",
+      "sha256": "600C4034B335B7FFD7F28194904E010FE31A404A9D68A8F2346EB036B981375C",
       "bytes": 15589,
       "transformation": "none; exact retained bytes"
     },
@@ -580,14 +580,14 @@
     {
       "published": "evidence/reviews/20261028T195803-admin-pwa-source-round1.verdict.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/clean-source-publication-20261031T163231/candidate/docs/receipts/hv/20261028T195803-admin-pwa-source-round1.verdict.json",
-      "sha256": "4CD49C14EE58340E03DF7EF2AC1FB90DC9290E0FB9C2242CE7FF2FEFC8EADD30",
+      "sha256": "7B321B9F21507B19875D53D7CD9E4187DE46E922551FFDC147821CA3F9A8B62E",
       "bytes": 29125,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/reviews/20261028T204722-admin-pwa-source-round2.verdict.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/clean-source-publication-20261031T163231/candidate/docs/receipts/hv/20261028T204722-admin-pwa-source-round2.verdict.json",
-      "sha256": "540118C0B151F4980E56CAC6D226FB829B33EF56520C3E2B1A173EE74DBA8BB6",
+      "sha256": "BF8F964B74A39014EF2813F5F4E8F3286932238D4D6D0FBE0C9F5C454232AEBD",
       "bytes": 36335,
       "transformation": "none; exact retained bytes"
     },
@@ -601,28 +601,28 @@
     {
       "published": "evidence/reviews/20261028T233627-admin-pwa-source-round3.verdict.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/clean-source-publication-20261031T163231/candidate/docs/receipts/hv/20261028T233627-admin-pwa-source-round3.verdict.json",
-      "sha256": "9A903F9A32D97B32AE8BAF1935B12C554C2EFB87E427150DDC648FE062DD3086",
+      "sha256": "FCD0E73C19AFA50817F2CC7504CC7E11F1E3E707C4E14B2803185D148DC4FAD2",
       "bytes": 43133,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/reviews/20261029T090008-admin-pwa-source-round4.verdict.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/clean-source-publication-20261031T163231/candidate/docs/receipts/hv/20261029T090008-admin-pwa-source-round4.verdict.json",
-      "sha256": "C56565710BBF985AAD61FD32F56E00BDECCF646E5C6872F79D03983B39B56059",
+      "sha256": "573B6F8B19E44C07BD3D711F3C8ACA6ACDAAF68963CFFD0E9CC4A17444797427",
       "bytes": 50373,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/reviews/20261029T094325-admin-pwa-source-round5.verdict.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/clean-source-publication-20261031T163231/candidate/docs/receipts/hv/20261029T094325-admin-pwa-source-round5.verdict.json",
-      "sha256": "2CD079023C394753CF1951BA17027A5308385005DF774E1F7811C091B491379E",
+      "sha256": "0C829592B2683C7D679BBAB270B9A40B4170CCC40CBF447B106D2F17180AC1F4",
       "bytes": 52318,
       "transformation": "none; exact retained bytes"
     },
     {
       "published": "evidence/reviews/20261029T102510-admin-pwa-source-round6.verdict.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/clean-source-publication-20261031T163231/candidate/docs/receipts/hv/20261029T102510-admin-pwa-source-round6.verdict.json",
-      "sha256": "C10440E6765E8459B34D066761EAB2CAAA0D75A5DA56E9C9E492FB5CFF9E0CB3",
+      "sha256": "50C8574BBFD155C9C6C3BC477F2E58F9E756AC2DFFC7A11034492C54232859B1",
       "bytes": 50898,
       "transformation": "none; exact retained bytes"
     },
@@ -664,7 +664,7 @@
     {
       "published": "evidence/timeline/gate-chain-completion.json",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/installed-gate-042a030-20261031T174114/gate/chain-completion.json",
-      "sha256": "8CD69F3229EEFB4E6A31176E20AFE076ABF470FDE82A45B842402BA96F7B1DDB",
+      "sha256": "79DE7BA100DEBC12776512A2C8691090DEB1F8BC08C2CFB32FE7AA2A4264175E",
       "bytes": 6017,
       "transformation": "none; exact retained bytes"
     },
@@ -685,7 +685,7 @@
     {
       "published": "evidence/hosted-command-preparation.md",
       "original": "<home>/github/WordGame/.mcpServer/wordpairs-local/hosted-ui-command-preparation-20261101T030010/result.md",
-      "sha256": "2BE4814AEF88BBD33FD08DD113EA65BE65D22BC8BC1B423B9222A495326B268A",
+      "sha256": "3BDBB92896DDA9165A050C4438F6FA83DAE9A68366C87BB038D292E26B00D1C1",
       "bytes": 7049,
       "transformation": "none; exact retained bytes"
     }
@@ -709,13 +709,13 @@
   "publicationDerivatives": [
     {
       "path": "report.md",
-      "sha256": "1D978E3EEA0AE7D53CA6DD1416A1EA4C06DA8AC94E3938C4635D51832413A780",
+      "sha256": "A26372697B8459238AD10F3AFDE828D4199F68B38D6872DE99A33B70ED9CDB75",
       "bytes": 23139,
       "derivation": "Original report plus publication-only hyperlinks and safe evidence citations"
     },
     {
       "path": "handoff.md",
-      "sha256": "A5EF72001A497189321A1D4393130FA96E87E3DB8B38FE8F7724FE05699E33A1",
+      "sha256": "0BB36B807F62BDBC7D97678DB770587E038131FF8EB58EE95A77F979E786E7AE",
       "bytes": 1698,
       "derivation": "Explicit bounded public extract from retained private handoff"
     },
@@ -733,7 +733,7 @@
     },
     {
       "path": "evidence/operational-timeline.json",
-      "sha256": "3AE25040382B49E948644A334CCD7D8378621B16B904F4AB1C0AE28D407CD139",
+      "sha256": "06156A3B9C0A9E785483DFADC02166ACEA27DC339E9DD58C7C37DE6B5DF98A4F",
       "bytes": 41066,
       "derivation": "Supporting publication index or allowlisted private-evidence projection"
     },
@@ -748,12 +748,12 @@
   "redactedPublication": {
     "publishedAtLocal": "2026-11-01T13:22:08.0628801-06:00",
     "manifest": "redacted-artifacts/manifest.json",
-    "manifestSha256": "F17760770E0CF5DFE9B9C8A5E1B1E2C1D3C245BA17AF2D45F370897EC6446E5C",
+    "manifestSha256": "FBE6BC5ABFF9CB5C1E7426598DF6C7F1B9A05078258F359644179A7BCFCEA835",
     "guide": "redacted-artifacts/README.md",
     "archive": "redacted-artifacts/review-artifacts-redacted.zip",
-    "archiveSha256": "64E765EE4DD117F372A360BC1F1E74956807E769D4F57AA2337697C45197C210",
+    "archiveSha256": "D133097296156C7FF5989EDB87B833E8DB3A95EE6EF149CC6D3EA07A78042086",
     "privacyValidation": "redacted-artifacts/privacy-validation.json",
-    "privacyValidationSha256": "65638C17B3C340EF42688593277D40E902C593A570F23043D74C1944D99E3C5F",
+    "privacyValidationSha256": "982AABF3789496FBA36BF67B2F40919F7BB12E33F6113DDDF0B2F09DD1899068",
     "originalPathCount": 69,
     "distinctArtifacts": 57,
     "originalsRetained": true,
@@ -763,6 +763,12 @@
     {
       "receipt": "docs/receipts/hv/20261101T150909-operator-context-publication-correction.json",
       "beforeCurrentBindingSha256": "C0D28FC47A9A5573C8B4137C9EF3A2700FC11AC24AB6A9E5F7C01B7E89336C08",
+      "originalBytesRetainedPrivately": true,
+      "qualification": "Current published derivative bindings were updated after the privacy correction. Historical original hashes and historical review or validation outcomes retain their original meaning. This creates no new execution, independent review acceptance, or requirement satisfaction."
+    },
+    {
+      "receipt": "docs/receipts/hv/20261101T160215-operator-context-publication-correction-wiki.json",
+      "beforeCurrentBindingSha256": "70649EBD294464FC3C6CD8327C0D1FE0AAC7EE60F27C5876654F33AE5AF8F434",
       "originalBytesRetainedPrivately": true,
       "qualification": "Current published derivative bindings were updated after the privacy correction. Historical original hashes and historical review or validation outcomes retain their original meaning. This creates no new execution, independent review acceptance, or requirement satisfaction."
     }

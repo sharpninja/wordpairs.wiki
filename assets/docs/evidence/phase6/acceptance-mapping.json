@@ -7553,12 +7553,12 @@
       "originalSource": "tests/ac-contracts/oracle-scenarios.ts",
       "originalRequest": {
         "setup": {
-          "requiredCommit": "9c759e87adad4ff92d600da2ccac9315f0ada0d8",
+          "requiredCommit": "594f6753ebd747a69608bc4ded9fa19902cff5fc",
           "requiredEntries": [
             "LICENSE",
             "docs/ATTRIBUTIONS.md",
             "src/index.ts",
-            "sbom/9c759e87adad4ff92d600da2ccac9315f0ada0d8.cdx.json"
+            "sbom/594f6753ebd747a69608bc4ded9fa19902cff5fc.cdx.json"
           ],
           "candidateArchives": [
             "valid.tar",

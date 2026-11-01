@@ -61,7 +61,7 @@
     <Counters inProgress="0" pending="0" notExecuted="0" executed="8" completed="8" notRunnable="0" timeout="0" disconnected="0" aborted="0" failed="0" passedButRunAborted="0" total="8" inconclusive="0" error="0" passed="8" />
     <RunInfos>
       <RunInfo outcome="Completed" timestamp="2026-11-01T00:43:48.4352754-05:00" computerName="[PRIVATE HOST]">
-        <Text>Adapted individual JUnit names, outcomes and reported durations. TRX Times are conversion timestamps, not invented original execution intervals. Source=<home>/github/WordGame/.mcpServer/wordpairs-local/ship-bugfix-validation-20261101T004248/planner/real.xml; SHA256=AD677FD5D948D241AE37C41210388501B80F63E72226994853D64A8D96A9F794; reviewed revision=8cb539dd5534289509b93d84354e3444059f3626</Text>
+        <Text>Adapted individual JUnit names, outcomes and reported durations. TRX Times are conversion timestamps, not invented original execution intervals. Source=<home>/github/WordGame/.mcpServer/wordpairs-local/ship-bugfix-validation-20261101T004248/planner/real.xml; SHA256=AD677FD5D948D241AE37C41210388501B80F63E72226994853D64A8D96A9F794; reviewed revision=e6df3a0a0b857162dee8302b7e73105b87e24ed2</Text>
       </RunInfo>
     </RunInfos>
   </ResultSummary>

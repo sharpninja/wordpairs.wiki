@@ -1,7 +1,7 @@
 # Privacy correction
 
-The documentation publication has been sanitized without deleting original evidence. Original files and a complete mirror remain retained privately; only hashes are published in the [correction receipt](assets/docs/receipts/hv/20261101T160215-operator-context-publication-correction-wiki.json).
+Private operator context and infrastructure identifiers have been removed from the documentation publication and every reachable historical blob, including archive contents. Original files and a complete original mirror remain retained privately.
 
-The correction removes private operator context, echoed context, infrastructure identifiers and absolute home paths, and normalizes token-accounting source locations. Archive entry inventories remain unchanged. Existing findings, verdicts and original provenance hashes retain their historical meanings.
+The [correction receipt](assets/docs/receipts/hv/20261101T160215-operator-context-publication-correction-wiki.json) records original and derivative hashes, JSON string-change proofs, archive inventory checks and current evidence-binding corrections. The [native wiki commit map](privacy-history/commit-map.txt) resolves original wiki revisions to their sanitized historical counterparts. Historical original hashes and review outcomes keep their original meaning.
 
-This is a privacy repair. It does not establish a new game test result, hostile review, deployment or contest submission. History rewrite verification and commit maps are added after the isolated rewrite completes.
+Current document references were mapped in an ordinary follow-up commit after the fixed history pass. This privacy repair creates no new game test, hostile review, deployment, or contest submission. Remote caches, pull-request refs, forks and third-party clones require separate provider cleanup.
