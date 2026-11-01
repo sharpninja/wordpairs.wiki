@@ -1051,11 +1051,11 @@ Given a player remains unsolved after Hint 3, when the round ends, then the play
 
 ### TEST-VERCELDEPLOYMENT-120
 
-After Phase7 implementation, verify the authorized Vercel Git target, preview/production branch mapping and commit-bound deployment metadata; no hosted deployment is currently claimed.
+Verify the authorized GitHub source, the two existing Vercel project and isolated database bindings, exact reviewed commit identity, successful staging verification before production of the identical commit, and automatic-build prevention of an out-of-order rollout. Verify the approved build configuration and safe feature-preview boundary. Local fixtures or a deployment URL alone do not establish hosted completion.
 
 **Acceptance Criteria:**
-- [ ] After Phase7 implementation, verify the authorized Vercel Git target, preview/production branch mapping and commit-bound deployment metadata; no hosted deployment is currently claimed. (evidence: Verification contract recorded; local partial evidence retained, Phase7 completion not claimed.)
-- [ ] Deploy the web application from the `sharpninja/wordpairs` GitHub repository to Vercel. Use Vercel’s Git integration: pushes to non-production branches create Preview deployments, and changes merged to `main` create Production deployments. Select the framework preset, project root, build command, and output directory to match the implementation once its framework is approved. (evidence: Local implementation/fixtures may cover part of this obligation; Phase7 operational completion is not claimed.)
+- [ ] Verify the authorized GitHub source, the two existing Vercel project and isolated database bindings, exact reviewed commit identity, successful staging verification before production of the identical commit, and automatic-build prevention of an out-of-order rollout. Verify the approved build configuration and safe feature-preview boundary. Local fixtures or a deployment URL alone do not establish hosted completion. (evidence: Verification contract recorded; local partial evidence retained, Phase7 completion not claimed.)
+- [ ] Deploy the web application from the sharpninja/wordpairs GitHub repository to the existing Vercel projects wordpairs (logical staging) and wordpairs-j9jf (production), each using its production target and isolated matching Supabase project. Deploy the exact reviewed source commit to staging first and verify it before deploying the identical commit to production. Retain Git integration for source identity; prevent automatic builds from bypassing this order and keep feature previews disabled until safely isolated. Select the approved framework, project root, build command and output configuration. (evidence: Local implementation/fixtures may cover part of this obligation; Phase7 operational completion is not claimed.)
 
 
 ## TEST-WIKIPUBLISH
