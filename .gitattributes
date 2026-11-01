@@ -1,0 +1,4 @@
+assets/docs/receipts/hv/20261101T160215-operator-context-publication-correction-wiki.json -text
+.gitleaks.toml -text
+scripts/Invoke-WikiPrivacyCheck.ps1 -text
+privacy-history/validation.md -text

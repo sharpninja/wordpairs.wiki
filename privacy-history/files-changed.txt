@@ -1,3 +1,5 @@
+.gitattributes
+.gitleaks.toml
 Acceptance-Criteria-Gap-Analysis.md
 Acceptance-Criteria-Test-Inventory.md
 Architecture-Decision-Record.md
@@ -195,7 +197,9 @@ Phase-6-Execution.md
 Privacy-Correction-20261101.md
 privacy-history/commit-map.txt
 privacy-history/files-changed.txt
+privacy-history/validation.md
 privacy-history/wordpairs-app-commit-map.txt
+scripts/Invoke-WikiPrivacyCheck.ps1
 Stopped-Work-Handoff-2026-11-01.md
 Technical-Requirements.md
 TEST-ACCESSIBILITYDETAILS-144-UI-Case.md
